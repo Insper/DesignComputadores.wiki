@@ -84,14 +84,14 @@
         -   Verification/Debug Files:
             -   University Program VWF;
             -   OK.
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaNovaSimulacao-1.png)
 
 -   Abrirá uma nova tela com o simulador:
     -   Simulation Waveform Editor.
 
 ## A tela 'Simulation Waveform Editor':
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaSimuladorVazia-1.png)
 
 ## Selecione os sinais do circuito que deseja ver na simulação:
 -   Menu Edit:
@@ -105,7 +105,7 @@
         -   OK.
     -   OK.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaNodeFinder-1.png)
 
 ## Crie os estímulos (sinais) de entrada para a simulação:
 -   Selecione a primeira entrada no seu ícone 'In':
@@ -113,7 +113,7 @@
         -   Em 'Transitions occour', digite 10 e escolha a unidade de “ns” (nanosegundos).
         -   OK.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEstimulosSimulacao-2.png)
 
 -   Faça o mesmo para a segunda entrada e escolha 20 ns.
 -   Note que foi criada a sequência binária da tabela da verdade.
@@ -125,17 +125,17 @@
         -   Set End Time...
             -   Digite 40 (ns).
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaSimulacaoSetEndTime.png)
 
 ## Execute a simulação:
 -   Clique no ícone:
     -   Run Functional Simulation.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRunFunctionalSimulation.png)
 
 -   Caso não haja erros, deverá aparecer uma **nova tela** com a simulação.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaResultadoSimulacao-1.png)
 
 -   Verifique se o resultado é coerente com a tabela da verdade dessa porta.
 
@@ -171,7 +171,7 @@ Para a porta AND o programa será similar ao seguinte:
 ## Discussão sobre a sintaxe/semântica.
 Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/74LS08.PNG)
 
 O que está sendo definido no código abaixo?
 
@@ -184,7 +184,7 @@ O que está sendo definido no código abaixo?
 ## Circuito combinacional:
 -   Crie o seguinte circuito combinacional:
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/CircuitoCombinacional-1.png)
 
 -   Compile e crie o código VHDL.
 
