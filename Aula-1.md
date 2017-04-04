@@ -181,10 +181,11 @@ Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 O que está sendo definido no código abaixo?
 ![](Pictures/100000000000013A000000CF70B94531.png){width="5.763cm" height="3.493cm"}
 
-LIBRARY ieee;
-USE ieee.std_logic_1164.all;
-LIBRARY work;
-entrada1 : IN STD_LOGIC;
+	LIBRARY ieee;
+	USE ieee.std_logic_1164.all;
+	LIBRARY work;
+	
+	entrada1 : IN STD_LOGIC;
 
 Circuito combinacional:
 
@@ -197,55 +198,32 @@ height="4.706cm"}
 
 O programa deverá ser similar ao seguinte:
 
-LIBRARY ieee;
+	LIBRARY ieee;
+	USE ieee.std\_logic\_1164.all;
+	LIBRARY work;
+	ENTITY circuitoCombinacional IS
+	PORT
+	(
+		entrada1 : IN STD\_LOGIC;
+		entrada2 : IN STD\_LOGIC;
+		entrada3 : IN STD\_LOGIC;
+		entrada4 : IN STD\_LOGIC;
+		entrada5 : IN STD\_LOGIC;
+		entrada6 : IN STD\_LOGIC;
+		saida : OUT STD\_LOGIC
+	);
+	END circuitoCombinacional;
 
-USE ieee.std\_logic\_1164.all;
-
-LIBRARY work;
-
-ENTITY circuitoCombinacional IS
-
-PORT
-
-(
-
-entrada1 : IN STD\_LOGIC;
-
-entrada2 : IN STD\_LOGIC;
-
-entrada3 : IN STD\_LOGIC;
-
-entrada4 : IN STD\_LOGIC;
-
-entrada5 : IN STD\_LOGIC;
-
-entrada6 : IN STD\_LOGIC;
-
-saida : OUT STD\_LOGIC
-
-);
-
-END circuitoCombinacional;
-
-ARCHITECTURE bdf\_type OF circuitoCombinacional IS
-
-SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
-
-SIGNALSYNTHESIZED\_WIRE\_1 : STD\_LOGIC;
-
-SIGNALSYNTHESIZED\_WIRE\_2 : STD\_LOGIC;
-
-BEGIN
-
-SYNTHESIZED\_WIRE\_2 &lt;= entrada1 AND entrada2;
-
-SYNTHESIZED\_WIRE\_0 &lt;= entrada3 AND entrada4;
-
-SYNTHESIZED\_WIRE\_1 &lt;= entrada5 AND entrada6;
-
-saida &lt;= SYNTHESIZED\_WIRE\_0 OR SYNTHESIZED\_WIRE\_1 OR SYNTHESIZED\_WIRE\_2;
-
-END bdf\_type;
+	ARCHITECTURE bdf\_type OF circuitoCombinacional IS
+		SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
+		SIGNALSYNTHESIZED\_WIRE\_1 : STD\_LOGIC;
+		SIGNALSYNTHESIZED\_WIRE\_2 : STD\_LOGIC;
+	BEGIN
+		SYNTHESIZED\_WIRE\_2 &lt;= entrada1 AND entrada2;
+		SYNTHESIZED\_WIRE\_0 &lt;= entrada3 AND entrada4;
+		SYNTHESIZED\_WIRE\_1 &lt;= entrada5 AND entrada6;
+		saida <= SYNTHESIZED_WIRE_0 OR SYNTHESIZED_WIRE_1 OR SYNTHESIZED_WIRE_2;
+	END bdf\_type;
 
 Discussão sobre a sintaxe/semântica.
 
