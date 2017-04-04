@@ -1,22 +1,22 @@
-Objetivo:
+## Objetivo:
 
-Usaremos o Quartus Prime Lite para:
+#### Usaremos o Quartus Prime Lite para:
 
 -   Criar diagramas esquemáticos (circuitos) das portas lógicas:
-   -   Da porta AND;
-    -   Da porta OR;
-    -   Da porta NOT;
-    -   Circuito combinacional envolvendo as portas acima.
+	-   Da porta AND;
+	-   Da porta OR;
+	-   Da porta NOT;
+	-   Circuito combinacional envolvendo as portas acima.
 -   Simular o funcionamento desses circuitos.
 -   Analisar o código VHDL criado a partir desses circuitos esquemáticos:
     -   E inferir a sua sintaxe.
 ***
 ## Criar projeto no Quartus Prime Lite:
-
--   Menu File:
+- Menu File:
     -   New Project Wizard.
--   Se aparecer a tela informativa:
-    -   Next;.
+    
+- Se aparecer a tela informativa:
+	-   Next;.
 -   Definir:
     -   O diretório do projeto;
     -   O nome do projeto;
