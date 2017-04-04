@@ -51,8 +51,8 @@ Usaremos o Quartus Prime Lite para:
 
 ![](Pictures/10000201000004B8000002B10AEE2720.png)
 
-##Editar as entradas e saídas do circuito:
--   []{#anchor}Na tela de edição:
+## Editar as entradas e saídas do circuito:
+-   Na tela de edição:
     -   Use o simbolo “In”:
         -   Selecione como entrada:
             -   Insira os pinos de entrada;
@@ -63,38 +63,38 @@ Usaremos o Quartus Prime Lite para:
 
 -   Modifique os nomes dos sinais de entrada e de saída:
     -   Com duplo clique nos nomes atuais:
-        -   []{#anchor-1}Mude para Entrada\_1;
-        -   Mude para Entrada\_2;
+        -   Mude para Entrada_1;
+        -   Mude para Entrada_2;
         -   Mude para Saida;
 
-![](Pictures/1000020100000275000000F8869AD8AB.png){width="16.641cm" height="6.56cm"}
+![](Pictures/1000020100000275000000F8869AD8AB.png)
 
 ## Para simular é preciso compilar o circuito:
--   Clique no ícone 'Start Compilation'[]{#anchor-2}:
+-   Clique no ícone 'Start Compilation':
     -   E aguarde a finalização do processo;
     -   E verifique se ocorreu algum erro.
 
-![](Pictures/10000201000002D8000000AE0B489BC0.png){width="17cm" height="4.064cm"}
+![](Pictures/10000201000002D8000000AE0B489BC0.png)
 
 ## Para simular o circuito, crie uma nova simulação:
 
--   ![](Pictures/100002010000012C0000022072C2BB24.png){width="7.047cm" height="12.778cm"}Menu File:
-
+-   ![](Pictures/100002010000012C0000022072C2BB24.png)
+-   Menu File:
     -   New:
         -   Verification/Debug Files:
             -   University Program VWF;
             -   OK.
 
 -   Abrirá uma nova tela com o simulador:
-    -   []{#anchor-5}Simulation Waveform Editor.
+    -   Simulation Waveform Editor.
 
 A tela 'Simulation Waveform Editor':
 
-![](Pictures/1000020100000744000004246F7299C9.png){width="17cm" height="9.687cm"}
+![](Pictures/1000020100000744000004246F7299C9.png)
 
-[]{#anchor-6}Selecione os sinais do circuito que deseja ver na simulação:
+Selecione os sinais do circuito que deseja ver na simulação:
 
-[]{#anchor-7}
+
 -   Menu Edit:
     -   Insert:
         -   'Insert Node or Bus'.
@@ -106,66 +106,60 @@ A tela 'Simulation Waveform Editor':
         -   OK.
     -   OK.
 
-![](Pictures/1000020100000387000001D365C9A1B8.png){width="17cm" height="8.791cm"}
+![](Pictures/1000020100000387000001D365C9A1B8.png)
 
 Crie os estímulos (sinais) de entrada para a simulação:
-[]{#anchor-8}
 -   Selecione a primeira entrada no seu ícone 'In':
     -   Selecione o ícone de 'Count Value':
-        -   Em 'Transitions occour', digite 10 e escolha a unidade de
-            “ns” (nanosegundos).
+        -   Em 'Transitions occour', digite 10 e escolha a unidade de “ns” (nanosegundos).
         -   OK.
 
-![](Pictures/10000201000002950000025E11760587.png){width="17cm"
-height="15.584cm"}
+![](Pictures/10000201000002950000025E11760587.png)
 
 -   Faça o mesmo para a segunda entrada e escolha 20 ns.
 -   Note que foi criada a sequência binária da tabela da verdade.
 -   Salve a sua simulação.
 
 Ajuste a janela de tempo para simulação:
-[]{#anchor-10}
 -   Caso queira diminuir a janela de tempo mostrada:
     -   Edit:
         -   Set End Time...
             -   Digite 40 (ns).
 
-![](Pictures/1000020100000229000001A8D4A9CEEB.png){width="14.63cm" height="11.217cm"}
+![](Pictures/1000020100000229000001A8D4A9CEEB.png)
 
 Execute a simulação:
 -   Clique no ícone:
     -   Run Functional Simulation.
 
-![](Pictures/10000201000002D50000011AECEF29FE.png){width="17cm" height="6.611cm"}
+![](Pictures/10000201000002D50000011AECEF29FE.png)
 
--   Caso não haja erros, deverá aparecer uma *nova tela *com a
-    simulação.
+-   Caso não haja erros, deverá aparecer uma *nova tela *com a simulação.
 
-![](Pictures/100002010000074100000111EC2C2F4F.png){width="17cm" height="2.498cm"}
+![](Pictures/100002010000074100000111EC2C2F4F.png)
 
 -   Verifique se o resultado é coerente com a tabela da verdade dessa porta.
 
 Faça o mesmo para as outras portas lógicas.
 ***
-Geração de código VHDL:
+## Geração de código VHDL:
 -   Menu File:
     -   Create / Update:
         -   Create HDL Design File from Curret File...
             -   Selecione VHDL;
             -   OK.
-
 -   Vá no diretório do projeto e abra o arquivo “.VHD” no editor de texto.
 
 Para a porta AND o programa será similar ao seguinte:
 
 		LIBRARY ieee;
-		USE ieee.std\_logic\_1164.all;
+		USE ieee.std_logic_1164.all;
 		LIBRARY work;
 		ENTITY portaAND IS
 			PORT (
-				entrada1 : IN STD\_LOGIC;
-				entrada2 : IN STD\_LOGIC;
-				saida : OUT STD\_LOGIC
+				entrada1 : IN STD_LOGIC;
+				entrada2 : IN STD_LOGIC;
+				saida : OUT STD_LOGIC
 			);
 		END portaAND;
 		
@@ -175,11 +169,11 @@ Para a porta AND o programa será similar ao seguinte:
 		END bdf_type;
 	
 ***
-Discussão sobre a sintaxe/semântica.
+## Discussão sobre a sintaxe/semântica.
 Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 
 O que está sendo definido no código abaixo?
-![](Pictures/100000000000013A000000CF70B94531.png){width="5.763cm" height="3.493cm"}
+![](Pictures/100000000000013A000000CF70B94531.png)
 
 	LIBRARY ieee;
 	USE ieee.std_logic_1164.all;
@@ -188,50 +182,47 @@ O que está sendo definido no código abaixo?
 	entrada1 : IN STD_LOGIC;
 
 Circuito combinacional:
-
 -   Crie o seguinte circuito combinacional:
 
-![](Pictures/10000201000004510000013276328FAC.png){width="17cm"
-height="4.706cm"}
+![](Pictures/10000201000004510000013276328FAC.png)
 
 -   Compile e crie o código VHDL.
 
 O programa deverá ser similar ao seguinte:
 
 	LIBRARY ieee;
-	USE ieee.std\_logic\_1164.all;
+	USE ieee.std_logic_1164.all;
 	LIBRARY work;
 	ENTITY circuitoCombinacional IS
 	PORT
 	(
-		entrada1 : IN STD\_LOGIC;
-		entrada2 : IN STD\_LOGIC;
-		entrada3 : IN STD\_LOGIC;
-		entrada4 : IN STD\_LOGIC;
-		entrada5 : IN STD\_LOGIC;
-		entrada6 : IN STD\_LOGIC;
-		saida : OUT STD\_LOGIC
+		entrada1 : IN STD_LOGIC;
+		entrada2 : IN STD_LOGIC;
+		entrada3 : IN STD_LOGIC;
+		entrada4 : IN STD_LOGIC;
+		entrada5 : IN STD_LOGIC;
+		entrada6 : IN STD_LOGIC;
+		saida : OUT STD_LOGIC
 	);
 	END circuitoCombinacional;
 
-	ARCHITECTURE bdf\_type OF circuitoCombinacional IS
-		SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
-		SIGNALSYNTHESIZED\_WIRE\_1 : STD\_LOGIC;
-		SIGNALSYNTHESIZED\_WIRE\_2 : STD\_LOGIC;
+	ARCHITECTURE bdf_type OF circuitoCombinacional IS
+		SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
+		SIGNALSYNTHESIZED_WIRE_1 : STD_LOGIC;
+		SIGNALSYNTHESIZED_WIRE_2 : STD_LOGIC;
 	BEGIN
-		SYNTHESIZED\_WIRE\_2 &lt;= entrada1 AND entrada2;
-		SYNTHESIZED\_WIRE\_0 &lt;= entrada3 AND entrada4;
-		SYNTHESIZED\_WIRE\_1 &lt;= entrada5 AND entrada6;
+		SYNTHESIZED_WIRE_2 &lt;= entrada1 AND entrada2;
+		SYNTHESIZED_WIRE_0 &lt;= entrada3 AND entrada4;
+		SYNTHESIZED_WIRE_1 &lt;= entrada5 AND entrada6;
 		saida <= SYNTHESIZED_WIRE_0 OR SYNTHESIZED_WIRE_1 OR SYNTHESIZED_WIRE_2;
-	END bdf\_type;
+	END bdf_type;
 
-Discussão sobre a sintaxe/semântica.
+## Discussão sobre a sintaxe/semântica.
 
-Como correlacionar o uso de “*SIGNAL*” com uma placa de circuito
-impresso?
+Como correlacionar o uso de “*SIGNAL*” com uma placa de circuito impresso?
 
 Na definição abaixo, não está declarado se é entrada ou saída, por quê?
 
-SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
+SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
 
 ![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/pcb-1A-cortado.jpg)
