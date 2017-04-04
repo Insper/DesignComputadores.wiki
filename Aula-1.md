@@ -12,8 +12,9 @@
     -   E inferir a sua sintaxe.
 ***
 ## Criar projeto no Quartus Prime Lite:
-- Menu File:
-    -   New Project Wizard.
+
+-  Menu File:
+   -  New Project Wizard.
     
 - Se aparecer a tela informativa:
 	-   Next;.
@@ -49,7 +50,7 @@
             -   and2;
             -   OK.
 
-![](Pictures/10000201000004B8000002B10AEE2720.png)
+![biblioteca de simbolos](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaBibliotecaSimbolosLogicos.png)
 
 ## Editar as entradas e saídas do circuito:
 -   Na tela de edição:
@@ -59,7 +60,8 @@
         -   Selecione como saída:
             -   Insira os pinos de saída.
 
-![](Pictures/10000201000002D8000000AE3391B140.png)
+![edicaoPinos](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEdicaoDiagramasEntradaSaida.png)
+
 
 -   Modifique os nomes dos sinais de entrada e de saída:
     -   Com duplo clique nos nomes atuais:
@@ -67,14 +69,14 @@
         -   Mude para Entrada_2;
         -   Mude para Saida;
 
-![](Pictures/1000020100000275000000F8869AD8AB.png)
+![renomearPinos](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 ## Para simular é preciso compilar o circuito:
 -   Clique no ícone 'Start Compilation':
     -   E aguarde a finalização do processo;
     -   E verifique se ocorreu algum erro.
 
-![](Pictures/10000201000002D8000000AE0B489BC0.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaAnalysisElaboration.png)
 
 ## Para simular o circuito, crie uma nova simulação:
 -   Menu File:
@@ -82,14 +84,14 @@
         -   Verification/Debug Files:
             -   University Program VWF;
             -   OK.
-![](Pictures/100002010000012C0000022072C2BB24.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 -   Abrirá uma nova tela com o simulador:
     -   Simulation Waveform Editor.
 
 ## A tela 'Simulation Waveform Editor':
 
-![](Pictures/1000020100000744000004246F7299C9.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 ## Selecione os sinais do circuito que deseja ver na simulação:
 -   Menu Edit:
@@ -103,7 +105,7 @@
         -   OK.
     -   OK.
 
-![](Pictures/1000020100000387000001D365C9A1B8.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 ## Crie os estímulos (sinais) de entrada para a simulação:
 -   Selecione a primeira entrada no seu ícone 'In':
@@ -111,7 +113,7 @@
         -   Em 'Transitions occour', digite 10 e escolha a unidade de “ns” (nanosegundos).
         -   OK.
 
-![](Pictures/10000201000002950000025E11760587.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 -   Faça o mesmo para a segunda entrada e escolha 20 ns.
 -   Note que foi criada a sequência binária da tabela da verdade.
@@ -123,17 +125,17 @@
         -   Set End Time...
             -   Digite 40 (ns).
 
-![](Pictures/1000020100000229000001A8D4A9CEEB.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 ## Execute a simulação:
 -   Clique no ícone:
     -   Run Functional Simulation.
 
-![](Pictures/10000201000002D50000011AECEF29FE.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 -   Caso não haja erros, deverá aparecer uma **nova tela** com a simulação.
 
-![](Pictures/100002010000074100000111EC2C2F4F.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 -   Verifique se o resultado é coerente com a tabela da verdade dessa porta.
 
@@ -169,7 +171,7 @@ Para a porta AND o programa será similar ao seguinte:
 ## Discussão sobre a sintaxe/semântica.
 Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 
-![](Pictures/100000000000013A000000CF70B94531.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 O que está sendo definido no código abaixo?
 
@@ -182,7 +184,7 @@ O que está sendo definido no código abaixo?
 ## Circuito combinacional:
 -   Crie o seguinte circuito combinacional:
 
-![](Pictures/10000201000004510000013276328FAC.png)
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
 -   Compile e crie o código VHDL.
 
@@ -209,9 +211,9 @@ O programa deverá ser similar ao seguinte:
 		SIGNALSYNTHESIZED_WIRE_1 : STD_LOGIC;
 		SIGNALSYNTHESIZED_WIRE_2 : STD_LOGIC;
 	BEGIN
-		SYNTHESIZED_WIRE_2 &lt;= entrada1 AND entrada2;
-		SYNTHESIZED_WIRE_0 &lt;= entrada3 AND entrada4;
-		SYNTHESIZED_WIRE_1 &lt;= entrada5 AND entrada6;
+		SYNTHESIZED_WIRE_<= entrada1 AND entrada2;
+		SYNTHESIZED_WIRE_0 <= entrada3 AND entrada4;
+		SYNTHESIZED_WIRE_1 <= entrada5 AND entrada6;
 		saida <= SYNTHESIZED_WIRE_0 OR SYNTHESIZED_WIRE_1 OR SYNTHESIZED_WIRE_2;
 	END bdf_type;
 
