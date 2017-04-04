@@ -66,7 +66,7 @@ Criar o diagrama lógico do circuito:
 -   Na tela de edição que foi aberta:
 
     -   Use o simbolo da porta AND para abrir a biblioteca.
-![????](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEdicaoDiagrama.png)
+![Edição de Diagrama](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEdicaoDiagrama.png)
 
 -   No navegador da biblioteca:
 
@@ -360,5 +360,4 @@ Na definição abaixo, não está declarado se é entrada ou saída, por quê?
 
 []{#anchor-11}SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
 
-![](Pictures/100000000000011F0000009BC1750479.jpg){width="7.594cm"
-height="4.101cm"}
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/pcb-1A-cortado.jpg){width="7.594cm" height="4.101cm"}
