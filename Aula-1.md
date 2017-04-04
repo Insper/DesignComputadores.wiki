@@ -346,8 +346,7 @@ SYNTHESIZED\_WIRE\_0 &lt;= entrada3 AND entrada4;
 
 SYNTHESIZED\_WIRE\_1 &lt;= entrada5 AND entrada6;
 
-saida &lt;= SYNTHESIZED\_WIRE\_0 OR SYNTHESIZED\_WIRE\_1 OR
-SYNTHESIZED\_WIRE\_2;
+saida &lt;= SYNTHESIZED\_WIRE\_0 OR SYNTHESIZED\_WIRE\_1 OR SYNTHESIZED\_WIRE\_2;
 
 END bdf\_type;
 
@@ -358,6 +357,6 @@ impresso?
 
 Na definição abaixo, não está declarado se é entrada ou saída, por quê?
 
-[]{#anchor-11}SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
+SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
 
 ![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/pcb-1A-cortado.jpg){width="7.594cm" height="4.101cm"}
