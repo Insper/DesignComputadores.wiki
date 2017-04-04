@@ -11,7 +11,7 @@ Usaremos o Quartus Prime Lite para:
 -   Analisar o código VHDL criado a partir desses circuitos esquemáticos:
     -   E inferir a sua sintaxe.
 ***
-##Criar projeto no Quartus Prime Lite:
+## Criar projeto no Quartus Prime Lite:
 
 -   Menu File:
     -   New Project Wizard.
@@ -34,7 +34,7 @@ Usaremos o Quartus Prime Lite para:
 -   Summary:
     -   Finish.
 ***
-##Criar o diagrama lógico do circuito:
+## Criar o diagrama lógico do circuito:
 -   Menu File:
     -   New:
         -   Block Diagram/Schematic File.
@@ -69,14 +69,14 @@ Usaremos o Quartus Prime Lite para:
 
 ![](Pictures/1000020100000275000000F8869AD8AB.png){width="16.641cm" height="6.56cm"}
 
-##Para simular é preciso compilar o circuito:
+## Para simular é preciso compilar o circuito:
 -   Clique no ícone 'Start Compilation'[]{#anchor-2}:
     -   E aguarde a finalização do processo;
     -   E verifique se ocorreu algum erro.
 
 ![](Pictures/10000201000002D8000000AE0B489BC0.png){width="17cm" height="4.064cm"}
 
-##Para simular o circuito, crie uma nova simulação:
+## Para simular o circuito, crie uma nova simulação:
 
 -   ![](Pictures/100002010000012C0000022072C2BB24.png){width="7.047cm" height="12.778cm"}Menu File:
 
