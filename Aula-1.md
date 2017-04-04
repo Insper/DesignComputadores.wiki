@@ -77,8 +77,7 @@ Criar o diagrama lógico do circuito:
             -   and2;
             -   OK.
 
-![](Pictures/10000201000004B8000002B10AEE2720.png){width="16.702cm"
-height="9.525cm"}
+![](Pictures/10000201000004B8000002B10AEE2720.png)
 
 Editar as entradas e saídas do circuito:
 
@@ -359,4 +358,4 @@ Na definição abaixo, não está declarado se é entrada ou saída, por quê?
 
 SIGNALSYNTHESIZED\_WIRE\_0 : STD\_LOGIC;
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/pcb-1A-cortado.jpg){width="7.594cm" height="4.101cm"}
+![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/pcb-1A-cortado.jpg)
