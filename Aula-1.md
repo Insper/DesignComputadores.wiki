@@ -77,24 +77,21 @@
 ![](Pictures/10000201000002D8000000AE0B489BC0.png)
 
 ## Para simular o circuito, crie uma nova simulação:
-
--   ![](Pictures/100002010000012C0000022072C2BB24.png)
 -   Menu File:
     -   New:
         -   Verification/Debug Files:
             -   University Program VWF;
             -   OK.
+![](Pictures/100002010000012C0000022072C2BB24.png)
 
 -   Abrirá uma nova tela com o simulador:
     -   Simulation Waveform Editor.
 
-A tela 'Simulation Waveform Editor':
+## A tela 'Simulation Waveform Editor':
 
 ![](Pictures/1000020100000744000004246F7299C9.png)
 
-Selecione os sinais do circuito que deseja ver na simulação:
-
-
+## Selecione os sinais do circuito que deseja ver na simulação:
 -   Menu Edit:
     -   Insert:
         -   'Insert Node or Bus'.
@@ -108,7 +105,7 @@ Selecione os sinais do circuito que deseja ver na simulação:
 
 ![](Pictures/1000020100000387000001D365C9A1B8.png)
 
-Crie os estímulos (sinais) de entrada para a simulação:
+## Crie os estímulos (sinais) de entrada para a simulação:
 -   Selecione a primeira entrada no seu ícone 'In':
     -   Selecione o ícone de 'Count Value':
         -   Em 'Transitions occour', digite 10 e escolha a unidade de “ns” (nanosegundos).
@@ -120,7 +117,7 @@ Crie os estímulos (sinais) de entrada para a simulação:
 -   Note que foi criada a sequência binária da tabela da verdade.
 -   Salve a sua simulação.
 
-Ajuste a janela de tempo para simulação:
+## Ajuste a janela de tempo para simulação:
 -   Caso queira diminuir a janela de tempo mostrada:
     -   Edit:
         -   Set End Time...
@@ -128,19 +125,19 @@ Ajuste a janela de tempo para simulação:
 
 ![](Pictures/1000020100000229000001A8D4A9CEEB.png)
 
-Execute a simulação:
+## Execute a simulação:
 -   Clique no ícone:
     -   Run Functional Simulation.
 
 ![](Pictures/10000201000002D50000011AECEF29FE.png)
 
--   Caso não haja erros, deverá aparecer uma *nova tela *com a simulação.
+-   Caso não haja erros, deverá aparecer uma **nova tela** com a simulação.
 
 ![](Pictures/100002010000074100000111EC2C2F4F.png)
 
 -   Verifique se o resultado é coerente com a tabela da verdade dessa porta.
 
-Faça o mesmo para as outras portas lógicas.
+## Faça o mesmo para as outras portas lógicas.
 ***
 ## Geração de código VHDL:
 -   Menu File:
@@ -172,8 +169,9 @@ Para a porta AND o programa será similar ao seguinte:
 ## Discussão sobre a sintaxe/semântica.
 Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 
-O que está sendo definido no código abaixo?
 ![](Pictures/100000000000013A000000CF70B94531.png)
+
+O que está sendo definido no código abaixo?
 
 	LIBRARY ieee;
 	USE ieee.std_logic_1164.all;
@@ -181,7 +179,7 @@ O que está sendo definido no código abaixo?
 	
 	entrada1 : IN STD_LOGIC;
 
-Circuito combinacional:
+## Circuito combinacional:
 -   Crie o seguinte circuito combinacional:
 
 ![](Pictures/10000201000004510000013276328FAC.png)
