@@ -167,7 +167,7 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 
 - File > New > Verification/Debugging Files > University Program VWF
 
-[simulacao](https://github.com/Insper/DesignComputadores/wiki/Aula-1.md#simulacao)
+[simulacao](https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o)
 **FALTA A SEQUENCIA DA SIMULAÇAO**
 
 ## Criação de um projeto hierárquico:
