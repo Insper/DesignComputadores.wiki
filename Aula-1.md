@@ -71,7 +71,7 @@
 
 ![renomearPinos](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
 
-## Para simular é preciso compilar o circuito:
+## Para simular é preciso compilar o circuito:{#simulacao}
 -   Clique no ícone 'Start Compilation':
     -   E aguarde a finalização do processo;
     -   E verifique se ocorreu algum erro.

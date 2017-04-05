@@ -71,10 +71,10 @@
 ## Implementações:
 Crie um novo projeto, que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial:
 * [Os passos estão na atividade anterior.][AULA1] 
-> -   Três dicas para facilitar a organização e reutilização de código:
-    -   Use um arquivo para cada Entidade/Arquitetura(s);
-    -   Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
-    -   Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.  
+>* Três dicas para facilitar a organização e reutilização de código:
+>        * Use um arquivo para cada Entidade/Arquitetura(s);
+>        * Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
+>        * Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.  
 
 ***
 ## 1) Flip-Flop em VHDL.
@@ -114,7 +114,7 @@ Crie um novo projeto, que será utilizado em todas as implementações a seguir,
          * Neste caso, essa lista usa somente o sinal **_clock_**.
     *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**. 
         * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
-		      *    **if (rising_edge(<clock_signal>))** ou **if (falling_edge(<clock_signal>))**
+		      **if (rising_edge(<clock_signal>))** ou **if (falling_edge(<clock_signal>))**
     *   Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
         *   Q <= dado;
         *   Qbarra <= NOT(dado);
@@ -150,7 +150,7 @@ end comportamento;
 ```
 ## Compilação:
 
-**[Defina a Top-Level Entity para](#configurar-a-top-level-entity)  flip_flop. **
+[Defina a Top-Level Entity para](#configurar-a-top-level-entity)  flip_flop.
 
 Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 
@@ -167,13 +167,12 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 
 - File > New > Verification/Debugging Files > University Program VWF
 
-
+[simulacao](https://github.com/Insper/DesignComputadores/wiki/Aula-1.md#simulacao)
 **FALTA A SEQUENCIA DA SIMULAÇAO**
 
 ## Criação de um projeto hierárquico:
 
 [Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de revisaoLogicaSequencial;
-
 
 
 
