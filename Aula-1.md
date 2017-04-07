@@ -1,4 +1,4 @@
-## Objetivo:
+## Objetivos:
 
 #### Usaremos o Quartus Prime Lite para:
 
@@ -10,6 +10,9 @@
 -   Simular o funcionamento desses circuitos.
 -   Analisar o código VHDL criado a partir desses circuitos esquemáticos:
     -   E inferir a sua sintaxe.
+    
+    [Ir para o fim do documento](#fimDocumento).
+    
 ***
 ## Criar projeto no Quartus Prime Lite:
 
@@ -231,3 +234,25 @@ Na definição abaixo, não está declarado se é entrada ou saída, por quê?
 SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
 
 ![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/pcb-1A-cortado.jpg)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
+
+[//]: # (inicio dos links)
+
+
