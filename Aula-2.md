@@ -187,9 +187,9 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 - [Crie um novo arquivo](#criar-um-novo-arquivo) com o nome *registrador*;
 - [Adicione](#adicionar-um-arquivo-ao-projeto) ao projeto.
 - [Defina a Top Level Entry](#configurar-a-top-level-entity) para esse arquivo;
-- Adicione ao arquivo a [biblioteca IEEE](#estruturaCodigo) e a clausula de uso para: *ieee.std_logic_1164.all*;
-- [Crie uma *Entity*][A2estruturaCodigo] chamada **registrador** ;
-- [Crie uma *Architecture*](#estruturaCodigo) chamada **comportamento**;
+- Adicione ao arquivo a [biblioteca IEEE](#estrutura-do-c%C3%B3digo) e a clausula de uso para: *ieee.std_logic_1164.all*;
+- [Crie uma *Entity*](#estrutura-do-c%C3%B3digo) chamada **registrador** ;
+- [Crie uma *Architecture*](#estrutura-do-c%C3%B3digo) chamada **comportamento**;
 
 ## Personalização do código:
 
