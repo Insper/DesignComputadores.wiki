@@ -163,19 +163,17 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 - Tools > Net List Viewers > RTL Viewer
 
 ## Simulação: 
-**Inicie uma simulação :**
+**Inicie uma simulação e crie os vetores de teste:**
 
 - File > New > Verification/Debugging Files > University Program VWF
 
-[simulacao](https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o)
-**FALTA A SEQUENCIA DA SIMULAÇAO**
+[Veja os detalhes sobre simulação na Aula 1](A1simulacao)
 
 ## Criação de um projeto hierárquico:
 
 [Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de revisaoLogicaSequencial;
 
 
-
-
-
 [AULA1]: https://github.com/Insper/DesignComputadores/wiki/Aula-1
+
+[A1simulacao]: https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
