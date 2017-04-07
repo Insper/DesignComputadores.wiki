@@ -151,22 +151,25 @@
 
 Para a porta AND o programa será similar ao seguinte:
 
-		LIBRARY ieee;
-		USE ieee.std_logic_1164.all;
-		LIBRARY work;
-		ENTITY portaAND IS
-			PORT (
-				entrada1 : IN STD_LOGIC;
-				entrada2 : IN STD_LOGIC;
-				saida : OUT STD_LOGIC
-			);
-		END portaAND;
-		
-		ARCHITECTURE bdf_type OF portaAND IS
-		BEGIN
-			saida  <=  entrada1  AND  entrada2;
-		END bdf_type;
-	
+```vhd
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+LIBRARY work;
+
+ENTITY portaAND IS
+PORT (
+    entrada1 : IN STD_LOGIC;
+    entrada2 : IN STD_LOGIC;
+    saida : OUT STD_LOGIC
+);
+END portaAND;
+
+ARCHITECTURE bdf_type OF portaAND IS
+BEGIN
+	saida  <=  entrada1  AND  entrada2;
+END bdf_type;
+```
+
 ***
 ## Discussão sobre a sintaxe/semântica.
 Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?

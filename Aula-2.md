@@ -5,7 +5,7 @@
 3.  Visualização RTL e de Tecnologia.
 4.  Usar projeto hierárquico (Instanciar) em VHDL.
 
-[Ir para o fim do documento](#fim)
+[Ir para o fim do documento](#fim-do-documento)
 
 ### Recursos do Quartus Prime Lite que utilizaremos:
 
@@ -234,7 +234,7 @@ O funcionamento do registrador, definido dentro da *Architecture*, será feito c
 
 ***
 
-###### Fim do documento {#fim}
+###### Fim do documento
 [//]: # (inicio dos links)
 
 [AULA1]: https://github.com/Insper/DesignComputadores/wiki/Aula-1
