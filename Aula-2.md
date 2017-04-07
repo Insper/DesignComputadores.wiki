@@ -71,10 +71,10 @@
 ## Implementações:
 Crie um novo projeto, que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial:
 * [Os passos estão na atividade anterior.][AULA1] 
->* Três dicas para facilitar a organização e reutilização de código:
->        * Use um arquivo para cada Entidade/Arquitetura(s);
->        * Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
->        * Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.  
+>* Três dicas para facilitar a organização e reutilização de código:\
+>        -- Use um arquivo para cada Entidade/Arquitetura(s);\
+>        -- Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;\
+>        -- Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.  
 
 ***
 ## 1) Flip-Flop em VHDL.
