@@ -122,7 +122,7 @@ Crie um novo projeto, que será utilizado em todas as implementações a seguir,
         *   Qbarra <= NOT(dado);
 
 O código final deverá ser do tipo:
-```
+```vhd
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
