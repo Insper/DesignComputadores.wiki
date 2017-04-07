@@ -167,7 +167,7 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 
 - File > New > Verification/Debugging Files > University Program VWF
 
-[Veja os detalhes sobre simulação na Aula 1](A1simulacao)
+[Veja os detalhes sobre simulação na Aula 1][A1simulacao]
 
 ## Criação de um projeto hierárquico:
 
