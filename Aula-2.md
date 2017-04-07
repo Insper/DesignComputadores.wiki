@@ -83,7 +83,8 @@ Crie um novo projeto, que será utilizado em todas as implementações a seguir,
 #### Adicionar arquivo ao projeto:
 - Crie o arquivo inicial com o nome: flipFlopCircuit. Adicione esse arquivo ao projeto.
 
-## Estrutura do código: {#estruturaCodigo}
+## Estrutura do código: 
+[//]: #({#estruturaCodigo})
 
 **Utilizaremos os modelos VHDL, disponíveis na opção Insert Template, para criar a estrutura do código:**
 
@@ -187,7 +188,7 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 - [Adicione](#adicionar-um-arquivo-ao-projeto) ao projeto.
 - [Defina a Top Level Entry](#configurar-a-top-level-entity) para esse arquivo;
 - Adicione ao arquivo a [biblioteca IEEE](#estruturaCodigo) e a clausula de uso para: *ieee.std_logic_1164.all*;
-- [Crie uma *Entity*](#estruturaCodigo) chamada **registrador** ;
+- [Crie uma *Entity*][A2estruturaCodigo] chamada **registrador** ;
 - [Crie uma *Architecture*](#estruturaCodigo) chamada **comportamento**;
 
 ## Personalização do código:
@@ -240,3 +241,4 @@ O funcionamento do registrador, definido dentro da *Architecture*, será feito c
 
 [A1simulacao]: https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
 
+[A2estruturaCodigo]: https://github.com/Insper/DesignComputadores/wiki/Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
