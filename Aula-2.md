@@ -281,7 +281,8 @@ Para testar o registrador, precisaremos de:
 
 ***
 
-###### Fim do documento
+
+<a name="fimDocumento"></a> [Ir para o início do documento](#objetivos)
 [//]: # (inicio dos links)
 
 [AULA1]: https://github.com/Insper/DesignComputadores/wiki/Aula-1
