@@ -5,6 +5,7 @@
 3.  Visualização RTL e de Tecnologia.
 4.  Usar projeto hierárquico (Instanciar) em VHDL.
 
+[Ir para o fim do documento](#fim)
 
 ### Recursos do Quartus Prime Lite que utilizaremos:
 
@@ -82,7 +83,7 @@ Crie um novo projeto, que será utilizado em todas as implementações a seguir,
 #### Adicionar arquivo ao projeto:
 - Crie o arquivo inicial com o nome: flipFlopCircuit. Adicione esse arquivo ao projeto.
 
-## Estrutura do código:
+## Estrutura do código: {#estruturaCodigo}
 
 **Utilizaremos os modelos VHDL, disponíveis na opção Insert Template, para criar a estrutura do código:**
 
@@ -167,13 +168,75 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 
 - File > New > Verification/Debugging Files > University Program VWF
 
-[Veja os detalhes sobre simulação na Aula 1][A1simulacao]
+Para testar o flip-flop, precisaremos de:
+- Sinal de clock;
+- Sinal de entrada de dados.
 
-## Criação de um projeto hierárquico:
+[Veja, na Aula 1, os detalhes sobre como criar a simulação.][A1simulacao]
+
+#### Resultado da simulação:
+
+**Colocar os resultados aqui:**
+
+***
+## 2) Registrador em VHDL.
+
+Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
+
+- [Crie um novo arquivo](#criar-um-novo-arquivo) com o nome *registrador*;
+- [Adicione](#adicionar-um-arquivo-ao-projeto) ao projeto.
+- [Defina a Top Level Entry](#configurar-a-top-level-entity) para esse arquivo;
+- Adicione ao arquivo a [biblioteca IEEE](#estruturaCodigo) e a clausula de uso para: *ieee.std_logic_1164.all*;
+- [Crie uma *Entity*](#estruturaCodigo) chamada **registrador** ;
+- [Crie uma *Architecture*](#estruturaCodigo) chamada **comportamento**;
+
+## Personalização do código:
+
+### Entity: ###
+
+Para descrever a interface do **registrador**, a sua *Entity*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
+ 
+Além disso, para obter um código reconfigurável, utilizaremos a configuração  **generic**, dentro da *Entity*, para definir a largura de dados do registrador.
+
+Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
+
+O código da *Entity* será similar ao código abaixo:
+
+```
+ entity registrador is
+ 	generic (
+		MAX_BIT : natural := 8
+	);
+      port (DIN : in std_logic_vector(MAX_BIT-1 downto 0);
+           DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
+           ENABLE : in std_logic;
+           CLK, RESET : in std_logic); 
+ end registrador;
+```
+
+### Architecture: ###
+
+O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template](#escolher-os-templates-de-interesse): *Basic Positive Edge Register with Asynchronous Reset and Clock Enable*. Portanto, [insira esse Template](#inserir-o-template-escolhido) dentro da *Architecture*:
+
+
+
+## 3) Criação de um projeto hierárquico:
 
 [Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de revisaoLogicaSequencial;
 
 
+
+
+
+
+
+
+***
+
+###### Fim do documento {#fim}
+[//]: # (inicio dos links)
+
 [AULA1]: https://github.com/Insper/DesignComputadores/wiki/Aula-1
 
 [A1simulacao]: https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
+
