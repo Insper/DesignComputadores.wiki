@@ -2,7 +2,7 @@
 
 1.  Rever lógica sequencial a partir do uso de Templates do Quartus.
 2.  Usar Template do Quartus.
-3.  Visualização RTL e de Tecnologia.
+3.  Visualização RTL.
 4.  Usar projeto hierárquico (Instanciar) em VHDL.
 
 [Ir para o fim do documento](#fim-do-documento)
@@ -160,7 +160,7 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 
 >**Start Analysis & Elaboration**: Analisa o projeto procurando por erros de sintaxe e semântica. Após a execução é possível utilizar o RTL Viewer e navegar pelos arquivos no Project Navigator. 
 
-**Para verificar o circuito resultante da compilação, use:**
+<a name="rtlviewer"></a>**Para verificar o circuito resultante da compilação, use:**
 
 - Tools > Net List Viewers > RTL Viewer
 
@@ -219,7 +219,7 @@ end registrador;
 
 O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template](#escolher-os-templates-de-interesse): *Basic Positive Edge Register with Asynchronous Reset and Clock Enable*. Portanto, [insira esse Template](#inserir-o-template-escolhido) dentro da *Architecture*:
 
-O funcionamento é similar ao flip flop tipo D. Porém a atualização da saída é executada para o vetor todo.
+O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
 ```vhd
 architecture comportamento of registrador is
@@ -228,8 +228,8 @@ architecture comportamento of registrador is
      begin
          -- reset ativo em ALTO
          if RESET = '1' then
-             --DOUT <= "00000000";
-				 DOUT <= (others => '0');
+            --DOUT <= "00000000";
+	    DOUT <= (others => '0');
          -- ativo na subida do CLK
          elsif CLK'event and CLK = '1' then
              if ENABLE='1' then
@@ -241,6 +241,9 @@ architecture comportamento of registrador is
      end process;
  end architecture
 ```
+Compilação:
+
+Verifique se o [resultado](#rtlviewer) da compilação foi o desejado.
 
 ## Simulação: 
 **Inicie uma simulação e crie os vetores de teste:**
