@@ -177,12 +177,14 @@ Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 ![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/74LS08.PNG)
 
 O que está sendo definido no código abaixo?
+```vhd
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+LIBRARY work;
 
-	LIBRARY ieee;
-	USE ieee.std_logic_1164.all;
-	LIBRARY work;
-	
-	entrada1 : IN STD_LOGIC;
+entrada1 : IN STD_LOGIC;
+```
+***
 
 ## Circuito combinacional:
 -   Crie o seguinte circuito combinacional:
@@ -192,34 +194,34 @@ O que está sendo definido no código abaixo?
 -   Compile e crie o código VHDL.
 
 O programa deverá ser similar ao seguinte:
+```vhd
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+LIBRARY work;
+ENTITY circuitoCombinacional IS
+PORT
+(
+	entrada1 : IN STD_LOGIC;
+	entrada2 : IN STD_LOGIC;
+	entrada3 : IN STD_LOGIC;
+	entrada4 : IN STD_LOGIC;
+	entrada5 : IN STD_LOGIC;
+	entrada6 : IN STD_LOGIC;
+	saida : OUT STD_LOGIC
+);
+END circuitoCombinacional;
 
-	LIBRARY ieee;
-	USE ieee.std_logic_1164.all;
-	LIBRARY work;
-	ENTITY circuitoCombinacional IS
-	PORT
-	(
-		entrada1 : IN STD_LOGIC;
-		entrada2 : IN STD_LOGIC;
-		entrada3 : IN STD_LOGIC;
-		entrada4 : IN STD_LOGIC;
-		entrada5 : IN STD_LOGIC;
-		entrada6 : IN STD_LOGIC;
-		saida : OUT STD_LOGIC
-	);
-	END circuitoCombinacional;
-
-	ARCHITECTURE bdf_type OF circuitoCombinacional IS
-		SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
-		SIGNALSYNTHESIZED_WIRE_1 : STD_LOGIC;
-		SIGNALSYNTHESIZED_WIRE_2 : STD_LOGIC;
-	BEGIN
-		SYNTHESIZED_WIRE_<= entrada1 AND entrada2;
-		SYNTHESIZED_WIRE_0 <= entrada3 AND entrada4;
-		SYNTHESIZED_WIRE_1 <= entrada5 AND entrada6;
-		saida <= SYNTHESIZED_WIRE_0 OR SYNTHESIZED_WIRE_1 OR SYNTHESIZED_WIRE_2;
-	END bdf_type;
-
+ARCHITECTURE bdf_type OF circuitoCombinacional IS
+	SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
+	SIGNALSYNTHESIZED_WIRE_1 : STD_LOGIC;
+	SIGNALSYNTHESIZED_WIRE_2 : STD_LOGIC;
+BEGIN
+	SYNTHESIZED_WIRE_<= entrada1 AND entrada2;
+	SYNTHESIZED_WIRE_0 <= entrada3 AND entrada4;
+	SYNTHESIZED_WIRE_1 <= entrada5 AND entrada6;
+	saida <= SYNTHESIZED_WIRE_0 OR SYNTHESIZED_WIRE_1 OR SYNTHESIZED_WIRE_2;
+END bdf_type;
+```
 ## Discussão sobre a sintaxe/semântica.
 
 Como correlacionar o uso de “*SIGNAL*” com uma placa de circuito impresso?
