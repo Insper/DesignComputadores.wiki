@@ -257,6 +257,8 @@ Para testar o registrador, precisaremos de:
 
 [Veja, na Aula 1, os detalhes sobre como criar a simulação.][A1simulacao]
 
+Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
+
 
 
 #### Resultado da simulação:
