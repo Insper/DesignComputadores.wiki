@@ -152,7 +152,8 @@ end comportamento;
 ```
 ## Compilação:
 
-[Defina a Top-Level Entity para](#configurar-a-top-level-entity)  flip_flop.
+Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito [definindo a Top-Level Entity para](#configurar-a-top-level-entity)  para a entidade que testaremos. Neste caso: *flip_flop*. 
+
 
 Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 
