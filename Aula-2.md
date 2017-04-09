@@ -273,7 +273,21 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 ## 3) Criação de um projeto hierárquico:
 
-[Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de revisaoLogicaSequencial;
+O projeto hierárquico é .........................
+
+[Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de pipelineCircuit;
+
+[Adicione ao projeto](#adicionar-um-arquivo-ao-projeto);
+
+Adicione as bibliotecas através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos-templates);
+
+Adicione a entitade através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos-templates);
+
+Nomeie essa entidade como: pipelineCircuit;
+
+Salve o arquivo;
+
+Insira a arquitetura através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos-templates);
 
 
 
@@ -283,7 +297,6 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 
 ***
-
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
