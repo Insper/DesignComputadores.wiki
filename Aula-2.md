@@ -24,7 +24,7 @@
 -   Ou, vá em:
     -   Menu Assignments > Settings > General > Top-Level Entity;
     -   E escolha a Top-Level Entity desejada.
-#### Acessar a biblioteca de modelos:
+#### Acessar a biblioteca de modelos (Templates):
 -   Clique com o botão esquerdo do mouse no editor de texto e escolha:
     -   Insert Template.
 -   Ou, vá em Menu Edit:
@@ -279,21 +279,45 @@ O projeto hierárquico é .........................
 
 [Adicione ao projeto](#adicionar-um-arquivo-ao-projeto);
 
-Adicione as bibliotecas através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos);
+Adicione a biblioteca *IEEE* e a clausula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
 
-Adicione a entitade através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos-templates);
+Adicione a entitade através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
 
 Nomeie essa entidade como: pipelineCircuit;
 
 Salve o arquivo;
 
-Insira a arquitetura através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos);
+Insira a arquitetura através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
 
+Montar o componente
 
+```vhd
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
 
+entity pipelineCircuit is
+	generic (
+		MAX_BIT : natural := 8
+	);
+	port (DIN : in std_logic_vector(MAX_BIT-1 downto 0);
+		  DOUT : out std_logic_vector(MAX_BIT-1 downto MIN_BIT);
+		  ENABLE : in std_logic := '1';
+		  CLK,RST : in std_logic);
+end entity;
 
+architecture comportamento of pipelineCircuit is
+	-- Declarations (optional)
+	signal DIN_DOUT : std_logic_vector(MAX_BIT-1 downto 0);
+	signal DIN_DOUT2: std_logic_vector(MAX_BIT-1 downto 0);
 
-
+begin
+	-- Component Instantiation Statement (optional)
+	-- O mapa de portas precisa ser na mesma posicao (ordem) da definicao da entidade no arquivo dela:
+	logica6 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
+	logica7 : entity work.registrador port map (DIN_DOUT2, DOUT, ENABLE, CLK, RST);
+	DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
+end architecture;
+```
 
 
 ***
