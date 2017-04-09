@@ -273,7 +273,7 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 ## 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é .........................
+O projeto hierárquico é **.........?????????................**
 
 [Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de pipelineCircuit;
 
