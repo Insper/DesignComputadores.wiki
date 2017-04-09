@@ -24,7 +24,7 @@
 -   Ou, vá em:
     -   Menu Assignments > Settings > General > Top-Level Entity;
     -   E escolha a Top-Level Entity desejada.
-#### Acessar a biblioteca de modelos (Templates):
+#### Acessar a biblioteca de modelos:
 -   Clique com o botão esquerdo do mouse no editor de texto e escolha:
     -   Insert Template.
 -   Ou, vá em Menu Edit:
@@ -279,7 +279,7 @@ O projeto hierárquico é .........................
 
 [Adicione ao projeto](#adicionar-um-arquivo-ao-projeto);
 
-Adicione as bibliotecas através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos-templates);
+Adicione as bibliotecas através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos);
 
 Adicione a entitade através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos-templates);
 
@@ -287,7 +287,7 @@ Nomeie essa entidade como: pipelineCircuit;
 
 Salve o arquivo;
 
-Insira a arquitetura através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos-templates);
+Insira a arquitetura através da [biblioteca de modelos] (#acessar-a-biblioteca-de-modelos);
 
 
 
