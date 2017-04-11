@@ -343,6 +343,9 @@ begin
 	DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
 end architecture;
 ```
+## Compilação:
+
+## Simulação:
 
 ***
 
