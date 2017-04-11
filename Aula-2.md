@@ -306,6 +306,8 @@ Referências:
 
 [clausulaUse]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#escolher-os-templates-de-interesse
 
+[concurrentStatements]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#concurrentStatements
+
 [//]: # (###########Links Externos##############)
 
  [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html

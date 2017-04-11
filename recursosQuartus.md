@@ -33,7 +33,8 @@
 	-  Variable Declaration;
 	-  Constant Declaration;
 	-  Component Declaration.
-	
+<a name="concurrentStatements"></a>
+
 - Em *Insert Template > VHDL > Constructs > Concurrent Statements*, veja a sintaxe para:
 	- Combinational Process;
 	- Sequencial Process.
