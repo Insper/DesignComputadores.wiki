@@ -380,4 +380,4 @@ Referências:
 
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
 
-[flipflopD]: https://github.com/Insper/DesignComputadores/wiki/flipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
+[flipflopD]: https://github.com/Insper/DesignComputadores/wiki/esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
