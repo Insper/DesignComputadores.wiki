@@ -345,6 +345,7 @@ end architecture;
 ```
 
 ***
+
 Referências:
 
 [Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
@@ -356,6 +357,9 @@ Referências:
 [Intel Design Examples][designExamplesIntel]
 
 [VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
+
+***
+
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
 [//]: # (inicio dos links)
