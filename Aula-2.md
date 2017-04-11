@@ -15,8 +15,6 @@
 ## Implementações:
 [Crie um novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
 
-[//]: #({ [Os passos estão na atividade anterior.][AULA1] })
-
 >* Três dicas para facilitar a organização e reutilização de código:\
 >        -- Use um arquivo para cada Entidade/Arquitetura(s);\
 >        -- Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;\
@@ -25,16 +23,16 @@
 ***
 ## 1) Flip-Flop em VHDL.
 
-##### Adicionar arquivo ao projeto:#####
+##### Adicionar arquivo ao projeto: #####
 - [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit. 
 - [Adicione esse arquivo ao projeto][adicionarArqProjeto].
 
 ## Estrutura do código: 
 [//]: #({#estruturaCodigo})
 
-**Utilizaremos os modelos VHDL, disponíveis na opção Insert Template, para criar a estrutura do código:**
+**Utilizaremos os modelos VHDL, disponíveis na opção [Insert Template][bibliotecaTemplates], para criar a estrutura do código:**
 
-- Adicione uma cláusula de biblioteca (***Library Clause***) com o nome da biblioteca definido para *IEEE*.
+- Adicione uma cláusula de biblioteca ([*Library Clause*][]) com o nome da biblioteca definido para *IEEE*.
 -   Defina o que irá usar dessa biblioteca (***Use Clause***): *ieee.std_logic_1164.all*.
 -   Crie uma entidade (***Entity***) com o nome: *flip_flop*.
 -   Modifique a cláusula *end* para *end entity.*
@@ -303,6 +301,10 @@ Referências:
 [recursosQuartus]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus
 
 [adicionarArqProjeto]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#adicionar-um-arquivo-ao-projeto
+
+[bibliotecaTemplates]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+
+[clausulaBiblioteca]: 
 
 [//]: # (###########Links Externos##############)
 

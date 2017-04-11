@@ -21,41 +21,45 @@
 -   Ou, vá em Menu Edit:
     -   Insert Template.
 #### Escolher os templates de interesse:
-**Na tela de Insert Template > VHDL:**
-
-- Em Constructs > Design Units, veja a sintaxe para:
+- Em *Insert Template > VHDL > Constructs > Design Units*, veja a sintaxe para:
 	- Library Clause;
 	- Use Clause;
 	- Entity;
 	- Architecture.
 <a name="declaracao"></a>
-- Em Constructs > Declarations, veja a sintaxe para:
+
++ Em *Insert Template > VHDL > Constructs > Declarations*, veja a sintaxe para:
 	- Signal Declaration;
-	- Variable Declaration;
-	- Constant Declaration;
-	- Component Declaration.
+	-  Variable Declaration;
+	-  Constant Declaration;
+	-  Component Declaration.
 	
-- Em Constructs > Concurrent Statements, veja a sintaxe para:
+- Em *Insert Template > VHDL > Constructs > Concurrent Statements*, veja a sintaxe para:
 	- Combinational Process;
 	- Sequencial Process.
 <a name="instanciacao"></a>
-- Em Constructs > Concurrent Statements > Instances, veja a sintaxe para:
+
+- Em *Insert Template > VHDL > Constructs > Concurrent Statements > Instances*, veja a sintaxe para:
 	- Component Instantiation;
 	- Direct Entity Instantiation;
 	- Direct Entity Instantiation w/ Architecture.
+<a name="comandoIF"></a>
 
-- Em Constructs > Sequential Statements, veja a sintaxe para:
+- Em *Insert Template > VHDL > Constructs > Sequential Statements*, veja a sintaxe para:
 	- If Statement.
+<a name="expressoes"></a>
 
-- Em Constructs > Expressions, veja a sintaxe para:
+- Em *Insert Template > VHDL > Constructs > Expressions*, veja a sintaxe para:
 	- Unary Operators;
 	- Binary Operators.
+<a name="registradores"></a>
 
-- Em Logic > Registers, veja a sintaxe para:
+- Em *Insert Template > VHDL > Logic > Registers*, veja a sintaxe para:
 	- Basic Positive Edge Register;
 	- Basic Positive Edge Register with Asynchronous Reset and Clock Enable;
 	- Full-Featured Positive Edge Register with All Secondary Signals.
 
 #### Inserir o template escolhido:
--   Com o cursor na posição do arquivo onde deseja inserir o template:
-    -   Escolha o template desejado e no canto direito inferior da tela de templates, pressione o Insert.
+-  Com o cursor na posição do arquivo onde deseja inserir o *template*:
+    -   Escolha o *template* desejado e no canto direito inferior da tela de templates, pressione o Insert.
+-  Ou, escolha o *template* desejado e copie a parte de interesse e cole no arquivo.
