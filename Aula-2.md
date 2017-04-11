@@ -305,9 +305,10 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 * [Defina a *Top Level Entry*](#configurar-a-top-level-entity) para a entidade desse arquivo;
 
 * Entre o *architecture* e o *begin* dessa *entity*, crie dois *signals*
- do tipo:
-	* std_logic_vector(MAX_BIT-1 downto 0)
- 
+ do tipo *std\_logic\_vector*(MAX_BIT-1 downto 0):
+	* signal DIN_DOUT : std_logic_vector(MAX_BIT-1 downto 0);
+	* signal DIN_DOUT2: std_logic_vector(MAX_BIT-1 downto 0);
+	 
 * Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components](#instanciacao)  do tipo **registrador** e configure o *port map*:
 
 	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
@@ -350,6 +351,9 @@ Referências:
 
 [VHDL Tutorial: Learn by Example][VHDL-LearnByExample]
 
+[Intel Design Examples][designExamplesIntel]
+
+[VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
 [//]: # (inicio dos links)
@@ -367,3 +371,9 @@ Referências:
 [renertaVHDLRefGuide]: http://vhdl.renerta.com
 
 [VHDL-LearnByExample]: http://esd.cs.ucr.edu/labs/tutorial/
+
+[designExamplesIntel]: https://www.altera.com/support/support-resources/design-examples.html
+
+[VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
+
+[CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
