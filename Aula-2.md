@@ -9,8 +9,9 @@
 
 
 ## Implementações:
-Crie um novo projeto, que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial:
+[Crie um novo projeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial:
 * [Os passos estão na atividade anterior.][AULA1] 
+
 >* Três dicas para facilitar a organização e reutilização de código:\
 >        -- Use um arquivo para cada Entidade/Arquitetura(s);\
 >        -- Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;\
@@ -305,11 +306,21 @@ Referências:
 
 [//]: # (inicio dos links)
 
+[//]: # (#####################################)
+[//]: # (###########Links Internos##############)
+
 [AULA1]: https://github.com/Insper/DesignComputadores/wiki/Aula-1
 
 [A1simulacao]: https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
 
 [A2estruturaCodigo]: https://github.com/Insper/DesignComputadores/wiki/Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
+
+[flipflopD]: https://github.com/Insper/DesignComputadores/wiki/esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
+
+[novoProjeto]: https://github.com/Insper/DesignComputadores/wiki/criarProjetoQuartus
+
+
+[//]: # (###########Links Externos##############)
 
  [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
  
@@ -324,5 +335,3 @@ Referências:
 [VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
 
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
-
-[flipflopD]: https://github.com/Insper/DesignComputadores/wiki/esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
