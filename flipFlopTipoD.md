@@ -1,4 +1,4 @@
-### Flip flop tipo D
+### Flip flop tipo D:
 
 ```vhd
 library IEEE;

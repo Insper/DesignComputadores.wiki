@@ -9,7 +9,8 @@
 
 ## Implementações:
 [Crie um novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
-[//]: #(* [Os passos estão na atividade anterior.][AULA1] )
+
+[//]: #([Os passos estão na atividade anterior.][AULA1] )
 
 >* Três dicas para facilitar a organização e reutilização de código:\
 >        -- Use um arquivo para cada Entidade/Arquitetura(s);\
@@ -61,35 +62,8 @@
         *   Q <= dado;
         *   Qbarra <= NOT(dado);
 
-O código final deverá ser do tipo:
-```vhd
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
+O código final deverá ser parecido com [este][codigoFFD].
 
-entity flip_flop is
-port 
-(
-    -- Input ports
-    dado: in STD_LOGIC;
-    clock: in STD_LOGIC; -- := <default_value>;
-    -- Output ports
-    Q: out STD_LOGIC;
-    Qbarra : out STD_LOGIC);
-end flip_flop;
-
-architecture comportamento of flip_flop is
--- Declarations (optional)
-begin
-    -- Update the variable only when updates are enabled
-    process(clock)
-    begin
-        if (rising_edge(clock)) then
-            Q <= dado;
-            Qbarra <= NOT(dado);
-        end if;
-    end process;
-end comportamento;
-```
 ## Compilação:
 
 Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito [definindo a Top-Level Entity para](#configurar-a-top-level-entity)  para a entidade que testaremos. Neste caso: *flip_flop*. 
@@ -318,6 +292,7 @@ Referências:
 
 [novoProjeto]: https://github.com/Insper/DesignComputadores/wiki/criarProjetoQuartus
 
+[codigoFFD]: https://github.com/Insper/DesignComputadores/wiki/flipFlopTipoD
 
 [//]: # (###########Links Externos##############)
 
