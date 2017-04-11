@@ -7,10 +7,9 @@
 
 [Ir para o fim do documento](#fimDocumento).
 
-
 ## Implementações:
-[Crie um novo projeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial:
-* [Os passos estão na atividade anterior.][AULA1] 
+[Crie um novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
+[//]: #(* [Os passos estão na atividade anterior.][AULA1] )
 
 >* Três dicas para facilitar a organização e reutilização de código:\
 >        -- Use um arquivo para cada Entidade/Arquitetura(s);\
