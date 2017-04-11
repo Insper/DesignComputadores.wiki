@@ -7,67 +7,6 @@
 
 [Ir para o fim do documento](#fimDocumento).
 
-### Recursos do Quartus Prime Lite que utilizaremos:
-
-#### Criar um novo arquivo:
--   Menu File > Design Files > VHDL File;
--   Com esse novo arquivo selecionado:
-    -   Menu File > Save As;
-    -   Nomeie o arquivo e salve.
-
-#### Adicionar um arquivo ao projeto:
--   Com esse arquivo selecionado:
-    -   Menu Project > Add Current File to Project.
-#### Configurar a Top Level Entity:
--   Selecione o arquivo que possui a entidade desejada e:
-    -   Vá ao Menu Project > Set as Top Level Entity.
--   Ou, vá em:
-    -   Menu Assignments > Settings > General > Top-Level Entity;
-    -   E escolha a Top-Level Entity desejada.
-#### Acessar a biblioteca de modelos (Templates):
--   Clique com o botão esquerdo do mouse no editor de texto e escolha:
-    -   Insert Template.
--   Ou, vá em Menu Edit:
-    -   Insert Template.
-#### Escolher os templates de interesse:
-**Na tela de Insert Template > VHDL:**
-
-- Em Constructs > Design Units, veja a sintaxe para:
-	- Library Clause;
-	- Use Clause;
-	- Entity;
-	- Architecture.
-<a name="declaracao"></a>
-- Em Constructs > Declarations, veja a sintaxe para:
-	- Signal Declaration;
-	- Variable Declaration;
-	- Constant Declaration;
-	- Component Declaration.
-	
-- Em Constructs > Concurrent Statements, veja a sintaxe para:
-	- Combinational Process;
-	- Sequencial Process.
-<a name="instanciacao"></a>
-- Em Constructs > Concurrent Statements > Instances, veja a sintaxe para:
-	- Component Instantiation;
-	- Direct Entity Instantiation;
-	- Direct Entity Instantiation w/ Architecture.
-
-- Em Constructs > Sequential Statements, veja a sintaxe para:
-	- If Statement.
-
-- Em Constructs > Expressions, veja a sintaxe para:
-	- Unary Operators;
-	- Binary Operators.
-
-- Em Logic > Registers, veja a sintaxe para:
-	- Basic Positive Edge Register;
-	- Basic Positive Edge Register with Asynchronous Reset and Clock Enable;
-	- Full-Featured Positive Edge Register with All Secondary Signals.
-
-#### Inserir o template escolhido:
--   Com o cursor na posição do arquivo onde deseja inserir o template:
-    -   Escolha o template desejado e no canto direito inferior da tela de templates, pressione o Insert.
 
 ## Implementações:
 Crie um novo projeto, que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial:
@@ -95,12 +34,11 @@ Crie um novo projeto, que será utilizado em todas as implementações a seguir,
 -   Crie uma arquitetura (***Architecture***), para essa entidade, com o nome: *comportamento*.
 -   Modifique a cláusula *end* para *end architecture.*
 
-
-
 **Ainda com os modelos do VHDL, criaremos o funcionamento da arquitetura:**
 
 -   Com o cursor na primeira linha após o *begin* do *architecture*;
--   Insira o código do flip-flop: Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
+-   Insira o código do flip-flop: 
+	-   Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
 
 > Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
 
