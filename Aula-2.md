@@ -75,7 +75,7 @@ Crie um novo projeto, que será utilizado em todas as implementações a seguir,
 >* Três dicas para facilitar a organização e reutilização de código:\
 >        -- Use um arquivo para cada Entidade/Arquitetura(s);\
 >        -- Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;\
->        -- Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.  
+>        -- Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade. 
 
 ***
 ## 1) Flip-Flop em VHDL.
@@ -95,12 +95,14 @@ Crie um novo projeto, que será utilizado em todas as implementações a seguir,
 -   Crie uma arquitetura (***Architecture***), para essa entidade, com o nome: *comportamento*.
 -   Modifique a cláusula *end* para *end architecture.*
 
+
+
 **Ainda com os modelos do VHDL, criaremos o funcionamento da arquitetura:**
 
 -   Com o cursor na primeira linha após o *begin* do *architecture*;
 -   Insira o código do flip-flop: Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
 
-> Neste ponto, temos a estrutura do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
+> Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
 
 ## Personalização do código:
 
@@ -377,3 +379,5 @@ Referências:
 [VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
 
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
+
+[flipflopD]: https://github.com/Insper/DesignComputadores/wiki/flipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
