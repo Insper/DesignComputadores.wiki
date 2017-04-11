@@ -82,15 +82,13 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 - Tools > Net List Viewers > RTL Viewer
 
 ## Simulação: 
-**Inicie uma simulação e crie os vetores de teste:**
-
-- File > New > Verification/Debugging Files > University Program VWF
+Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
 
 Para testar o flip-flop, precisaremos de:
 - Sinal de clock;
 - Sinal de entrada de dados.
 
-[Detalhes sobre como criar uma simulação.][A1simulacao]
+[Detalhes sobre como criar uma simulação.][simulacaoVWF]
 
 #### Resultado da simulação:
 
@@ -163,19 +161,13 @@ Compilação:
 Verifique se o [resultado](#rtlviewer) da compilação foi o desejado.
 
 ## Simulação: 
-**Inicie uma [simulação][simulacao] e crie os vetores de teste:**
-
-- File > New > Verification/Debugging Files > University Program VWF
+Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
 
 Para testar o registrador, precisaremos de:
 - Sinal de clock;
 - Sinal de entrada de dados com a largura definida no *generic*.
 
-[Veja, na Aula 1, os detalhes sobre como criar a simulação.][A1simulacao]
-
 Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
-
-
 
 #### Resultado da simulação:
 
@@ -310,7 +302,7 @@ Referências:
 
 [inserirTemplateEscolhido]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#inserir-o-template-escolhido
 
- [simulacao]: https://github.com/Insper/DesignComputadores/wiki/simulacao
+ [simulacaoVWF]: https://github.com/Insper/DesignComputadores/wiki/simulacao
 
 [//]: # (###########Links Externos##############)
 
