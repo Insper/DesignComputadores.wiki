@@ -163,7 +163,7 @@ Compilação:
 Verifique se o [resultado](#rtlviewer) da compilação foi o desejado.
 
 ## Simulação: 
-**Inicie uma simulação e crie os vetores de teste:**
+**Inicie uma [simulação][] e crie os vetores de teste:**
 
 - File > New > Verification/Debugging Files > University Program VWF
 
@@ -309,6 +309,8 @@ Referências:
 [concurrentStatements]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#concurrentStatements
 
 [inserirTemplateEscolhido]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#inserir-o-template-escolhido
+
+ [simulacao]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#simulacao
 
 [//]: # (###########Links Externos##############)
 
