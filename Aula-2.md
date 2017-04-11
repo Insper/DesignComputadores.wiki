@@ -6,9 +6,9 @@
 4.  Usar projeto hierárquico (Instanciar) em VHDL.
 
 ## Conteúdo:
-* [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl)
-* [Implementação de registrador](#2-registrador-em-vhdl)
-* [Projeto hierárquico](#3-cria%C3%A7%C3%A3o-de-um-projeto-hier%C3%A1rquico)
+* [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
+* [Implementação de registrador](#2-registrador-em-vhdl);
+* [Projeto hierárquico](#3-cria%C3%A7%C3%A3o-de-um-projeto-hier%C3%A1rquico).
 
 [Ir para o fim do documento](#fimDocumento).
 
@@ -28,12 +28,10 @@
 - [Adicione esse arquivo ao projeto][adicionarArqProjeto].
 
 ## Estrutura do código: 
-[//]: #({#estruturaCodigo})
-
 **Utilizaremos os modelos VHDL, disponíveis na opção [Insert Template][bibliotecaTemplates], para criar a estrutura do código:**
 
-- Adicione uma cláusula de biblioteca ([*Library Clause*][]) com o nome da biblioteca definido para *IEEE*.
--   Defina o que irá usar dessa biblioteca (***Use Clause***): *ieee.std_logic_1164.all*.
+- Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *IEEE*.
+-   Defina o que irá usar dessa biblioteca ([*Use Clause*][clausulaUse]): *ieee.std_logic_1164.all*.
 -   Crie uma entidade (***Entity***) com o nome: *flip_flop*.
 -   Modifique a cláusula *end* para *end entity.*
 -   Crie uma arquitetura (***Architecture***), para essa entidade, com o nome: *comportamento*.
@@ -304,7 +302,9 @@ Referências:
 
 [bibliotecaTemplates]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
-[clausulaBiblioteca]: 
+[clausulaBiblioteca]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+
+[clausulaUse]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#escolher-os-templates-de-interesse
 
 [//]: # (###########Links Externos##############)
 
