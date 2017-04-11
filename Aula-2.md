@@ -5,12 +5,17 @@
 3.  Visualização RTL.
 4.  Usar projeto hierárquico (Instanciar) em VHDL.
 
+## Conteúdo:
+* [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl)
+* [Implementação de registrador](#2-registrador-em-vhdl)
+* [Projeto hierárquico](#3-cria%C3%A7%C3%A3o-de-um-projeto-hier%C3%A1rquico)
+
 [Ir para o fim do documento](#fimDocumento).
 
 ## Implementações:
 [Crie um novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
 
-[//]: #([Os passos estão na atividade anterior.][AULA1] )
+[//]: #({ [Os passos estão na atividade anterior.][AULA1] })
 
 >* Três dicas para facilitar a organização e reutilização de código:\
 >        -- Use um arquivo para cada Entidade/Arquitetura(s);\
@@ -21,7 +26,8 @@
 ## 1) Flip-Flop em VHDL.
 
 #### Adicionar arquivo ao projeto:
-- Crie o arquivo inicial com o nome: flipFlopCircuit. Adicione esse arquivo ao projeto.
+- [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit. 
+- [Adicione esse arquivo ao projeto].
 
 ## Estrutura do código: 
 [//]: #({#estruturaCodigo})
@@ -88,7 +94,7 @@ Para testar o flip-flop, precisaremos de:
 - Sinal de clock;
 - Sinal de entrada de dados.
 
-[Veja, na Aula 1, os detalhes sobre como criar a simulação.][A1simulacao]
+[Detalhes sobre como criar uma simulação.][A1simulacao]
 
 #### Resultado da simulação:
 
@@ -293,6 +299,9 @@ Referências:
 [novoProjeto]: https://github.com/Insper/DesignComputadores/wiki/criarProjetoQuartus
 
 [codigoFFD]: https://github.com/Insper/DesignComputadores/wiki/flipFlopTipoD
+
+[recursosQuartus]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus
+
 
 [//]: # (###########Links Externos##############)
 
