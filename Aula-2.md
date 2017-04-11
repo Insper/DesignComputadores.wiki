@@ -321,7 +321,8 @@ architecture comportamento of pipelineCircuit is
 
 begin
 	-- Component Instantiation Statement (optional)
-	-- O mapa de portas precisa ser na mesma posicao (ordem) da definicao da entidade no arquivo dela:
+	-- O mapa de portas precisa ser na mesma posição (ordem)
+	--  da definição da entidade no arquivo dela:
 	logica6 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
 	logica7 : entity work.registrador port map (DIN_DOUT2, DOUT, ENABLE, CLK, RST);
 	DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
