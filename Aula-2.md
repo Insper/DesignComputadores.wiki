@@ -310,7 +310,7 @@ Referências:
 
 [inserirTemplateEscolhido]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#inserir-o-template-escolhido
 
- [simulacao]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#simulacao
+ [simulacao]: https://github.com/Insper/DesignComputadores/wiki/simulacao
 
 [//]: # (###########Links Externos##############)
 
