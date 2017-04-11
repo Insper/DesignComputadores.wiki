@@ -25,9 +25,9 @@
 ***
 ## 1) Flip-Flop em VHDL.
 
-#### Adicionar arquivo ao projeto:
+##### Adicionar arquivo ao projeto:#####
 - [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit. 
-- [Adicione esse arquivo ao projeto].
+- [Adicione esse arquivo ao projeto][adicionarArqProjeto].
 
 ## Estrutura do código: 
 [//]: #({#estruturaCodigo})
@@ -302,6 +302,7 @@ Referências:
 
 [recursosQuartus]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus
 
+[adicionarArqProjeto]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#adicionar-um-arquivo-ao-projeto
 
 [//]: # (###########Links Externos##############)
 
