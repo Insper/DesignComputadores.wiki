@@ -134,7 +134,7 @@ end registrador;
 
 ### Architecture: ###
 
-O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template](#escolher-os-templates-de-interesse): *Basic Positive Edge Register with Asynchronous Reset and Clock Enable*. Portanto, [insira esse Template](#inserir-o-template-escolhido) dentro da *Architecture*:
+O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template](#escolher-os-templates-de-interesse): *Basic Positive Edge Register with Asynchronous Reset and Clock Enable*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *Architecture*:
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
@@ -307,6 +307,8 @@ Referências:
 [clausulaUse]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#escolher-os-templates-de-interesse
 
 [concurrentStatements]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#concurrentStatements
+
+[inserirTemplateEscolhido]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#inserir-o-template-escolhido
 
 [//]: # (###########Links Externos##############)
 
