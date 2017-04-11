@@ -174,7 +174,7 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 ## 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component](#instanciacao) dentro da architecture) e interligar essas funções da forma desejada. Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada. 
+O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da architecture) e interligar essas funções da forma desejada. Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada. 
 
 >Existe uma diferença entre [instanciar][instanciacao] um *Component* e [declarar][declaracao] um *Component*. Veja a dirferença nos referidos templates.
 
