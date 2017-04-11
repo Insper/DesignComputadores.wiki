@@ -37,7 +37,7 @@
 	- Use Clause;
 	- Entity;
 	- Architecture.
-	
+<a name="declaracao"></a>
 - Em Constructs > Declarations, veja a sintaxe para:
 	- Signal Declaration;
 	- Variable Declaration;
@@ -187,10 +187,10 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 - [Crie um novo arquivo](#criar-um-novo-arquivo) com o nome *registrador*;
 - [Adicione](#adicionar-um-arquivo-ao-projeto) ao projeto.
-- [Defina a Top Level Entry](#configurar-a-top-level-entity) para esse arquivo;
 - Adicione ao arquivo a [biblioteca IEEE](#escolher-os-templates-de-interesse) e a clausula de uso para: *ieee.std_logic_1164.all*;
 - [Crie uma *Entity*](#escolher-os-templates-de-interesse) chamada **registrador** ;
 - [Crie uma *Architecture*](#escolher-os-templates-de-interesse) chamada **comportamento**;
+- [Defina a Top Level Entry](#configurar-a-top-level-entity) para a entidade desse arquivo;
 
 ## Personalização do código:
 
@@ -273,21 +273,30 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 ## 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é **.........?????????................**
+O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [declaração de um Component](#declaracao) dentro da architecture) e interligar essas funções da forma desejada. A declaração do  Component define as portas da função sendo utilizada. 
 
-[Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de pipelineCircuit;
+Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *top-lovel*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o didretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
 
-[Adicione ao projeto](#adicionar-um-arquivo-ao-projeto);
+Como exemplo, veja a página de suporte da [Intel](https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html).
 
-Adicione a biblioteca *IEEE* e a clausula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+***
+**Criação do projeto:**
 
-Adicione a entitade através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+* [Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de pipelineCircuit;
 
-Nomeie essa entidade como: pipelineCircuit;
+* [Adicione ao projeto](#adicionar-um-arquivo-ao-projeto);
 
-Salve o arquivo;
+* Adicione a biblioteca *IEEE* e a clausula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
 
-Insira a arquitetura através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+* Adicione a entitade através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+
+* Nomeie essa entidade como: pipelineCircuit;
+
+* Salve o arquivo;
+
+* Insira a arquitetura através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+
+* [Defina a Top Level Entry](#configurar-a-top-level-entity) para a entidade desse arquivo;
 
 Montar o componente
 
