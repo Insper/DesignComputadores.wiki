@@ -308,8 +308,9 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
  do tipo:
 	* std_logic_vector(MAX_BIT-1 downto 0)
  
-* Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components](#instanciacao)  do tipo **registrador**;
+* Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components](#instanciacao)  do tipo **registrador** e configure o *port map*:
 
+	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
 
 ```vhd
 library IEEE; 
@@ -340,8 +341,13 @@ begin
 end architecture;
 ```
 
-
 ***
+Referências:
+[Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
+
+[VHDL Language Reference Guide][renertaVHDLRefGuide]
+
+[VHDL Tutorial: Learn by Example][VHDL-LearnByExample]
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
@@ -354,3 +360,9 @@ end architecture;
 [A2estruturaCodigo]: https://github.com/Insper/DesignComputadores/wiki/Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
 
  [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
+ 
+[intelVHDLSupport]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl.html#using
+
+[renertaVHDLRefGuide]: http://vhdl.renerta.com
+
+[VHDL-LearnByExample]: http://esd.cs.ucr.edu/labs/tutorial/
