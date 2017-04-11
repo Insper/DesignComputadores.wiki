@@ -294,9 +294,9 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 	
 *  Configure o *port* dessa *entity*:
 	*  DIN : in std_logic_vector(MAX_BIT-1 downto 0);
-	*	  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
-	*	  ENABLE : in std_logic := '1';
-	*	  CLK,RST : in std_logic);
+	*  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
+	*  ENABLE : in std_logic := '1';
+	*  CLK,RST : in std_logic);
 		  
 * Salve o arquivo;
 
@@ -343,6 +343,7 @@ end architecture;
 
 ***
 Referências:
+
 [Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
 
 [VHDL Language Reference Guide][renertaVHDLRefGuide]
