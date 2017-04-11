@@ -47,7 +47,7 @@
 - Em Constructs > Concurrent Statements, veja a sintaxe para:
 	- Combinational Process;
 	- Sequencial Process.
-
+<a name="instanciacao"></a>
 - Em Constructs > Concurrent Statements > Instances, veja a sintaxe para:
 	- Component Instantiation;
 	- Direct Entity Instantiation;
@@ -266,18 +266,15 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 **Colocar os resultados aqui:**
 
 
-
-
-
-
-
 ## 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [declaração de um Component](#declaracao) dentro da architecture) e interligar essas funções da forma desejada. A declaração do  Component define as portas da função sendo utilizada. 
+O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component](#instanciacao) dentro da architecture) e interligar essas funções da forma desejada. A declaração do  Component define as portas da função sendo utilizada. 
+
+Existe uma diferença entre [instanciar](#instanciacao) um Component e [declarar](#declaracao) um componente. Veja a dirferença nos referidos templates.
 
 Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *top-lovel*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o didretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
 
-Como exemplo, veja a página de suporte da [Intel](https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html).
+Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 ***
 **Criação do projeto:**
@@ -298,7 +295,8 @@ Como exemplo, veja a página de suporte da [Intel](https://www.altera.com/suppor
 
 * [Defina a Top Level Entry](#configurar-a-top-level-entity) para a entidade desse arquivo;
 
-Montar o componente
+* Dentro do *begin* da *architecture* dessa *entity*, [instancie um Component](#instanciacao)  
+
 
 ```vhd
 library IEEE;
@@ -309,7 +307,7 @@ entity pipelineCircuit is
 		MAX_BIT : natural := 8
 	);
 	port (DIN : in std_logic_vector(MAX_BIT-1 downto 0);
-		  DOUT : out std_logic_vector(MAX_BIT-1 downto MIN_BIT);
+		  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
 		  ENABLE : in std_logic := '1';
 		  CLK,RST : in std_logic);
 end entity;
@@ -318,13 +316,13 @@ architecture comportamento of pipelineCircuit is
 	-- Declarations (optional)
 	signal DIN_DOUT : std_logic_vector(MAX_BIT-1 downto 0);
 	signal DIN_DOUT2: std_logic_vector(MAX_BIT-1 downto 0);
-
 begin
 	-- Component Instantiation Statement (optional)
 	-- O mapa de portas precisa ser na mesma posição (ordem)
 	--  da definição da entidade no arquivo dela:
-	logica6 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
-	logica7 : entity work.registrador port map (DIN_DOUT2, DOUT, ENABLE, CLK, RST);
+	reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
+	reg2 : entity work.registrador port map (DIN_DOUT2, DOUT, ENABLE, CLK, RST);
+	-- Conexão entre os registradores:
 	DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
 end architecture;
 ```
@@ -341,3 +339,5 @@ end architecture;
 [A1simulacao]: https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
 
 [A2estruturaCodigo]: https://github.com/Insper/DesignComputadores/wiki/Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
+
+ [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
