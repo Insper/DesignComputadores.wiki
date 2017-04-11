@@ -163,7 +163,7 @@ Compilação:
 Verifique se o [resultado](#rtlviewer) da compilação foi o desejado.
 
 ## Simulação: 
-**Inicie uma [simulação][] e crie os vetores de teste:**
+**Inicie uma [simulação][simulacao] e crie os vetores de teste:**
 
 - File > New > Verification/Debugging Files > University Program VWF
 
