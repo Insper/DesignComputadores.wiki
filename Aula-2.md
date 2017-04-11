@@ -268,9 +268,9 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 ## 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component](#instanciacao) dentro da architecture) e interligar essas funções da forma desejada. A declaração do  Component define as portas da função sendo utilizada. 
+O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component](#instanciacao) dentro da architecture) e interligar essas funções da forma desejada. Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada. 
 
->Existe uma diferença entre [instanciar](#instanciacao) um Component e [declarar](#declaracao) um componente. Veja a dirferença nos referidos templates.
+>Existe uma diferença entre [instanciar](#instanciacao) um *Component* e [declarar](#declaracao) um *Component*. Veja a dirferença nos referidos templates.
 
 Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *top-lovel*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o didretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
 
@@ -283,23 +283,36 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 * [Adicione ao projeto](#adicionar-um-arquivo-ao-projeto);
 
-* Adicione a biblioteca *IEEE* e a clausula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+* Adicione a biblioteca *IEEE* e a cláusula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
 
 * Adicione a entitade através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
 
 * Nomeie essa entidade como: pipelineCircuit;
 
+* Configure o *generic* dessa *entity*:
+	* MAX_BIT : natural := 8
+	
+*  Configure o *port* dessa *entity*:
+	*  DIN : in std_logic_vector(MAX_BIT-1 downto 0);
+	*	  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
+	*	  ENABLE : in std_logic := '1';
+	*	  CLK,RST : in std_logic);
+		  
 * Salve o arquivo;
 
 * Insira a arquitetura através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
 
-* [Defina a Top Level Entry](#configurar-a-top-level-entity) para a entidade desse arquivo;
+* [Defina a *Top Level Entry*](#configurar-a-top-level-entity) para a entidade desse arquivo;
 
-* Dentro do *begin* da *architecture* dessa *entity*, [instancie um Component](#instanciacao)  
+* Entre o *architecture* e o *begin* dessa *entity*, crie dois *signals*
+ do tipo:
+	* std_logic_vector(MAX_BIT-1 downto 0)
+ 
+* Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components](#instanciacao)  do tipo **registrador**;
 
 
 ```vhd
-library IEEE;
+library IEEE; 
 use IEEE.STD_LOGIC_1164.ALL;
 
 entity pipelineCircuit is
