@@ -45,8 +45,6 @@
 -   Na tela de edição que foi aberta:
     -   Use o simbolo da porta AND para abrir a biblioteca.
 
-![Edição de Diagrama](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEdicaoDiagrama.png)
-
 ![Edição de Diagrama](imagens/aula1/TelaEdicaoDiagrama.png)
 
 -   No navegador da biblioteca:
@@ -55,7 +53,7 @@
             -   and2;
             -   OK.
 
-![biblioteca de simbolos](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaBibliotecaSimbolosLogicos.png)
+![biblioteca de simbolos](imagens/aula1/TelaBibliotecaSimbolosLogicos.png)
 
 ## Editar as entradas e saídas do circuito:
 -   Na tela de edição:
@@ -65,7 +63,7 @@
         -   Selecione como saída:
             -   Insira os pinos de saída.
 
-![edicaoPinos](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEdicaoDiagramasEntradaSaida.png)
+![edicaoPinos](imagens/aula1/TelaEdicaoDiagramasEntradaSaida.png)
 
 
 -   Modifique os nomes dos sinais de entrada e de saída:
@@ -74,14 +72,14 @@
         -   Mude para Entrada_2;
         -   Mude para Saida;
 
-![renomearPinos](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRenomearPinos.png)
+![renomearPinos](imagens/aula1/TelaRenomearPinos.png)
 
 ## Para simular é preciso compilar o circuito:
 -   Clique no ícone 'Start Compilation':
     -   E aguarde a finalização do processo;
     -   E verifique se ocorreu algum erro.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaAnalysisElaboration.png)
+![](imagens/aula1/TelaAnalysisElaboration.png)
 
 ## Para simular o circuito, crie uma nova simulação:
 -   Menu File:
@@ -89,14 +87,14 @@
         -   Verification/Debug Files:
             -   University Program VWF;
             -   OK.
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaNovaSimulacao-1.png)
+![](imagens/aula1/TelaNovaSimulacao-1.png)
 
 -   Abrirá uma nova tela com o simulador:
     -   Simulation Waveform Editor.
 
 ## A tela 'Simulation Waveform Editor':
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaSimuladorVazia-1.png)
+![](imagens/aula1/TelaSimuladorVazia-1.png)
 
 ## Selecione os sinais do circuito que deseja ver na simulação:
 -   Menu Edit:
@@ -110,7 +108,7 @@
         -   OK.
     -   OK.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaNodeFinder-1.png)
+![](imagens/aula1/TelaNodeFinder-1.png)
 
 ## Crie os estímulos (sinais) de entrada para a simulação:
 -   Selecione a primeira entrada no seu ícone 'In':
@@ -118,7 +116,7 @@
         -   Em 'Transitions occour', digite 10 e escolha a unidade de “ns” (nanosegundos).
         -   OK.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEstimulosSimulacao-2.png)
+![](imagens/aula1/TelaEstimulosSimulacao-2.png)
 
 -   Faça o mesmo para a segunda entrada e escolha 20 ns.
 -   Note que foi criada a sequência binária da tabela da verdade.
@@ -130,17 +128,17 @@
         -   Set End Time...
             -   Digite 40 (ns).
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaSimulacaoSetEndTime.png)
+![Tela de Simulação](imagens/aula1/TelaSimulacaoSetEndTime.png)
 
 ## Execute a simulação:
 -   Clique no ícone:
     -   Run Functional Simulation.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaRunFunctionalSimulation.png)
+![](imagens/aula1/TelaRunFunctionalSimulation.png)
 
 -   Caso não haja erros, deverá aparecer uma **nova tela** com a simulação.
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaResultadoSimulacao-1.png)
+![](imagens/aula1/TelaResultadoSimulacao-1.png)
 
 -   Verifique se o resultado é coerente com a tabela da verdade dessa porta.
 
@@ -179,7 +177,7 @@ END bdf_type;
 ## Discussão sobre a sintaxe/semântica.
 Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/74LS08.PNG)
+![](imagens/aula1/74LS08.PNG)
 
 O que está sendo definido no código abaixo?
 ```vhd
@@ -194,11 +192,12 @@ entrada1 : IN STD_LOGIC;
 ## Circuito combinacional:
 -   Crie o seguinte circuito combinacional:
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/CircuitoCombinacional-1.png)
+![](imagens/aula1/CircuitoCombinacional-1.png)
 
 -   Compile e crie o código VHDL.
 
 O programa deverá ser similar ao seguinte:
+
 ```vhd
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
@@ -235,7 +234,7 @@ Na definição abaixo, não está declarado se é entrada ou saída, por quê?
 
 SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
 
-![](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/pcb-1A-cortado.jpg)
+![](imagens/aula1/pcb-1A-cortado.jpg)
 
 
 
