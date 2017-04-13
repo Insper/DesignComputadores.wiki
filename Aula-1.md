@@ -17,7 +17,7 @@
 ## Criar projeto no Quartus Prime Lite:
 
 -  Menu File:
-   -  New Project Wizard.
+    -  New Project Wizard.
     
 - Se aparecer a tela informativa:
 	-   Next;.
@@ -28,13 +28,18 @@
 
 -   Project Type:
     -   Empty Project.
+    
 -   Add Files:
     -   Next.
+    
 -   Family, Device & Board Settings:
+
     -   Cyclone IV E;
     -   EP4CE22F17C6 (a FPGA da placa DE0-nano).
+    
 -   EDA Tool Settings:
     -   Next.
+    
 -   Summary:
     -   Finish.
 ***
