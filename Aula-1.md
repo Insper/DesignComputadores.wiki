@@ -46,7 +46,7 @@
     -   Use o simbolo da porta AND para abrir a biblioteca.
 
 ![Edição de Diagrama](https://github.com/Insper/DesignComputadores/blob/master/imagens/aula1/TelaEdicaoDiagrama.png)
-
+![Edição de Diagrama](/imagens/aula1/TelaEdicaoDiagrama.png)
 -   No navegador da biblioteca:
     -   Primitives:
         -   Logic:
