@@ -284,7 +284,7 @@ Referências:
 
 [novoProjeto]: https://github.com/Insper/DesignComputadores/wiki/criarProjetoQuartus
 
-[codigoFFD]: https://github.com/Insper/DesignComputadores/wiki/flipFlopTipoD
+[codigoFFD]: flipFlopTipoD
 
 [recursosQuartus]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus
 
