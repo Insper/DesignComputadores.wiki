@@ -274,7 +274,7 @@ Referências:
 [//]: # (#####################################)
 [//]: # (###########Links Internos##############)
 
-[AULA1]: https://github.com/Insper/DesignComputadores/wiki/Aula-1
+[AULA1]: Aula-1
 
 [A1simulacao]: https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
 
