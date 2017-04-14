@@ -202,6 +202,8 @@ Referências:
 
 [VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
 
+[Livro (open source) sobre VHDL][freeRangeVHDL]
+
 ***
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
@@ -275,3 +277,5 @@ Referências:
 [VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
 
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
+
+[freeRangeVHDL]: http://www.freerangefactory.org
