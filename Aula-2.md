@@ -278,11 +278,11 @@ Referências:
 
 [AULA1]: Aula-1
 
-[A1simulacao]: https://github.com/Insper/DesignComputadores/wiki/Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
+[A1simulacao]: ./Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
 
-[A2estruturaCodigo]: https://github.com/Insper/DesignComputadores/wiki/Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
+[A2estruturaCodigo]: ./Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
 
-[flipflopD]: https://github.com/Insper/DesignComputadores/wiki/esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
+[flipflopD]: ./esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
 
 [novoProjeto]: ./_criarProjetoQuartus
 
@@ -292,21 +292,21 @@ Referências:
 
 [adicionarArqProjeto]:./recursosQuartus#adicionar-um-arquivo-ao-projeto
 
-[bibliotecaTemplates]: .//recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+[bibliotecaTemplates]: ./recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
-[clausulaBiblioteca]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+[clausulaBiblioteca]: ./recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
-[clausulaUse]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#escolher-os-templates-de-interesse
+[clausulaUse]: ./recursosQuartus#escolher-os-templates-de-interesse
 
-[concurrentStatements]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#concurrentStatements
+[concurrentStatements]: ./recursosQuartus#concurrentStatements
 
-[inserirTemplateEscolhido]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#inserir-o-template-escolhido
+[inserirTemplateEscolhido]: ./recursosQuartus#inserir-o-template-escolhido
 
- [simulacaoVWF]: https://github.com/Insper/DesignComputadores/wiki/simulacao
+[simulacaoVWF]: ./_simulacao
 
-[instanciacao]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#instanciacao
+[instanciacao]: ./recursosQuartus#instanciacao
 
-[declaracao]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#declaracao
+[declaracao]: ./recursosQuartus#declaracao
 
 [//]: # (#####################################)
 
