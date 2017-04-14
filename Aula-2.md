@@ -93,9 +93,9 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 - [Crie um novo arquivo][recursosQuartus]  com o nome *`registrador`*;
 - [Adicione][adicionarArqProjeto] esse arquivo ao projeto.
 - Adicione ao arquivo a [biblioteca IEEE][clausulaBiblioteca] e a [cláusula de uso][clausulaUse] para: *`ieee.std_logic_1164.all`*;
-- [Crie uma *Entity*][entidade] chamada *`registrador`* ;
-- [Crie uma *Architecture*][arquitetura] chamada *`comportamento`*;
-- [Defina a *Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
+- Crie uma [*Entity*][entidade] chamada *`registrador`* ;
+- Crie uma [*Architecture*][arquitetura] chamada *`comportamento`*;
+- Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
 ## Personalização do código:
 
@@ -107,7 +107,7 @@ Além disso, para obter um código reconfigurável, utilizaremos a configuraçã
 
 Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
 
-O código da *Entity* será similar a [este código][].
+O código da *Entity* será similar a [este código][entidadeRegistrador].
 
 ### Architecture: ###
 
@@ -115,36 +115,16 @@ O funcionamento do registrador, definido dentro da *Architecture*, será feito c
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
-```vhd
-architecture comportamento of registrador is
- begin
-     process(CLK,RESET)
-     begin
-         -- reset ativo em ALTO
-         if RESET = '1' then
-            --DOUT <= "00000000";
-	    DOUT <= (others => '0');
-         -- ativo na subida do CLK
-         elsif CLK'event and CLK = '1' then
-             if ENABLE='1' then
-                 DOUT <= DIN;
-             else
-                 null;
-             end if;
-         end if;
-     end process;
- end architecture
-```
 Compilação:
 
-Verifique se o [resultado](#rtlviewer) da compilação foi o desejado.
+Verifique se o resultado da compilação foi o desejado, através do [RTL Viewer][compilacao].
 
 ## Simulação: 
 Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
 
 Para testar o registrador, precisaremos de:
 - Sinal de clock;
-- Sinal de entrada de dados com a largura definida no *generic*.
+- Sinal de entrada de dados com a largura definida no *`generic`*.
 
 Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
 
@@ -157,9 +137,9 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da architecture) e interligar essas funções da forma desejada. Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada. 
 
->Existe uma diferença entre [instanciar][instanciacao] um *Component* e [declarar][declaracao] um *Component*. Veja a dirferença nos referidos templates.
+>Existe uma diferença entre [instanciar][instanciacao] um *Component* e [declarar][declaracao] um *`Component`*. Veja a dirferença nos referidos templates.
 
-Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *top-lovel*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o didretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
+Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *`top-lovel`*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o didretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
 
 Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
