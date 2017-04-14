@@ -64,7 +64,7 @@
         *   Q <= dado;
         *   Qbarra <= NOT(dado);
 
-O código final deverá ser parecido com [este](./flipFlopTipoD).
+O código final deverá ser parecido com [este][codigoFFD].
 
 ## Compilação:
 
