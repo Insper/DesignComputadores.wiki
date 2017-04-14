@@ -280,11 +280,11 @@ Referências:
 
 [A2estruturaCodigo]: ./Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
 
-[flipflopD]: ./_esqueletoFlipFlopTipoD
+[flipflopD]:  ./_esqueletoFlipFlopTipoD
 
 [novoProjeto]: ./_criarProjetoQuartus
 
-[codigoFFD]: ./_flipFlopTipoD
+[codigoFFD]:  ./_flipFlopTipoD
 
 [recursosQuartus]: ./_recursosQuartus
 
