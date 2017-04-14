@@ -251,7 +251,7 @@ Referências:
 
 [entidadeRegistrador]: ./_entidadeRegistrador
 
-[codigoPipeline]: ./_pipeline.md
+[codigoPipeline]: ./_pipeline
 
 
 
