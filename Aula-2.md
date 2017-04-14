@@ -280,7 +280,7 @@ Referências:
 
 [A2estruturaCodigo]: ./Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
 
-[flipflopD]: ./_esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
+[flipflopD]: ./_esqueletoFlipFlopTipoD
 
 [novoProjeto]: ./_criarProjetoQuartus
 
