@@ -30,8 +30,8 @@
 ## Estrutura do código: 
 **Utilizaremos os modelos VHDL, disponíveis na opção [Insert Template][bibliotecaTemplates], para criar a estrutura do código:**
 
-- Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *IEEE*.
--   Defina o que irá usar dessa biblioteca ([*Use Clause*][clausulaUse]): *ieee.std_logic_1164.all*.
+- Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *`IEEE`*.
+-   Defina o que irá usar dessa biblioteca ([*Use Clause*][clausulaUse]): *`ieee.std_logic_1164.all`*.
 -   Crie uma entidade ([*Entity*][entidade]) com o nome: *`flip_flop`*.
 -   Modifique a cláusula *`end`* para *`end entity`*.
 -   Crie uma arquitetura ([*Architecture*][arquitetura]), para essa entidade, com o nome: *`comportamento`*.
