@@ -182,6 +182,8 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
 
+O resultados deverá ser similar a [este código][codigoPipeline]. 
+
 ## Compilação:
 
 ## Simulação:
