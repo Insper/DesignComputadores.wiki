@@ -33,7 +33,7 @@
 - Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *IEEE*.
 -   Defina o que irá usar dessa biblioteca ([*Use Clause*][clausulaUse]): *ieee.std_logic_1164.all*.
 -   Crie uma entidade ([*Entity*][entidade]) com o nome: *`flip_flop`*.
--   Modifique a cláusula `*end*` para `*end entity*`.
+-   Modifique a cláusula *`end`* para *`end entity`*.
 -   Crie uma arquitetura ([*Architecture*](arquitetura)), para essa entidade, com o nome: *`comportamento`*.
 -   Modifique a cláusula *end* para *end architecture.*
 
@@ -306,9 +306,9 @@ Referências:
 
 [declaracao]: ./_recursosQuartus#declaracao
 
-[entidade]:  ./_recursosQuartus#escolher-os-templates-de-interesse
+[entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
-[arquitetura]:  ./_recursosQuartus#escolher-os-templates-de-interesse
+[arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
 [//]: # (#####################################)
 

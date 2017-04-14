@@ -4,6 +4,6 @@
 
 [Aula 2 (Revisão de Lógica Sequencial)](./Aula-2)
 
-[Aula 3  (???](./Aula-3)
+[Aula 3  (???)](./Aula-3)
 
 [Aula 4 (???)](./Aula-4)
