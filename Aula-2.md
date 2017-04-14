@@ -282,7 +282,7 @@ Referências:
 
 [flipflopD]: https://github.com/Insper/DesignComputadores/wiki/esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
 
-[novoProjeto]: https://github.com/Insper/DesignComputadores/wiki/criarProjetoQuartus
+[novoProjeto]: https://github.com/Insper/DesignComputadores/wiki/_criarProjetoQuartus
 
 [codigoFFD]: flipFlopTipoD
 
