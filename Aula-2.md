@@ -70,12 +70,7 @@ O código final deverá ser parecido com [este][codigoFFD].
 
 Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito [definindo a Top-Level Entity para][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*. 
 
-
-Utilize o *Start Analysis & Synthesis* para compilar o projeto.
-
-> **Start Analysis & Synthesis**: Analisa o projeto procurando por erros de sintaxe e semântica. Faz a extração da netlist e cria um banco de dados com todos arquivos do projeto. Sintetiza e faz o mapeamento da tecnologia para a lógica existente no projeto.
-
->**Start Analysis & Elaboration**: Analisa o projeto procurando por erros de sintaxe e semântica. Após a execução é possível utilizar o RTL Viewer e navegar pelos arquivos no Project Navigator. 
+[Compile][compilacao] o circuito.
 
 <a name="rtlviewer"></a>**Para verificar o circuito resultante da compilação, use:**
 
@@ -97,36 +92,24 @@ Para testar o flip-flop, precisaremos de:
 
 Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
-- [Crie um novo arquivo](#criar-um-novo-arquivo) com o nome *registrador*;
-- [Adicione](#adicionar-um-arquivo-ao-projeto) ao projeto.
-- Adicione ao arquivo a [biblioteca IEEE](#escolher-os-templates-de-interesse) e a clausula de uso para: *ieee.std_logic_1164.all*;
-- [Crie uma *Entity*](#escolher-os-templates-de-interesse) chamada **registrador** ;
-- [Crie uma *Architecture*](#escolher-os-templates-de-interesse) chamada **comportamento**;
-- [Defina a Top Level Entry](#configurar-a-top-level-entity) para a entidade desse arquivo;
+- [Crie um novo arquivo][recursosQuartus]  com o nome *`registrador`*;
+- [Adicione][adicionarArqProjeto] esse arquivo ao projeto.
+- Adicione ao arquivo a [biblioteca IEEE][clausulaBiblioteca] e a [cláusula de uso][clausulaUse]para: *`ieee.std_logic_1164.all`*;
+- [Crie uma *Entity*][entidade] chamada *`registrador`* ;
+- [Crie uma *Architecture*][arquitetura] chamada *`comportamento`*;
+- [Defina a *Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
 ## Personalização do código:
 
 ### Entity: ###
 
-Para descrever a interface do **registrador**, a sua *Entity*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
+Para descrever a interface do *`registrador`*, a sua *Entity*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
  
 Além disso, para obter um código reconfigurável, utilizaremos a configuração  **generic**, dentro da *Entity*, para definir a largura de dados do registrador.
 
 Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
 
-O código da *Entity* será similar ao código abaixo:
-
-```vhd
-entity registrador is
-generic (
-    MAX_BIT : natural := 8
-);
-port (DIN : in std_logic_vector(MAX_BIT-1 downto 0);
-     DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
-     ENABLE : in std_logic;
-     CLK, RESET : in std_logic); 
-end registrador;
-```
+O código da *Entity* será similar a [este código][].
 
 ### Architecture: ###
 
@@ -276,8 +259,6 @@ Referências:
 
 [AULA1]: Aula-1
 
-[A1simulacao]: ./Aula-1#para-simular-o-circuito-crie-uma-nova-simula%C3%A7%C3%A3o
-
 [A2estruturaCodigo]: ./Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
 
 [flipflopD]:  ./_esqueletoFlipFlopTipoD
@@ -311,6 +292,11 @@ Referências:
 [arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
 [topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
+
+[compilacao]: ./_compilarProjetoQuartus
+
+[entidadeRegistrador]: ./_entidadeRegistrador
+
 
 [//]: # (#####################################)
 

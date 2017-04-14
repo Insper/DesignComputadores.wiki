@@ -1,4 +1,14 @@
 ## Compilar o circuito:
+
+
+Utilize o *Start Analysis & Synthesis* para compilar o projeto.
+
+> **Start Analysis & Synthesis**: Analisa o projeto procurando por erros de sintaxe e semântica. Faz a extração da netlist e cria um banco de dados com todos arquivos do projeto. Sintetiza e faz o mapeamento da tecnologia para a lógica existente no projeto.
+
+>**Start Analysis & Elaboration**: Analisa o projeto procurando por erros de sintaxe e semântica. Após a execução é possível utilizar o RTL Viewer e navegar pelos arquivos no Project Navigator. 
+
+
+
 -   Clique no ícone 'Start Compilation':
     -   E aguarde a finalização do processo;
     -   E verifique se ocorreu algum erro.
