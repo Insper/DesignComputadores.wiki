@@ -267,6 +267,8 @@ Referências:
 
 ***
 
+> ! Spoiler text
+
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
 [//]: # (inicio dos links)
@@ -282,15 +284,15 @@ Referências:
 
 [flipflopD]: https://github.com/Insper/DesignComputadores/wiki/esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
 
-[novoProjeto]: https://github.com/Insper/DesignComputadores/wiki/_criarProjetoQuartus
+[novoProjeto]: ./_criarProjetoQuartus
 
-[codigoFFD]: flipFlopTipoD
+[codigoFFD]: ./flipFlopTipoD
 
-[recursosQuartus]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus
+[recursosQuartus]: ./recursosQuartus
 
-[adicionarArqProjeto]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#adicionar-um-arquivo-ao-projeto
+[adicionarArqProjeto]:./recursosQuartus#adicionar-um-arquivo-ao-projeto
 
-[bibliotecaTemplates]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+[bibliotecaTemplates]: .//recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
 [clausulaBiblioteca]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
@@ -306,7 +308,11 @@ Referências:
 
 [declaracao]: https://github.com/Insper/DesignComputadores/wiki/recursosQuartus#declaracao
 
+[//]: # (#####################################)
+
 [//]: # (###########Links Externos##############)
+
+[//]: # (#####################################)
 
  [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
  
