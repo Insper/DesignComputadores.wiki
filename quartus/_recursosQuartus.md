@@ -1,4 +1,4 @@
-### Localização dos Recursos do Quartus Prime Lite (v.16.0.0):
+# Localização dos Recursos do Quartus Prime Lite (v.16.0.0):
 
 #### Criar um novo arquivo:
 -   Menu File > Design Files > VHDL File;

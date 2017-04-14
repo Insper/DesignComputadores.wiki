@@ -68,7 +68,7 @@ O código final deverá ser parecido com [este][codigoFFD].
 
 ## Compilação:
 
-Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito [definindo a Top-Level Entity para](#configurar-a-top-level-entity)  para a entidade que testaremos. Neste caso: *flip_flop*. 
+Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito [definindo a Top-Level Entity para][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*. 
 
 
 Utilize o *Start Analysis & Synthesis* para compilar o projeto.
@@ -309,6 +309,8 @@ Referências:
 [entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
 [arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
+
+[topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
 [//]: # (#####################################)
 

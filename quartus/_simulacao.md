@@ -5,6 +5,7 @@
         -   Verification/Debug Files:
             -   University Program VWF;
             -   OK.
+            
 ![](imagens/aula1/TelaNovaSimulacao-1.png)
 
 -   Abrirá uma nova tela com o simulador:
