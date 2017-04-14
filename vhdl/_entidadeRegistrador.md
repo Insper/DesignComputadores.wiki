@@ -1,4 +1,6 @@
-** Entidade para o Registrador
+** Entidade para o Registrador: **
+
+Note que o *`generic`* é uma forma de configurar a largura do registrador.
 
 ```vhd
 entity registrador is
