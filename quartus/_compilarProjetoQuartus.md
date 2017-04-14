@@ -1,7 +1,7 @@
 ## Compilar o circuito:
 
 
-Utilize o *Start Analysis & Synthesis* para compilar o projeto.
+Para compilar o projeto, podem ser usadas as seguintes opções:
 
 > **Start Analysis & Synthesis**: Analisa o projeto procurando por erros de sintaxe e semântica. Faz a extração da netlist e cria um banco de dados com todos arquivos do projeto. Sintetiza e faz o mapeamento da tecnologia para a lógica existente no projeto.
 
@@ -16,6 +16,23 @@ Utilize o *Start Analysis & Synthesis* para compilar o projeto.
 ![](imagens/aula1/TelaAnalysisElaboration.png)
 
 
+**Para verificar o circuito resultante da compilação, use:**
+
+- Tools > Net List Viewers > RTL Viewer
+
+
+
+
+
+
+
+
+
+
+
 <a name="fimDocumento"></a> [Ir para o início do documento](#compilar-o-circuito).
+
+
+
 
 [//]: # (inicio dos links)

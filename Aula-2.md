@@ -68,19 +68,17 @@ O código final deverá ser parecido com [este][codigoFFD].
 
 ## Compilação:
 
-Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito [definindo a Top-Level Entity para][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*. 
+Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito definindo a [Top-Level Entity para][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*. 
 
 [Compile][compilacao] o circuito.
 
-<a name="rtlviewer"></a>**Para verificar o circuito resultante da compilação, use:**
-
-- Tools > Net List Viewers > RTL Viewer
+Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao].
 
 ## Simulação: 
 Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
 
 Para testar o flip-flop, precisaremos de:
-- Sinal de clock;
+- Sinal de *`clock`*;
 - Sinal de entrada de dados.
 
 #### Resultado da simulação:
@@ -94,7 +92,7 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 - [Crie um novo arquivo][recursosQuartus]  com o nome *`registrador`*;
 - [Adicione][adicionarArqProjeto] esse arquivo ao projeto.
-- Adicione ao arquivo a [biblioteca IEEE][clausulaBiblioteca] e a [cláusula de uso][clausulaUse]para: *`ieee.std_logic_1164.all`*;
+- Adicione ao arquivo a [biblioteca IEEE][clausulaBiblioteca] e a [cláusula de uso][clausulaUse] para: *`ieee.std_logic_1164.all`*;
 - [Crie uma *Entity*][entidade] chamada *`registrador`* ;
 - [Crie uma *Architecture*][arquitetura] chamada *`comportamento`*;
 - [Defina a *Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
