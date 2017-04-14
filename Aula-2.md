@@ -282,31 +282,31 @@ Referências:
 
 [A2estruturaCodigo]: ./Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
 
-[flipflopD]: ./esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
+[flipflopD]: ./_esqueletoFlipFlopTipoD#esqueleto-vhdl-de-um-flip-flop-tipo-d
 
 [novoProjeto]: ./_criarProjetoQuartus
 
-[codigoFFD]: ./flipFlopTipoD
+[codigoFFD]: ./_flipFlopTipoD
 
-[recursosQuartus]: ./recursosQuartus
+[recursosQuartus]: ./_recursosQuartus
 
-[adicionarArqProjeto]:./recursosQuartus#adicionar-um-arquivo-ao-projeto
+[adicionarArqProjeto]:./_recursosQuartus#adicionar-um-arquivo-ao-projeto
 
-[bibliotecaTemplates]: ./recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+[bibliotecaTemplates]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
-[clausulaBiblioteca]: ./recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+[clausulaBiblioteca]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
-[clausulaUse]: ./recursosQuartus#escolher-os-templates-de-interesse
+[clausulaUse]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
-[concurrentStatements]: ./recursosQuartus#concurrentStatements
+[concurrentStatements]: ./_recursosQuartus#concurrentStatements
 
-[inserirTemplateEscolhido]: ./recursosQuartus#inserir-o-template-escolhido
+[inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
 
 [simulacaoVWF]: ./_simulacao
 
-[instanciacao]: ./recursosQuartus#instanciacao
+[instanciacao]: ./_recursosQuartus#instanciacao
 
-[declaracao]: ./recursosQuartus#declaracao
+[declaracao]: ./_recursosQuartus#declaracao
 
 [//]: # (#####################################)
 
