@@ -111,7 +111,7 @@ O código da *Entity* será similar a [este código][entidadeRegistrador].
 
 ### Architecture: ###
 
-O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template](#escolher-os-templates-de-interesse): *Basic Positive Edge Register with Asynchronous Reset and Clock Enable*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *Architecture*:
+O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template][bibliotecaTemplates] *`Basic Positive Edge Register with Asynchronous Reset and Clock Enable`*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *Architecture*:
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
@@ -135,7 +135,9 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 ## 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da architecture) e interligar essas funções da forma desejada. Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada. 
+O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. 
+Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da architecture) e interligar essas funções da forma desejada. 
+Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada. 
 
 >Existe uma diferença entre [instanciar][instanciacao] um *Component* e [declarar][declaracao] um *`Component`*. Veja a dirferença nos referidos templates.
 
@@ -146,13 +148,13 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 ***
 **Criação do projeto:**
 
-* [Crie o arquivo inicial](#criar-um-novo-arquivo) chamado de pipelineCircuit;
+* [Crie o arquivo inicial][recursosQuartus] chamado de pipelineCircuit;
 
-* [Adicione ao projeto](#adicionar-um-arquivo-ao-projeto);
+* [Adicione ao projeto][adicionarArqProjeto];
 
-* Adicione a biblioteca *IEEE* e a cláusula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+* Adicione a biblioteca *IEEE* e a cláusula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos][bibliotecaTemplates];
 
-* Adicione a entitade através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+* Adicione a entitade através da [biblioteca de modelos][bibliotecaTemplates];
 
 * Nomeie essa entidade como: pipelineCircuit;
 
@@ -167,16 +169,16 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 		  
 * Salve o arquivo;
 
-* Insira a arquitetura através da [biblioteca de modelos](#acessar-a-biblioteca-de-modelos-templates);
+* Insira a arquitetura através da [biblioteca de modelos][bibliotecaTemplates];
 
-* [Defina a *Top Level Entry*](#configurar-a-top-level-entity) para a entidade desse arquivo;
+* [Defina a *Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
 * Entre o *architecture* e o *begin* dessa *entity*, crie dois *signals*
  do tipo *std\_logic\_vector*(MAX_BIT-1 downto 0):
 	* signal DIN_DOUT : std_logic_vector(MAX_BIT-1 downto 0);
 	* signal DIN_DOUT2: std_logic_vector(MAX_BIT-1 downto 0);
 	 
-* Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components](#instanciacao)  do tipo **registrador** e configure o *port map*:
+* Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *port map*:
 
 	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
 
