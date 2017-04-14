@@ -306,6 +306,10 @@ Referências:
 
 [declaracao]: ./_recursosQuartus#declaracao
 
+[entidade]:  ./_recursosQuartus#escolher-os-templates-de-interesse
+
+[arquitetura]:  ./_recursosQuartus#escolher-os-templates-de-interesse
+
 [//]: # (#####################################)
 
 [//]: # (###########Links Externos##############)
