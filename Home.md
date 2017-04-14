@@ -4,4 +4,4 @@
 
 [Aula 2 (Revisão de Lógica Sequencial)](./Aula-2)
 
-[TESTE](./testeA)
+[TESTE](aaa/teste)
