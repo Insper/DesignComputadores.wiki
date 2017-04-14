@@ -32,9 +32,9 @@
 
 - Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *IEEE*.
 -   Defina o que irá usar dessa biblioteca ([*Use Clause*][clausulaUse]): *ieee.std_logic_1164.all*.
--   Crie uma entidade (***Entity***) com o nome: *flip_flop*.
--   Modifique a cláusula *end* para *end entity.*
--   Crie uma arquitetura (***Architecture***), para essa entidade, com o nome: *comportamento*.
+-   Crie uma entidade ([*Entity*][entidade]) com o nome: *`flip_flop`*.
+-   Modifique a cláusula `*end*` para `*end entity*`.
+-   Crie uma arquitetura ([*Architecture*](arquitetura)), para essa entidade, com o nome: *`comportamento`*.
 -   Modifique a cláusula *end* para *end architecture.*
 
 **Ainda com os modelos do VHDL, criaremos o funcionamento da arquitetura:**
@@ -266,8 +266,6 @@ Referências:
 [VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
 
 ***
-
-> ! Spoiler text
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
