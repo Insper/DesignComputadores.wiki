@@ -208,6 +208,8 @@ Referências:
 
 [Livro (open source) sobre VHDL][freeRangeVHDL]
 
+[TESTE](./_bibliotecaIEEE)
+
 ***
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).

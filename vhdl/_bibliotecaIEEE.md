@@ -47,6 +47,8 @@ Funções:
 - 'H': sinal fraco que deve provavelmente ir para 1 (resistor para VCC)
 - '-': Não cuidado. Usado nas comparações quando você não sobre certos bits em um vetor.
 
+
+***
 Este sistema promove ystem promoted a useful set of logic values that typical CMOS logic designs could implement in the vast majority of modeling situations.
 The 'Z' literal makes tri-state buffer logic easy. The 'H' and 'L' weak drives permit wired-AND and wired-OR logic.
 'U' state is the default value for all object declarations so that during simulations uninitialized values are easily detectable and thus easily corrected if necessary. Also represents uninitialised memory values
@@ -54,8 +56,17 @@ But '0' and 'H' combine to produce '0' (because H is weak) and similarly, '1' an
 Let's look at the 'Z' state : it signifies Undriven, or High Impedance (High-Z). Now Z and H combine to produce H because H, though weak, is still stronger than no driver at all.
 It is traditional to use 'X' as a placeholder to indicate "Don't Care" when building truth tables. Once the circuit design is complete and a real circuit is constructed, the 'X' values will no longer exist. They will become some tangible '0' or '1' value but could be either depending on the final design optimisation.
 STD_LOGIC is what is called a resolved type, that means that there is a priority to the signal. For example, 1 and 0 have a higher priority to H or L so if a signal was driven with an L and a 1 simultaneously, the output would be high (logic 1) because 1 has a higher priority than L.
+***
+Este sistema promoveu um conjunto útil de lógica valores que lógica CMOS de desenhos típicos poderia implementar na grande maioria das situações de modelagem.
+O "Z" torna literal de estado triplo lógica buffer fácil. A 'H' e 'L' unidades fraco permitir com fios e sem fios A ou lógica.
+Estado "U" é o valor padrão para todas as declarações do objeto de modo a que durante simulações de valores não inicializada são facilmente detectáveis e assim facilmente corrigidas se necessário. Também representa os valores de memória não inicializada
 
+mas '0' e 'H' se combinam para produzir " 0 " (porque H é fraca) e da mesma forma, '1' e 'L' da colheitadeira para produzir "1". Assim um forte condutor pode legalmente overpower fraco : nenhum dano feito.
+Vejamos o "Z" estado : significa Undriven, ou alta impedância (Alta-Z). Agora Z e H se combinam para produzir H porque H, apesar de fraca, é ainda mais forte do que qualquer driver em todos.
 
+É tradicional para usar 'X' como um marcador para indicar "NÃO" quando a construção de tabelas de verdade. Uma vez que o design do circuito está completo e um circuito real é construído o 'X' valores deixarão de existir. Eles se tornarão visíveis " 0 " ou " 1 " valor mas poderia ser tanto consoante o projeto final de optimização.
+STD_LOGIC é o que é chamado de resolvido, isso significa que o tipo não é uma prioridade para o sinal. Por exemplo, 1 e 0 têm uma prioridade maior para H ou L se um sinal foi conduzido com um L e um 1 em simultâneo, a saída será alta (logic 1) porque 1 tem uma prioridade maior do que L.
+***
 
 A signal is driven with an 'H' and an 'L', the result will be 'W'.
 The resolution table for STD_LOGIC looks something like this:
@@ -78,7 +89,7 @@ The resolution table for STD_LOGIC looks something like this:
 ***
 
 
-The basic VHDL logic operations are defined on this type:
+As operações lógicas básica, The basic VHDL logic operations are defined on this type:
  and, nand, or, nor, xor, xnor, not.
 
 They can be used like the built-in operations on the bits.
