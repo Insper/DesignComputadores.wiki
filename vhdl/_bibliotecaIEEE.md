@@ -7,31 +7,31 @@ O **IEEE** (_Institute of Electrical and Electronics Engineers_) criou a bibliot
 Essa biblioteca define os tipos de dados básicos e algumas funções.
 
 #### Tipos de dados: ####
-- std_ulogic (unsigned int)
-- std_logic  (signed int)
-- std_ulogic_vector (vector unsigned int)
-- std_logic_vector  (vector signed int)
+- std\_ulogic (unsigned int)
+- std\_logic  (signed int)
+- std\_ulogic\_vector (vector unsigned int)
+- std\_logic\_vector  (vector signed int)
 
 #### Funções: ####
-- to_bit
-- to_stdulogic
-- to_bitvector
-- to_stdlogicvector
-- rising_edge
-- falling_edge
-- is_x
+- to\_bit
+- to\_stdulogic
+- to\_bitvector
+- to\_stdlogicvector
+- rising\_edge
+- falling\_edge
+- is\_x
 
 O tipo std_ulogic pode possuir um dos 9 valores abaixo:
 
-- "U": não inicializado. Este sinal ainda não foi definido. (simulação exibe -< XXXX >-)
+- "U": não inicializado. Este sinal ainda não foi definido. (a simulação exibirá -< XXXX >-)
 - "X": desconhecido. Impossível determinar este valor/resultado. Não importa (don't care).
-- '0': nível lógico 0
-- '1': nível lógico 1
-- "Z": alta impedância
+- '0': nível lógico 0.
+- '1': nível lógico 1.
+- "Z": alta impedância.
 - "W": sinal fraco indefinido, não é possível afirmar se ele será 0 ou 1.
-- 'L': sinal fraco que deve provavelmente ir para 0 (resistor para o terra)
-- 'H': sinal fraco que deve provavelmente ir para 1 (resistor para VCC)
-- '-': não importa. Usado nas comparações quando o nível de um sinal não influência no resultado.
+- 'L': sinal fraco que deve, provavelmente, ir para 0 (resistor para o terra).
+- 'H': sinal fraco que deve, provavelmente, ir para 1 (resistor para VCC).
+- '-': não importa. Usado nas comparações quando o nível de um sinal não tem influência no resultado.
 
 ***
 
@@ -45,9 +45,7 @@ STD_LOGIC is what is called a resolved type, that means that there is a priority
 ***
 Este sistema promoveu um conjunto útil de lógica valores que lógica CMOS de desenhos típicos poderia implementar na grande maioria das situações de modelagem.
 O "Z" torna literal de estado triplo lógica buffer fácil. A 'H' e 'L' unidades fraco permitir com fios e sem fios A ou lógica.
-Estado "U" é o valor padrão para todas as declarações do objeto de modo a que durante simulações de valores não inicializada são facilmente detectáveis e assim facilmente corrigidas se necessário. Também representa os valores de memória não inicializada
-
-mas '0' e 'H' se combinam para produzir " 0 " (porque H é fraca) e da mesma forma, '1' e 'L' da colheitadeira para produzir "1". Assim um forte condutor pode legalmente overpower fraco : nenhum dano feito.
+Estado "U" é o valor padrão para todas as declarações do objeto de modo a que durante simulações de valores não inicializados são facilmente detectáveis e assim facilmente corrigidas se necessário. Também representa os valores de memória não inicializada mas '0' e 'H' se combinam para produzir " 0 " (porque H é fraca) e da mesma forma, '1' e 'L' da colheitadeira para produzir "1". Assim um forte condutor pode legalmente overpower fraco : nenhum dano feito.
 Vejamos o "Z" estado : significa Undriven, ou alta impedância (Alta-Z). Agora Z e H se combinam para produzir H porque H, apesar de fraca, é ainda mais forte do que qualquer driver em todos.
 
 Tradicionalmente, usa-se o 'X' como indicador de que o valor desse bit não tem influencia no resultado. Uma vez que o design do circuito está completo e um circuito real é construído o 'X' valores deixarão de existir. Eles se tornarão visíveis " 0 " ou " 1 " valor mas poderia ser tanto consoante o projeto final de optimização.
@@ -55,7 +53,7 @@ STD_LOGIC é o que é chamado de resolvido, isso significa que o tipo não é um
 ***
 
 A signal is driven with an 'H' and an 'L', the result will be 'W'.
-The resolution table for STD_LOGIC looks something like this:
+A tabela de resultados para os sinais STD_LOGIC é a seguinte:
 ***
 
  Valores
