@@ -1,8 +1,12 @@
 
 # Biblioteca IEEE #
 
+O **IEEE** (_Institute of Electrical and Electronics Engineers_) criou a biblioteca de tipos e funções do VHDL. Ela contém os tipos lógicos **std_logic**, chamado de padrão 1164.
 
-O **IEEE** (_Institute of Electrical and Electronics Engineers_) criou a biblioteca VHDL IEEE. E os tipos lógicos **std_logic**, chamando de padrão 1164, que foi estendido pela empresa Synopsys e distribuído gratuitamente com o nome de: `std_logic_1164`
+```vhd
+library IEEE;
+use IEEE.std_logic_1164.all;
+```
 
 Essa biblioteca define os tipos de dados básicos e algumas funções.
 
@@ -12,14 +16,6 @@ Essa biblioteca define os tipos de dados básicos e algumas funções.
 - std\_ulogic\_vector (vector unsigned int)
 - std\_logic\_vector  (vector signed int)
 
-#### Funções: ####
-- to\_bit
-- to\_stdulogic
-- to\_bitvector
-- to\_stdlogicvector
-- rising\_edge
-- falling\_edge
-- is\_x
 
 O tipo std_ulogic pode possuir um dos 9 valores abaixo:
 
@@ -32,6 +28,34 @@ O tipo std_ulogic pode possuir um dos 9 valores abaixo:
 - 'L': sinal fraco que deve, provavelmente, ir para 0 (resistor para o terra).
 - 'H': sinal fraco que deve, provavelmente, ir para 1 (resistor para VCC).
 - '-': não importa. Usado nas comparações quando o nível de um sinal não tem influência no resultado.
+
+
+
+
+A tabela de resolução de valores para os sinais STD_LOGIC é a seguinte:
+
+| U | X | 0 | 1 | Z | W | L | H | - |   |   |
+|---|---|---|---|---|---|---|---|---|---|:---:|
+| U | U | U | U | U | U | U | U | U |   |**U** |
+| U | X | X | X | X | X | X | X | X |   | **X** |
+| U | X | 0 | X | 0 | 0 | 0 | 0 | X |   | **0** |
+| U | X | X | 1 | 1 | 1 | 1 | 1 | X |   | **1** |
+| U | X | 0 | 1 | Z | W | L | H | X |   | **Z** |
+| U | X | 0 | 1 | W | W | W | W | X |   | **W** |
+| U | X | 0 | 1 | L | W | L | W | X |   | **L**|
+| U | X | 0 | 1 | H | W | W | H | X |   | **H** |
+| U | X | X | X | X | X | X | X | X |   | **-** |
+
+
+#### Funções: ####
+- to\_bit
+- to\_stdulogic
+- to\_bitvector
+- to\_stdlogicvector
+- rising\_edge (detecta a borda de subida)
+- falling\_edge  (detecta a borda de descida)
+- is\_x
+
 
 ***
 
@@ -53,31 +77,24 @@ STD_LOGIC é o que é chamado de resolvido, isso significa que o tipo não é um
 ***
 
 A signal is driven with an 'H' and an 'L', the result will be 'W'.
-A tabela de resultados para os sinais STD_LOGIC é a seguinte:
-***
-
- Valores
-
-| U | X | 0 | 1 | Z | W | L | H | - |   |   |
-|---|---|---|---|---|---|---|---|---|---|:---:|
-| U | U | U | U | U | U | U | U | U |   |**U** |
-| U | X | X | X | X | X | X | X | X |   | **X** |
-| U | X | 0 | X | 0 | 0 | 0 | 0 | X |   | **0** |
-| U | X | X | 1 | 1 | 1 | 1 | 1 | X |   | **1** |
-| U | X | 0 | 1 | Z | W | L | H | X |   | **Z** |
-| U | X | 0 | 1 | W | W | W | W | X |   | **W** |
-| U | X | 0 | 1 | L | W | L | W | X |   | **L**|
-| U | X | 0 | 1 | H | W | W | H | X |   | **H** |
-| U | X | X | X | X | X | X | X | X |   | **-** |
 
 ***
 
 
-As operações lógicas básica, The basic VHDL logic operations are defined on this type:
- and, nand, or, nor, xor, xnor, not.
+As operações lógicas básicas:
+- and
+- nand
+- or
+- nor
+- xor
+- xnor
+- not
+
 
 They can be used like the built-in operations on the bits.
 Examples
+
+```vhd
 signal s1, s2 : std_logic;
 ...
 variable v1, v2 : std_logic;
@@ -88,3 +105,4 @@ s2 <= 'X';
 wait for 10 ns;
 s2 <= s1 and v1;   -- '0'
 v2 := s1 or v1;    -- '1'
+```
