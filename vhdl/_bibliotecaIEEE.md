@@ -1,22 +1,18 @@
 
-[[include ref=_pipeline]]
-
-[[embed url=http://www.youtube.com/watch?v=6YbBmqUnoQM]]
+# Biblioteca IEEE #
 
 
 O **IEEE** (_Institute of Electrical and Electronics Engineers_) criou a biblioteca VHDL IEEE. E os tipos lógicos **std_logic**, chamando de padrão 1164, que foi estendido pela empresa Synopsys e distribuído gratuitamente com o nome de: `std_logic_1164`
 
 Essa biblioteca define os tipos de dados básicos e algumas funções.
 
-Tipos de dados:
+#### Tipos de dados: ####
+- std_ulogic (unsigned int)
+- std_logic  (signed int)
+- std_ulogic_vector (vector unsigned int)
+- std_logic_vector  (vector signed int)
 
-- std_ulogic
-- std_logic
-- std_ulogic_vector
-- std_logic_vector
-
-Funções:
-
+#### Funções: ####
 - to_bit
 - to_stdulogic
 - to_bitvector
@@ -25,30 +21,20 @@ Funções:
 - falling_edge
 - is_x
 
-** O tipo std_ulogic pode possuir um dos 9 valores abaixo:
-
-- 'U': não inicializado. This signal hasn't been set yet. (simulation shows -<XXXX>-)
-- 'X': unknown. Impossible to determine this value/result. Dont Care.
-- '0': logic 0
-- '1': logic 1
-- 'Z': High Impedance
-- 'W': Weak signal, can't tell if it should be 0 or 1.
-- 'L': Weak signal that should probably go to 0 (pull down resistor)
-- 'H': Weak signal that should probably go to 1 (pull up resistor)
-- '-': Don't care. Used in comparisons when you don't care about certain bits in a vector.
+O tipo std_ulogic pode possuir um dos 9 valores abaixo:
 
 - "U": não inicializado. Este sinal ainda não foi definido. (simulação exibe -< XXXX >-)
-- "X": desconhecida. Impossível determinar este valor/resultado. Não cuidado.
+- "X": desconhecido. Impossível determinar este valor/resultado. Não importa (don't care).
 - '0': nível lógico 0
 - '1': nível lógico 1
 - "Z": alta impedância
-- "W": sinal fraco, não posso dizer se ele deve ser 0 ou 1.
+- "W": sinal fraco indefinido, não é possível afirmar se ele será 0 ou 1.
 - 'L': sinal fraco que deve provavelmente ir para 0 (resistor para o terra)
 - 'H': sinal fraco que deve provavelmente ir para 1 (resistor para VCC)
-- '-': Não cuidado. Usado nas comparações quando você não sobre certos bits em um vetor.
-
+- '-': não importa. Usado nas comparações quando o nível de um sinal não influência no resultado.
 
 ***
+
 Este sistema promove ystem promoted a useful set of logic values that typical CMOS logic designs could implement in the vast majority of modeling situations.
 The 'Z' literal makes tri-state buffer logic easy. The 'H' and 'L' weak drives permit wired-AND and wired-OR logic.
 'U' state is the default value for all object declarations so that during simulations uninitialized values are easily detectable and thus easily corrected if necessary. Also represents uninitialised memory values
@@ -64,7 +50,7 @@ Estado "U" é o valor padrão para todas as declarações do objeto de modo a qu
 mas '0' e 'H' se combinam para produzir " 0 " (porque H é fraca) e da mesma forma, '1' e 'L' da colheitadeira para produzir "1". Assim um forte condutor pode legalmente overpower fraco : nenhum dano feito.
 Vejamos o "Z" estado : significa Undriven, ou alta impedância (Alta-Z). Agora Z e H se combinam para produzir H porque H, apesar de fraca, é ainda mais forte do que qualquer driver em todos.
 
-É tradicional para usar 'X' como um marcador para indicar "NÃO" quando a construção de tabelas de verdade. Uma vez que o design do circuito está completo e um circuito real é construído o 'X' valores deixarão de existir. Eles se tornarão visíveis " 0 " ou " 1 " valor mas poderia ser tanto consoante o projeto final de optimização.
+Tradicionalmente, usa-se o 'X' como indicador de que o valor desse bit não tem influencia no resultado. Uma vez que o design do circuito está completo e um circuito real é construído o 'X' valores deixarão de existir. Eles se tornarão visíveis " 0 " ou " 1 " valor mas poderia ser tanto consoante o projeto final de optimização.
 STD_LOGIC é o que é chamado de resolvido, isso significa que o tipo não é uma prioridade para o sinal. Por exemplo, 1 e 0 têm uma prioridade maior para H ou L se um sinal foi conduzido com um L e um 1 em simultâneo, a saída será alta (logic 1) porque 1 tem uma prioridade maior do que L.
 ***
 
