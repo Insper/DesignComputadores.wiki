@@ -208,7 +208,7 @@ Referências:
 
 [Livro (open source) sobre VHDL][freeRangeVHDL]
 
-[TESTE](./_bibliotecaIEEE)
+[Tutorial VHDL](./_bibliotecaIEEE)
 
 ***
 
