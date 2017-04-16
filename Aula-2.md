@@ -83,7 +83,9 @@ Para testar o flip-flop, precisaremos de:
 
 #### Resultado da simulação:
 
-**Colocar os resultados aqui:**
+# ==Colocar os resultados aqui:==
+
+<p style="color: red;">Falta fazer as imagens do resutltado.</p>
 
 ***
 ## 2) Registrador em VHDL.
@@ -130,7 +132,9 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 #### Resultado da simulação:
 
-**Colocar os resultados aqui:**
+# ==Colocar os resultados aqui:==
+
+<p style="color: red;">Falta fazer as imagens do resutltado.</p>
 
 
 ## 3) Criação de um projeto hierárquico:
@@ -278,4 +282,6 @@ Referências:
 
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
 
-[freeRangeVHDL]: http://www.freerangefactory.org
+[freeRangeVHDL]: http://github.com/fabriziotappero/Free-Range-VHDL-book
+
+[//]: # (http://www.freerangefactory.org)
