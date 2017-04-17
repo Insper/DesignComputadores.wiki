@@ -29,4 +29,4 @@ begin
 end comportamento;
 ```
 
-![Esquema RTL do Flip-Flop tipo D](../imagens/aula2/flipFlopRTL.png)
+![Esquema RTL do Flip-Flop tipo D](imagens/aula2/flipFlopRTL.png)
