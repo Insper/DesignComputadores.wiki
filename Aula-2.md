@@ -14,7 +14,7 @@
 [Ir para o fim do documento](#fimDocumento).
 
 ## Implementações:
-[Crie um novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
+Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
 
 >* Três dicas para facilitar a organização e reutilização de código:
 >     * Use um arquivo para cada Entidade/Arquitetura(s);
@@ -23,6 +23,10 @@
 
 ***
 ## 1) Flip-Flop em VHDL.
+Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
+<p align="center">
+![Imagem do Flip-Flop](imagens/aula2/registrador_8bits_PCFS-2.svg)
+</p>
 
 **Adicionar arquivo ao projeto:**
 - [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
@@ -61,7 +65,7 @@
          * Neste caso, essa lista usa somente o sinal **_clock_**.
     *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
         * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
-        
+
 ```vhd
 		if (rising_edge(<clock_signal>))
 		if (falling_edge(<clock_signal>))
@@ -186,7 +190,7 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
 
-#**PAREI AQUI**
+# **PAREI AQUI**
 
 O resultado deverá ser similar a [este código][codigoPipeline].
 
