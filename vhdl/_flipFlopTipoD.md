@@ -28,5 +28,6 @@ begin
     end process;
 end comportamento;
 ```
+### Esquema RTL do Flip-Flop do código acima.
 
 ![Esquema RTL do Flip-Flop tipo D](imagens/aula2/flipFlopRTL.png)
