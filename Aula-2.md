@@ -78,15 +78,15 @@ Antes de compilar, devemos definir que somente o arquivo atual será compilado. 
 Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao]. O resultado deve ser parecido com [este][rtlFFD].
 
 ## Simulação:
-Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
+Inicie uma [simulação][simulacaoVWF].
 
 Para testar o flip-flop, precisaremos de:
 - Sinal de *`clock`*;
 - Sinal de entrada de dados.
 
-#### Resultado da simulação:
-[Ver][simulFFD] resultado.
+ Crie esses vetores de teste fazendo com que o sinal de entrada mude aleatóriamente em relação à mudança do `clock`.
 
+Verifique o resultado da sua simulação. Como referência, veja os resultados desta [simulação][simulFFD].
 ***
 ## 2) Registrador em VHDL.
 
@@ -117,23 +117,24 @@ O funcionamento do registrador, definido dentro da *Architecture*, será feito c
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
-[Compile][compilacao] o circuito e verifique se o resultado da compilação foi o desejado, através do [RTL Viewer][compilacao].
+[Compile][compilacao] o circuito e verifique, com o [RTL Viewer][compilacao], se o resultado da compilação foi o [desejado][rtlREG].
 
 ## Simulação:
-Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
-
 Para testar o registrador, precisaremos de:
 - Sinal de clock;
 - Sinal de entrada de dados com a largura definida no *`generic`*.
 
+Inicie uma [simulação][simulacaoVWF].
+
 Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
 
-#### Resultado da simulação:
+Veja uma opção de fazer o [vetor de estímulos][].
+
+Verifique o [resultado][simulREG] da simulação.
 
 # ==Colocar os resultados aqui:==
 
 <p style="color: red;">Falta fazer as imagens do resutltado.</p>
-
 
 ## 3) Criação de um projeto hierárquico:
 
@@ -258,6 +259,12 @@ Referências:
 [rtlFFD]: ./_flipFlopTipoD#esquema-rtl-do-flip-flop-do-c%C3%B3digo-acima
 
 [simulFFD]: ./_simulacaoFFD
+
+[simulREG]: ./_simulacaoRegistrador
+
+[rtlREG]: ./_rtlRegistrador
+
+[vetorREG]: ./
 
 [//]: # (#####################################)
 
