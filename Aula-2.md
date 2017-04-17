@@ -18,16 +18,16 @@
 >* Três dicas para facilitar a organização e reutilização de código:\
 >        -- Use um arquivo para cada Entidade/Arquitetura(s);\
 >        -- Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;\
->        -- Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade. 
+>        -- Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
 
 ***
 ## 1) Flip-Flop em VHDL.
 
 ##### Adicionar arquivo ao projeto: #####
-- [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit. 
+- [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
 - [Adicione esse arquivo ao projeto][adicionarArqProjeto].
 
-## Estrutura do código: 
+## Estrutura do código:
 **Utilizaremos os modelos VHDL, disponíveis na opção [Insert Template][bibliotecaTemplates], para criar a estrutura do código:**
 
 - Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *`IEEE`*.
@@ -40,7 +40,7 @@
 **Ainda com os modelos do VHDL, criaremos o funcionamento da arquitetura:**
 
 -   Com o cursor na primeira linha após o *begin* do *architecture*;
--   Insira o código do flip-flop: 
+-   Insira o código do flip-flop:
 	-   Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
 
 > Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
@@ -57,7 +57,7 @@
 * Definir o funcionamento da arquitetura usando a interface definida:
     * O comando **process()** possui uma lista de sensibilidade que deve conter os sinais que ativam o processo no evento da sua transição de estado:
          * Neste caso, essa lista usa somente o sinal **_clock_**.
-    *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**. 
+    *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
         * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
 		      **if (rising_edge(<clock_signal>))** ou **if (falling_edge(<clock_signal>))**
     *   Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
@@ -68,13 +68,13 @@ O código final deverá ser parecido com [este][codigoFFD].
 
 ## Compilação:
 
-Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito definindo a [Top-Level Entity para][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*. 
+Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito definindo a [Top-Level Entity][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*.
 
 [Compile][compilacao] o circuito.
 
 Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao].
 
-## Simulação: 
+## Simulação:
 Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
 
 Para testar o flip-flop, precisaremos de:
@@ -104,7 +104,7 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 ### Entity: ###
 
 Para descrever a interface do *`registrador`*, a sua *Entity*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
- 
+
 Além disso, para obter um código reconfigurável, utilizaremos a configuração  **generic**, dentro da *Entity*, para definir a largura de dados do registrador.
 
 Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
@@ -121,7 +121,7 @@ Compilação:
 
 Verifique se o resultado da compilação foi o desejado, através do [RTL Viewer][compilacao].
 
-## Simulação: 
+## Simulação:
 Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
 
 Para testar o registrador, precisaremos de:
@@ -139,9 +139,9 @@ Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits
 
 ## 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto. 
-Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da architecture) e interligar essas funções da forma desejada. 
-Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada. 
+O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto.
+Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da architecture) e interligar essas funções da forma desejada.
+Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada.
 
 >Existe uma diferença entre [instanciar][instanciacao] um *Component* e [declarar][declaracao] um *`Component`*. Veja a dirferença nos referidos templates.
 
@@ -164,13 +164,13 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 * Configure o *generic* dessa *entity*:
 	* MAX_BIT : natural := 8
-	
+
 *  Configure o *port* dessa *entity*:
 	*  DIN : in std_logic_vector(MAX_BIT-1 downto 0);
 	*  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
 	*  ENABLE : in std_logic := '1';
 	*  CLK,RST : in std_logic);
-		  
+
 * Salve o arquivo;
 
 * Insira a arquitetura através da [biblioteca de modelos][bibliotecaTemplates];
@@ -181,12 +181,12 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
  do tipo *std\_logic\_vector*(MAX_BIT-1 downto 0):
 	* signal DIN_DOUT : std_logic_vector(MAX_BIT-1 downto 0);
 	* signal DIN_DOUT2: std_logic_vector(MAX_BIT-1 downto 0);
-	 
+
 * Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *port map*:
 
 	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
 
-O resultados deverá ser similar a [este código][codigoPipeline]. 
+O resultados deverá ser similar a [este código][codigoPipeline].
 
 ## Compilação:
 
@@ -271,7 +271,7 @@ Referências:
 [//]: # (#####################################)
 
  [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
- 
+
 [intelVHDLSupport]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl.html#using
 
 [renertaVHDLRefGuide]: http://vhdl.renerta.com
