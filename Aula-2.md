@@ -15,10 +15,10 @@
 ## Implementações:
 [Crie um novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
 
->* Três dicas para facilitar a organização e reutilização de código:\
->        -- Use um arquivo para cada Entidade/Arquitetura(s);\
->        -- Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;\
->        -- Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
+>* Três dicas para facilitar a organização e reutilização de código:
+>     * Use um arquivo para cada Entidade/Arquitetura(s);
+>     * Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
+>     * Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
 
 ***
 ## 1) Flip-Flop em VHDL.
@@ -59,7 +59,8 @@
          * Neste caso, essa lista usa somente o sinal **_clock_**.
     *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
         * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
-		      **if (rising_edge(<clock_signal>))** ou **if (falling_edge(<clock_signal>))**
+
+		      ** if (rising_edge(<clock_signal>)) ** ou ** if (falling_edge(<clock_signal>)) **
     *   Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
         *   Q <= dado;
         *   Qbarra <= NOT(dado);
@@ -72,7 +73,7 @@ Antes de compilar, devemos definir que somente o arquivo atual será compilado. 
 
 [Compile][compilacao] o circuito.
 
-Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao].
+Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao]. O resultado deve ser parecido com [este][FFDRTL].
 
 ## Simulação:
 Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
@@ -117,9 +118,7 @@ O funcionamento do registrador, definido dentro da *Architecture*, será feito c
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
-Compilação:
-
-Verifique se o resultado da compilação foi o desejado, através do [RTL Viewer][compilacao].
+[Compile][compilacao] o circuito e verifique se o resultado da compilação foi o desejado, através do [RTL Viewer][compilacao].
 
 ## Simulação:
 Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
@@ -261,7 +260,7 @@ Referências:
 
 [codigoPipeline]: ./_pipeline
 
-
+[FFDRTL]: ./_flipFlopTipoD
 
 
 [//]: # (#####################################)

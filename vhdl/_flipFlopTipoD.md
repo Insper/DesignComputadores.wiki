@@ -5,7 +5,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
 entity flip_flop is
-port 
+port
 (
     -- Input ports
     dado: in STD_LOGIC;
@@ -28,3 +28,5 @@ begin
     end process;
 end comportamento;
 ```
+
+![Esquema RTL do Flip-Flop tipo D](../imagens/aula2/flipFlopRTL.png)
