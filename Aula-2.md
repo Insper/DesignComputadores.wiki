@@ -60,8 +60,8 @@
     *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
         * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
 ```vhd
-		if (rising_edge(<clock\_signal>))
-		if (falling\_edge(<clock\_signal>))
+		if (rising_edge(<clock_signal>))
+		if (falling_edge(<clock_signal>))
 ```
     *   Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
         *   Q <= dado;
@@ -127,7 +127,7 @@ Inicie uma [simulação][simulacaoVWF].
 
 Como foi definida a largura, de 8 bits, para o registrador, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
 
-Veja uma opção de fazer o [vetor de estímulos][].
+Veja uma opção para fazer o [vetor de estímulos][vetorREG].
 
 Verifique o [resultado][simulREG] da simulação.
 
@@ -263,7 +263,7 @@ Referências:
 
 [rtlREG]: ./_rtlRegistrador
 
-[vetorREG]: ./
+[vetorREG]: ./_simulacaoConfigRegistrador
 
 [//]: # (#####################################)
 
