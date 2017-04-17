@@ -1,3 +1,3 @@
-Resultado do imulção do Flip Flop tipo D:
+### Esquema RTL do Registrador.
 
-![Simulação FFD](imagens/aula2/FFD_Simulacao.png  "Simulação FFD")
+![Esquema RTL do Registrador](imagens/aula2/registradorRTL.png)

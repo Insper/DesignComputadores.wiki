@@ -78,13 +78,11 @@ Antes de compilar, devemos definir que somente o arquivo atual será compilado. 
 Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao]. O resultado deve ser parecido com [este][rtlFFD].
 
 ## Simulação:
-Inicie uma [simulação][simulacaoVWF].
-
 Para testar o flip-flop, precisaremos de:
 - Sinal de *`clock`*;
 - Sinal de entrada de dados.
 
- Crie esses vetores de teste fazendo com que o sinal de entrada mude aleatóriamente em relação à mudança do `clock`.
+Inicie uma [simulação][simulacaoVWF] e crie esses vetores de teste. Faça com que o sinal de entrada mude aleatoriamente em relação à mudança do *`clock`*.
 
 Verifique o resultado da sua simulação. Como referência, veja os resultados desta [simulação][simulFFD].
 ***
@@ -101,17 +99,17 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 ## Personalização do código:
 
-### Entity: ###
+**Entity:**
 
 Para descrever a interface do *`registrador`*, a sua *Entity*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
 
-Além disso, para obter um código reconfigurável, utilizaremos a configuração  **generic**, dentro da *Entity*, para definir a largura de dados do registrador.
+Além disso, para obter um código reconfigurável, utilizaremos a configuração  **generic**, dentro da *Entity*, para definir a largura de dados do registrador (utilizaremos 8 bits).
 
 Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
 
 O código da *Entity* será similar a [este código][entidadeRegistrador].
 
-### Architecture: ###
+**Architecture:**
 
 O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template][bibliotecaTemplates] *`Basic Positive Edge Register with Asynchronous Reset and Clock Enable`*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *Architecture*:
 
@@ -119,14 +117,15 @@ O funcionamento é similar ao flip flop tipo D, porém, a atualização da saíd
 
 [Compile][compilacao] o circuito e verifique, com o [RTL Viewer][compilacao], se o resultado da compilação foi o [desejado][rtlREG].
 
-## Simulação:
+**Simulação:**
+
 Para testar o registrador, precisaremos de:
 - Sinal de clock;
 - Sinal de entrada de dados com a largura definida no *`generic`*.
 
 Inicie uma [simulação][simulacaoVWF].
 
-Como o registrador será de 8 bits, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
+Como foi definida a largura, de 8 bits, para o registrador, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
 
 Veja uma opção de fazer o [vetor de estímulos][].
 
