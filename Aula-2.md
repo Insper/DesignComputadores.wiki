@@ -8,8 +8,7 @@
 ## Conteúdo:
 * [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
 * [Implementação de registrador](#2-registrador-em-vhdl);
-* [Projeto hierárquico](#3-cria%C3%A7%C3%A3o-de-um-projeto-hier%C3%A1rquico).
-
+* [Projeto hierárquico](#projHierarquico).
 
 
 [Ir para o fim do documento](#fimDocumento).
@@ -62,13 +61,16 @@
          * Neste caso, essa lista usa somente o sinal **_clock_**.
     *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
         * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
+        
 ```vhd
 		if (rising_edge(<clock_signal>))
 		if (falling_edge(<clock_signal>))
 ```
-    *   Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
-        *   Q <= dado;
-        *   Qbarra <= NOT(dado);
+
+Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
+
+*   Q <= dado;
+*   Qbarra <= NOT(dado);
 
 O código final deverá ser parecido com [este][codigoFFD].
 
@@ -134,6 +136,7 @@ Veja uma opção para fazer o [vetor de estímulos][vetorREG].
 
 Verifique o [resultado][simulREG] da simulação.
 
+<a name="projHierarquico"></a>
 ## 3) Criação de um projeto hierárquico:
 
 O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto.
@@ -172,7 +175,7 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 * Insira a arquitetura através da [biblioteca de modelos][bibliotecaTemplates];
 
-* [Defina a *Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
+* Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
 * Entre o *architecture* e o *begin* dessa *entity*, crie dois *signals*
  do tipo *std\_logic\_vector*(MAX_BIT-1 downto 0):
@@ -183,7 +186,9 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
 
-O resultados deverá ser similar a [este código][codigoPipeline].
+#**PAREI AQUI**
+
+O resultado deverá ser similar a [este código][codigoPipeline].
 
 **Compilação:**
 
