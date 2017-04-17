@@ -97,7 +97,7 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 - Crie uma [*Architecture*][arquitetura] chamada *`comportamento`*;
 - Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
-## Personalização do código:
+**Personalização do código:**
 
 **Entity:**
 
@@ -130,10 +130,6 @@ Como foi definida a largura, de 8 bits, para o registrador, o vetor de teste pod
 Veja uma opção para fazer o [vetor de estímulos][vetorREG].
 
 Verifique o [resultado][simulREG] da simulação.
-
-# ==Colocar os resultados aqui:==
-
-<p style="color: red;">Falta fazer as imagens do resutltado.</p>
 
 ## 3) Criação de um projeto hierárquico:
 
@@ -186,9 +182,11 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 O resultados deverá ser similar a [este código][codigoPipeline].
 
-## Compilação:
+** Compilação: **
 
-## Simulação:
+
+
+** Simulação: **
 
 ***
 
