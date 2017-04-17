@@ -59,8 +59,10 @@
          * Neste caso, essa lista usa somente o sinal **_clock_**.
     *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
         * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
-
-		      ** if (rising_edge(<clock_signal>)) ** ou ** if (falling_edge(<clock_signal>)) **
+```vhd
+		if (rising_edge(<clock\_signal>))
+		if (falling\_edge(<clock\_signal>))
+```
     *   Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
         *   Q <= dado;
         *   Qbarra <= NOT(dado);
@@ -83,10 +85,7 @@ Para testar o flip-flop, precisaremos de:
 - Sinal de entrada de dados.
 
 #### Resultado da simulação:
-
-# ==Colocar os resultados aqui:==
-
-<p style="color: red;">Falta fazer as imagens do resutltado.</p>
+[Ver][simulFFD] resultado.
 
 ***
 ## 2) Registrador em VHDL.
@@ -258,6 +257,7 @@ Referências:
 
 [rtlFFD]: ./_flipFlopTipoD#esquema-rtl-do-flip-flop-do-c%C3%B3digo-acima
 
+[simulFFD]: ./_simulacaoFFD
 
 [//]: # (#####################################)
 
