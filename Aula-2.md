@@ -10,6 +10,8 @@
 * [Implementação de registrador](#2-registrador-em-vhdl);
 * [Projeto hierárquico](#3-cria%C3%A7%C3%A3o-de-um-projeto-hier%C3%A1rquico).
 
+
+
 [Ir para o fim do documento](#fimDocumento).
 
 ## Implementações:
@@ -23,11 +25,12 @@
 ***
 ## 1) Flip-Flop em VHDL.
 
-##### Adicionar arquivo ao projeto: #####
+**Adicionar arquivo ao projeto:**
 - [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
 - [Adicione esse arquivo ao projeto][adicionarArqProjeto].
 
-## Estrutura do código:
+**Estrutura do código:**
+
 **Utilizaremos os modelos VHDL, disponíveis na opção [Insert Template][bibliotecaTemplates], para criar a estrutura do código:**
 
 - Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *`IEEE`*.
@@ -45,7 +48,7 @@
 
 > Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
 
-## Personalização do código:
+**Personalização do código:**
 
 **A personalização possui os seguintes passos:**
 
@@ -69,7 +72,7 @@
 
 O código final deverá ser parecido com [este][codigoFFD].
 
-## Compilação:
+**Compilação:**
 
 Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito definindo a [Top-Level Entity][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*.
 
@@ -77,7 +80,7 @@ Antes de compilar, devemos definir que somente o arquivo atual será compilado. 
 
 Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao]. O resultado deve ser parecido com [este][rtlFFD].
 
-## Simulação:
+**Simulação:**
 Para testar o flip-flop, precisaremos de:
 - Sinal de *`clock`*;
 - Sinal de entrada de dados.
@@ -182,15 +185,15 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 O resultados deverá ser similar a [este código][codigoPipeline].
 
-** Compilação: **
+**Compilação:**
 
 
 
-** Simulação: **
+**Simulação:**
 
 ***
 
-Referências:
+**Referências:**
 
 [Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
 
