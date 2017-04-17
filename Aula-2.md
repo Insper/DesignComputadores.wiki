@@ -73,7 +73,7 @@ Antes de compilar, devemos definir que somente o arquivo atual será compilado. 
 
 [Compile][compilacao] o circuito.
 
-Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao]. O resultado deve ser parecido com [este][FFDRTL].
+Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao]. O resultado deve ser parecido com [este][rtlFFD].
 
 ## Simulação:
 Inicie uma [simulação][simulacaoVWF] e crie os vetores de teste.
@@ -218,10 +218,6 @@ Referências:
 [//]: # (#####################################)
 [//]: # (###########Links Internos##############)
 
-[AULA1]: Aula-1
-
-[A2estruturaCodigo]: ./Aula-2#estrutura-do-c%C3%B3digo-estruturacodigo
-
 [flipflopD]:  ./_esqueletoFlipFlopTipoD
 
 [novoProjeto]: ./_criarProjetoQuartus
@@ -260,7 +256,7 @@ Referências:
 
 [codigoPipeline]: ./_pipeline
 
-[FFDRTL]: ./_flipFlopTipoD
+[rtlFFD]: ./_flipFlopTipoD#esquema-rtl-do-flip-flop-do-c%C3%B3digo-acima
 
 
 [//]: # (#####################################)
