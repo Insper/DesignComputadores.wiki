@@ -25,7 +25,7 @@ Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementa�
 ## 1) Flip-Flop em VHDL.
 Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
 
-![Imagem do Flip-Flop](imagens/aula2/registrador_8bits_PCFS-2.png)
+![Imagem do Flip-Flop](imagens/aula2/FF_D.png)
 
 
 **Adicionar arquivo ao projeto:**
@@ -96,6 +96,9 @@ Inicie uma [simulação][simulacaoVWF] e crie esses vetores de teste. Faça com 
 Verifique o resultado da sua simulação. Como referência, veja os resultados desta [simulação][simulFFD].
 ***
 ## 2) Registrador em VHDL.
+Queremos implementar o registrador de 8 bits mostrado abaixo:
+
+![Imagem do Registrador](imagens/aula2/registrador8bitsPCFS.png)
 
 Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
