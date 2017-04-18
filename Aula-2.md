@@ -218,7 +218,7 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 
 [Livro (open source) sobre VHDL][freeRangeVHDL]
 
-[Tutorial VHDL](./_bibliotecaIEEE)
+[Referência Rápida VHDL](./_vhdlBasico)
 
 ***
 
@@ -276,7 +276,7 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 [rtlREG]: ./_rtlRegistrador
 
 [vetorREG]: ./_simulacaoConfigRegistrador
- 
+
 [//]: # (#####################################)
 
 [//]: # (###########Links Externos##############)
