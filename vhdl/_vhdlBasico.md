@@ -80,51 +80,54 @@ Possuem propósito especial e não devem ser utilizadas para declarar identifica
 
 | Palavra  | Utilização |  
 |--|---|
-| abs | Operador, valor absoluto do operando direito. Não () necessário. |
+| abs | Operador, valor absoluto do operando à direita. Não usa: () |
 | access | Usado para definir um tipo de acesso, um ponteiro |
-| after | Especifica um tempo após NOW |
+| after | Especifica um atraso |
 | alias | Criar outro nome para um identificador existente |
-| all | Dereferences o que precede o .all |
-| and | Operador, lógico "e" de operandos esquerdo e direito |
-| architecture | Arquitetura uma unidade de design secundário |
+| all | Desreferencia o que precede o .all |
+| and | Operador lógico "e". Operandos ficam à esquerda e direita |
+| architecture | Unidade de projeto |
 | array | Usado para definir um array, vetor ou matriz |
-| assert | Costumava ter uma verificação de programa em si mesma |
-| attribute | Usado para declarar funções de atributo |
-| begin | Início de um par de início final |
+| assert | Verificação do programa feita por ele mesmo |
+| attribute | Usado para declarar atributos de funções |
+| begin | Início de um trecho definido por begin/end |
 | block | Início de uma estrutura de bloco |
-| body | Designa um corpo de procedimento em vez de declaração |
-| buffer | Um modo de um sinal, mantém um valor |
-| bus | Um modo de um sinal, pode ter vários drivers |
-| case | Parte de uma declaração de caso |
+| body | Designa um corpo de procedimento em vez de declaração **???????????** |
+| buffer | Um modo de um sinal |
+| bus | Um modo de um sinal, pode ter vários sinais internos |
+| case | Parte do comando case |
 | component | Inicia a definição de um componente |
 | configuration | Uma unidade de projeto primária |
-| constant | Declara que um identificador deve ser somente leitura |
-| disconnect | Condição do driver de sinal |
-| downto | Meio de um intervalo de 31 downto 0 |
-| else | Parte da declaração "if", se cond então ... else ... end if; |
-| elsif | Parte da declaração "if", se cond então ... elsif cond ... |
-| end | Parte de muitas declarações, pode ser seguido por palavra e id |
+| constant | Declara que um identificador é somente de leitura |
+| disconnect | Condição de um sinal |
+| downto | Indica um intervalo decrescente: 31 downto 0 |
+| else | Parte do comando "if" |
+| elsif | Parte do comando "if" |
+| end | Parte de muitos comandos, pode ser seguido por palavra reservada ou identificador |
 | entity | Uma unidade de projeto primária |
-| exit | Instrução seqüencial, usada em loops |
-| file | Usado para declarar um tipo de arquivo |
-| for | Início de uma instrução loop de tipo |
+| exit | Instrução seqüencial, usada em laços |
+| file | Usado para declarar um arquivo |
+| for | Início de um comando de laço |
 | function | Inicia declaração e corpo de uma função |
 | generate | Fazer cópias, possivelmente usando um parâmetro |
 | generic | Introduz uma parte genérica de uma declaração |
-| group | Coleção de tipos que podem obter um atributo |
+| group | Coleção de tipos que podem receber um atributo |
 | guarded | Causa uma espera até que um sinal mude de Falso para Verdadeiro |
-| if | Usado em declarações "if" |
-| impure | Uma função impura é assumida como tendo efeitos colaterais |
-| in | Indica um parâmetro somente na entrada, não alterado |
-| inertial | Sinal, mantém um valor |
-| inout | Indica que um parâmetro é usado e calculado dentro e fora |
+| if | Usado no comando "if" |
+| impure | Uma função impura é suposta como tendo efeitos colaterais |
+| in | Indica um parâmetro de entrada |
+| inertial | Característica de um sinal |
+| inout | Indica que um parâmetro é de entrada e saída |
 | is | Usado como um conectivo em várias declarações |
-| label | Usado na declaração de atributo como especificação de entidade |
-| library | Contexto, designa um nome de biblioteca simples |
+| label | Nome de atributo usado como especificação de entidade |
+| library | Designa um nome de biblioteca |
 | linkage | Um modo para uma porta, usado como buffer e inout |
 | literal | Usado na declaração de atributo como especificação de entidade |
-| loop | Instrução seqüencial, loop ... loop final; |
-| map | Usado para mapear os parâmetros reais, como no mapa de porta |
+| loop | Instrução sequencial: loop ... end loop; |
+| map | Usado para mapear parâmetros, como no port map |
+
+# PAREI AQUI
+
 | mod | Operador, operando à esquerda modulo direito operando |
 | nand | Operador, "nand" de operandos esquerdo e direito |
 | new | Aloca memória e retorna ponteiro de acesso |
