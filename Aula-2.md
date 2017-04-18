@@ -96,9 +96,9 @@ Verifique o resultado da sua simulação. Como referência, veja os resultados d
 ***
 ## 2) Registrador em VHDL.
 Queremos implementar o registrador de 8 bits mostrado abaixo:
-<div style="text-align:center" markdown="1">
+
 ![Imagem do Registrador](imagens/aula2/registrador8bitsPCFS.png)
-</div>
+
 Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 - [Crie um novo arquivo][recursosQuartus]  com o nome *`registrador`*;
@@ -276,7 +276,7 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 [rtlREG]: ./_rtlRegistrador
 
 [vetorREG]: ./_simulacaoConfigRegistrador
-
+ 
 [//]: # (#####################################)
 
 [//]: # (###########Links Externos##############)
