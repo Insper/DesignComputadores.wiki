@@ -25,11 +25,8 @@ Crie um [novo projeto][novoProjeto], que ser√° utilizado em todas as implementa√
 ## 1) Flip-Flop em VHDL.
 Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
 
-<div style="text-align:center" markdown="1">
 ![Imagem do Flip-Flop](imagens/aula2/FF_D.png)
-</div>
 
-<br>
 **Adicionar arquivo ao projeto:**
 - [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
 - [Adicione esse arquivo ao projeto][adicionarArqProjeto].
