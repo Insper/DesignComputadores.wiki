@@ -184,21 +184,23 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 * Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
 * Entre o *architecture* e o *begin* dessa *entity*, crie dois *signals*
- do tipo *std\_logic\_vector*(MAX_BIT-1 downto 0):
-	* signal DIN_DOUT : std_logic_vector(MAX_BIT-1 downto 0);
-	* signal DIN_DOUT2: std_logic_vector(MAX_BIT-1 downto 0);
+ do tipo *std\_logic\_vector(MAX_BIT-1 downto 0)*:
+	* signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
+	* signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
 
 * Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *port map*:
 
-	* reg1 : entity work.registrador port map (DIN, DIN_DOUT, ENABLE, CLK, RST);
-
+	* registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
+	* registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
 # **PAREI AQUI**
 
 O resultado deverá ser similar a [este código][codigoPipeline].
 
 **Compilação:**
 
+**Verificação:**
 
+Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão da direita escolher: **`Conectivity Details`**
 
 **Simulação:**
 
