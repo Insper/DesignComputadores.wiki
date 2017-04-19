@@ -80,7 +80,7 @@ Possuem propósito especial e não devem ser utilizadas para declarar identifica
 
 | Palavra  | Utilização |  
 |--|---|
-| abs | Operador, valor absoluto do operando à direita. Não usa: () |
+| abs | Operador. Valor absoluto do operando à direita. Não usa: () |
 | access | Usado para definir um tipo de acesso, um ponteiro |
 | after | Especifica um atraso |
 | alias | Criar outro nome para um identificador existente |
@@ -92,7 +92,7 @@ Possuem propósito especial e não devem ser utilizadas para declarar identifica
 | attribute | Usado para declarar atributos de funções |
 | begin | Início de um trecho definido por begin/end |
 | block | Início de uma estrutura de bloco |
-| body | Designa um corpo de procedimento em vez de declaração **???????????** |
+| body | Utilizado na declaração de pacote: "package body" |
 | buffer | Um modo de um sinal |
 | bus | Um modo de um sinal, pode ter vários sinais internos |
 | case | Parte do comando case |
@@ -105,7 +105,7 @@ Possuem propósito especial e não devem ser utilizadas para declarar identifica
 | elsif | Parte do comando "if" |
 | end | Parte de muitos comandos, pode ser seguido por palavra reservada ou identificador |
 | entity | Uma unidade de projeto primária |
-| exit | Instrução seqüencial, usada em laços |
+| exit | Instrução sequencial, usada em laços |
 | file | Usado para declarar um arquivo |
 | for | Início de um comando de laço |
 | function | Inicia declaração e corpo de uma função |
@@ -122,64 +122,61 @@ Possuem propósito especial e não devem ser utilizadas para declarar identifica
 | label | Nome de atributo usado como especificação de entidade |
 | library | Designa um nome de biblioteca |
 | linkage | Um modo para uma porta, usado como buffer e inout |
-| literal | Usado na declaração de atributo como especificação de entidade |
+| literal | Usado na declaração de atributo de grupos |
 | loop | Instrução sequencial: loop ... end loop; |
-| map | Usado para mapear parâmetros, como no port map |
-
-# PAREI AQUI
-
-| mod | Operador, operando à esquerda modulo direito operando |
-| nand | Operador, "nand" de operandos esquerdo e direito |
+| map | Usado para mapear parâmetros, como no _port map_ |
+| mod | Operador. Módulo do operando à esquerda pelo operando da direita |
+| nand | Operador. "NAND" entre operandos da esquerda e direita |
 | new | Aloca memória e retorna ponteiro de acesso |
-| next | Instrução seqüencial, usada em loops |
-| nor | Operador ", nem" de operandos esquerdo e direito |
-| not | Operador, complemento de operando à direita |
-| null | Uma instrução seqüencial e um valor |
-| of | Usado em declarações de tipo, de Real; |
+| next | Instrução sequencial, usada em laços (loop) |
+| nor | Operador. "NOR" de operandos à esquerda e direita |
+| not | Operador. complemento de operando à direita |
+| null | Pode ser uma instrução sequencial que não faz nada ou um valor |
+| of | Usado em declarações de tipo: nome "of" TIPO; |
 | on | Usado como um conectivo em várias declarações |
-| open | Característica inicial do arquivo |
-| or | Operador, lógico "ou" de operandos esquerdo e direito |
-| others | Preencher os dados em falta, possivelmente todos |
-| out | Indica que um parâmetro é calculado e |
-| package | Ackage uma unidade de projeto, também pacote corpo |
-| port | Definição de interface, também mapa de porta |
-| postponed | Fazer o processo esperar por todos os processos não adiados para suspender |
-| procedure | Procedimento de programação típico |
-| process | Código sequencial ou concorrente a ser executado |
+| open | Trabalhar com arquivo |
+| or | Operador. "OU" lógico entre operandos da esquerda e direita |
+| others | Preencher os dados faltantes, pode até ser todos |
+| out | Indica que um que é uma saída |
+| package | Uma unidade de projeto contendo subprogramas, funções, componentes, etc... Também pode ser: package body |
+| port | Definição de interface. Também pode ser: port map |
+| postponed | Faz o "process" esperar por todos os processos não adiados |
+| procedure | Um procedimento de programação |
+| process | Define o código sequencial ou concorrente a ser executado |
 | pure | Uma função pura pode não ter efeitos secundários |
-| range | Utilizado nas definições de tipo, gama 1 a 10; |
-| record | Usado para definir um novo tipo de registro |
-| register | Modificador de parâmetro de sinal |
-| reject | Cláusula no mecanismo de atraso, seguido ser um tempo |
-| rem | Operador, restante do operando esquerdo dividido por |
-| report | Instrução e cláusula na instrução assert, saída de string |
-| return | Declaração em procedimento ou função |
-| rol | Operando esquerdo operado à esquerda pelo operando à direita |
-| ror | Operando esquerdo operado à direita pelo operando à direita |
-| select | Usado na instrução de atribuição de sinal selecionada |
-| severity | Utilizado na afirmação e no relato, seguido de uma |
+| range | Utilizado nas definições de tipo: range 1 to 10; |
+| record | Define um novo tipo de registro |
+| register | Modificador de parâmetro do sinal |
+| reject | Cláusula no mecanismo de atraso (delay). Deve ser seguido por um valor de tempo |
+| rem | Operador. Resto da divisão do operando da esquerda pelo da direita |
+| report | Instrução e cláusula utilizada na instrução "assert". Envia uma "string" para a saída |
+| return | Declaração usada em procedimento ou função |
+| rol | Operando da esquerda é rotacionado à esquerda o total de vezes indicado no operando da direita |
+| ror | Operando da esquerda é rotacionado à direita o total de vezes indicado no operando da direita |
+| select | Instrução de seleção para atribuição de valor a um sinal |
+| severity | Utilizado com o "assert" e "report" |
 | signal | Declaração de que um objeto é um sinal |
 | shared | Usado para declarar objetos compartilhados |
-| sla | Operador, operando esquerdo deslocado aritmética esquerda por op direito |
-| sll | Operador, operando esquerdo deslocado esquerdo lógico por direito op |
-| sra | Operador, operando à esquerda deslocado aritmética direita por direito |
-| srl | Operador, operando esquerdo deslocado direito lógico por direito op |
-| subtype | Declaração para restringir um tipo existente |
-| then | Parte de se condição então ... |
-| to | Meio de um intervalo de 1 a 10 |
+| sla | Operador. Operando da esquerda sofre deslocamento aritmético para a esquerda o total de vezes indicado no operando da direita |
+| sll | Operador. Operando da esquerda sofre deslocamento lógico para a esquerda o total de vezes indicado no operando da direita |
+| sra | Operador. Operando da esquerda sofre deslocamento aritmético para a direita o total de vezes indicado no operando da direita |
+| srl | Operador. Operando da esquerda sofre deslocamento lógico para a direita o total de vezes indicado no operando da direita |
+| subtype | Declaração que restringe um tipo existente |
+| then | Parte do teste de condição "if" |
+| to | Indicador intermediário de um intervalo: range 1 to 10 |
 | transport | Característica do sinal |
 | type | Declaração para criar um novo tipo |
-| unaffected | Usado na forma de onda do sinal |
+| unaffected | Indica, dentro de uma condicional, que um sinal não deve ser receber um novo valor |
 | units | Usado para definir novos tipos de unidades |
-| until | Usado na instrução de espera |
-| use | Disponibilizar um pacote para esta unidade de projeto |
+| until | Usado na instrução "wait" |
+| use | Define a utilização de um pacote para a unidade de projeto atual |
 | variable | Declaração de que um objeto é uma variável |
-| wait | Instrução seqüencial, também usada na instrução caso |
-| when | Usado para escolhas no caso e outras declarações |
-| while | Tipo de instrução loop |
-| with | Usado na instrução de atribuição de sinal selecionada |
-| xnor | Operador, exclusivo "nem" de operandos esquerdo e direito |
-| xor | Operador, exclusivo "ou" de operandos esquerdo e direito |
+| wait | Instrução sequencial. Também é usada na instrução "case" |
+| when | Usado para escolhas na instrução "case" e outras |
+| while | Tipo da instrução "loop" |
+| with | Usado na instrução "select" para definir o sinal usado na seleção |
+| xnor | Operador. "XNOR" entre operandos da esquerda e direita |
+| xor | Operador. "XOR" entre operandos da esquerda e direita |
 
 <a name="fimDocumento"></a>
 [Ir para o início do documento](#inicioDocumento).
