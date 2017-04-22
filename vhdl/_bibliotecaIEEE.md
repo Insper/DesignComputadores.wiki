@@ -11,50 +11,62 @@ use IEEE.std_logic_1164.all;
 Essa biblioteca define os tipos de dados básicos e algumas funções.
 
 #### Tipos de dados: ####
-- std\_ulogic (unsigned int)
-- std\_logic  (signed int)
-- std\_ulogic\_vector (vector unsigned int)
-- std\_logic\_vector  (vector signed int)
+-   std\_ulogic (unsigned int)
+-   std\_logic  (signed int)
+-   std\_ulogic\_vector (vector unsigned int)
+-   std\_logic\_vector  (vector signed int)
 
 
 O tipo std_ulogic pode possuir um dos 9 valores abaixo:
 
-- "U": não inicializado. Este sinal ainda não foi definido. (a simulação exibirá -< XXXX >-)
-- "X": desconhecido. Impossível determinar este valor/resultado. Não importa (don't care).
-- '0': nível lógico 0.
-- '1': nível lógico 1.
-- "Z": alta impedância.
-- "W": sinal fraco indefinido, não é possível afirmar se ele será 0 ou 1.
-- 'L': sinal fraco que deve, provavelmente, ir para 0 (resistor para o terra).
-- 'H': sinal fraco que deve, provavelmente, ir para 1 (resistor para VCC).
-- '-': não importa. Usado nas comparações quando o nível de um sinal não tem influência no resultado.
+-   "U": não inicializado. Este sinal ainda não foi definido. (a simulação exibirá -< XXXX >-)
+-   "X": desconhecido. Impossível determinar este valor/resultado. Não importa (don't care).
+-   '0': nível lógico 0.
+-   '1': nível lógico 1.
+-   "Z": alta impedância.
+-   "W": sinal fraco indefinido, não é possível afirmar se ele será 0 ou 1.
+-   'L': sinal fraco que deve, provavelmente, ir para 0 (resistor para o terra).
+-   'H': sinal fraco que deve, provavelmente, ir para 1 (resistor para VCC).
+-   '-': não importa. Usado nas comparações quando o nível de um sinal não tem influência no resultado.
 
 
 
 
 A tabela de resolução de valores para os sinais STD_LOGIC é a seguinte:
 
-| U | X | 0 | 1 | Z | W | L | H | - |   |   |
+| U | X | 0 | 1 | Z | W | L | H | -    |   |   |
 |---|---|---|---|---|---|---|---|---|---|:---:|
-| U | U | U | U | U | U | U | U | U |   |**U** |
+| U | U | U | U | U | U | U | U | U |   | **U** |
 | U | X | X | X | X | X | X | X | X |   | **X** |
 | U | X | 0 | X | 0 | 0 | 0 | 0 | X |   | **0** |
 | U | X | X | 1 | 1 | 1 | 1 | 1 | X |   | **1** |
 | U | X | 0 | 1 | Z | W | L | H | X |   | **Z** |
 | U | X | 0 | 1 | W | W | W | W | X |   | **W** |
-| U | X | 0 | 1 | L | W | L | W | X |   | **L**|
+| U | X | 0 | 1 | L | W | L | W | X |   | **L** |
 | U | X | 0 | 1 | H | W | W | H | X |   | **H** |
 | U | X | X | X | X | X | X | X | X |   | **-** |
 
+<!---TODO melhorar algo  --->
+
+
+
+[comment]: # (This actually is the most platform independent comment)
+
+[comment]: # (This actually is the most platform independent comment)
+
+<!---
+TODO Lista de palavras aceitas no TodoShow:
+TODO, FIXME, CHANGED, XXX, IDEA, HACK, NOTE, REVIEW, NB, BUG, QUESTION, COMBAK, TEMP
+ --->
 
 #### Funções: ####
-- to\_bit
-- to\_stdulogic
-- to\_bitvector
-- to\_stdlogicvector
-- rising\_edge (detecta a borda de subida)
-- falling\_edge  (detecta a borda de descida)
-- is\_x
+-   to\_bit
+-   to\_stdulogic
+-   to\_bitvector
+-   to\_stdlogicvector
+-   rising\_edge (detecta a borda de subida)
+-   falling\_edge  (detecta a borda de descida)
+-   is\_x
 
 
 ***
@@ -82,13 +94,13 @@ A signal is driven with an 'H' and an 'L', the result will be 'W'.
 
 
 As operações lógicas básicas:
-- and
-- nand
-- or
-- nor
-- xor
-- xnor
-- not
+-   and
+-   nand
+-   or
+-   nor
+-   xor
+-   xnor
+-   not
 
 
 They can be used like the built-in operations on the bits.
@@ -103,6 +115,6 @@ s1 <= '0';
 v1 := '1';
 s2 <= 'X';
 wait for 10 ns;
-s2 <= s1 and v1;   -- '0'
-v2 := s1 or v1;    -- '1'
+s2 <= s1 and v1;   --    '0'
+v2 := s1 or v1;    --       '1'
 ```
