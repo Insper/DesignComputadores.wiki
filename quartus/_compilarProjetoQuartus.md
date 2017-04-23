@@ -1,4 +1,4 @@
-<a name="compilar-o-circuito"></a>
+<a name="inicio"></a>
 
 ## Compilação:
 
@@ -24,6 +24,6 @@ Para compilar o projeto, podem ser usadas as seguintes opções:
 
 ![Imagem do Menu](imagensQuartus/rtlViewerMenu.png)
 
-<a name="fimDocumento"></a> [Ir para o início do documento](#compilar-o-circuito).
+<a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
 
 <!--- (inicio dos links)  -->
