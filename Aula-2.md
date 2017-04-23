@@ -210,10 +210,19 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 **Verificação:**
 
 A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a conexão feita entre os registradores:
--   É necessário selecionar o pino na bloco do diagrama pelo lado de fora e com o botão da direita
+
+```vhd
+DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
+```
 
 **Simulação:**
+
+A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
+-   Faça um vetor de entrada, de 8 bits, com incremento automático (função ) 
+-
+
 <!--- TODO PAREI AQUI    -->
+
 ***
 
 **Referências:**
