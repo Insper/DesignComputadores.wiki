@@ -25,7 +25,7 @@ Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementa�
 ## 1) Flip-Flop em VHDL.
 Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
 
-![Imagem do Flip-Flop](imagens/aula2/FF_D.png)
+![Imagem do Flip-Flop](imagensComponentes/FF_D.png)
 
 **Adicionar arquivo ao projeto:**
 - [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
@@ -97,7 +97,7 @@ Verifique o resultado da sua simulação. Como referência, veja os resultados d
 ## 2) Registrador em VHDL.
 Queremos implementar o registrador de 8 bits mostrado abaixo:
 
-![Imagem do Registrador](imagens/aula2/registrador8bitsPCFS.png)
+![Imagem do Registrador](imagensComponentes/registrador8bitsPCFS.png)
 
 Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
@@ -122,7 +122,7 @@ O código da *Entity* será similar a [este código][entidadeRegistrador].
 
 **Architecture:**
 
-O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template][bibliotecaTemplates] *`Basic Positive Edge Register with Asynchronous Reset and Clock Enable`*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *Architecture*:
+O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template][bibliotecaTemplates] *`Basic Positive Edge Register with Asynchronous Reset and Clock Enable`*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *`Architecture`*:
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
@@ -131,8 +131,8 @@ O funcionamento é similar ao flip flop tipo D, porém, a atualização da saíd
 **Simulação:**
 
 Para testar o registrador, precisaremos de:
-- Sinal de clock;
-- Sinal de entrada de dados com a largura definida no *`generic`*.
+-   Sinal de clock;
+-   Sinal de entrada de dados com a largura definida no *`generic`*.
 
 Inicie uma [simulação][simulacaoVWF].
 
@@ -269,7 +269,7 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
-[compilacao]: ./_compilarProjetoQuartus
+[compilacao]: quartus/_compilarProjetoQuartus
 
 [entidadeRegistrador]: ./_entidadeRegistrador
 
