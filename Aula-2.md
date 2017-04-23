@@ -116,7 +116,7 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 Para descrever a interface do *`registrador`*, a sua *`Entity`*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
 
-Além disso, para obter um código reconfigurável, utilizaremos a configuração  **`generic`**, dentro da *`Entity`*, para definir a largura de dados do registrador (utilizaremos 8 bits).
+Além disso, para obter um código reconfigurável, utilizaremos a configuração  *`generic`*, dentro da *`Entity`*, para definir a largura de dados do registrador (utilizaremos 8 bits).
 
 Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
 
