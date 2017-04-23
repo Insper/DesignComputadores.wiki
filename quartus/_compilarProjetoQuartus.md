@@ -21,7 +21,7 @@ Para compilar o projeto, podem ser usadas as seguintes opções:
 
 -   Tools > Net List Viewers > RTL Viewer
 
-
+![Imagem do Menu](imagens/rtlViewerMenu.png)
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#compilar-o-circuito).
 
