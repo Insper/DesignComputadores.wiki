@@ -269,7 +269,7 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
-[compilacao]: quartus/_compilarProjetoQuartus
+[compilacao]: ./_compilarProjetoQuartus
 
 [entidadeRegistrador]: ./_entidadeRegistrador
 
