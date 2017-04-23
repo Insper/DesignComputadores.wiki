@@ -6,9 +6,9 @@
 4.  Usar projeto hierárquico (Instanciar) em VHDL.
 
 ## Conteúdo:
-* [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
-* [Implementação de registrador](#2-registrador-em-vhdl);
-* [Projeto hierárquico](#projHierarquico).
+*   [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
+*   [Implementação de registrador](#2-registrador-em-vhdl);
+*   [Projeto hierárquico](#projHierarquico).
 
 
 [Ir para o fim do documento](#fimDocumento).
@@ -16,10 +16,10 @@
 ## Implementações:
 Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
 
->* Três dicas para facilitar a organização e reutilização de código:
->     * Use um arquivo para cada Entidade/Arquitetura(s);
->     * Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
->     * Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
+>*   Três dicas para facilitar a organização e reutilização de código:
+>     *   Use um arquivo para cada Entidade/Arquitetura(s);
+>     *   Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
+>     *   Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
 
 ***
 ## 1) Flip-Flop em VHDL.
@@ -28,14 +28,14 @@ Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
 ![Imagem do Flip-Flop](imagensComponentes/FF_D.png)
 
 **Adicionar arquivo ao projeto:**
-- [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
-- [Adicione esse arquivo ao projeto][adicionarArqProjeto].
+-   [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
+-   [Adicione esse arquivo ao projeto][adicionarArqProjeto].
 
 **Estrutura do código:**
 
 **Utilizaremos os modelos VHDL, disponíveis na opção [Insert Template][bibliotecaTemplates], para criar a estrutura do código:**
 
-- Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *`IEEE`*.
+-   Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *`IEEE`*.
 -   Defina o que irá usar dessa biblioteca ([*Use Clause*][clausulaUse]): *`ieee.std_logic_1164.all`*.
 -   Crie uma entidade ([*Entity*][entidade]) com o nome: *`flip_flop`*.
 -   Modifique a cláusula *`end`* para *`end entity`*.
@@ -46,27 +46,28 @@ Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
 
 -   Com o cursor na primeira linha após o *begin* do *architecture*;
 -   Insira o código do flip-flop:
-	-   Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
+    -   Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
 
-> Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
+>Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
 
 **Personalização do código:**
 
 **A personalização possui os seguintes passos:**
 
-* Definir a interface do circuito (suas portas de entrada e saída):
+*   Definir a interface do circuito (suas portas de entrada e saída):
     *   Precisamos de duas entradas do tipo **STD_LOGIC**: clock e dado;
     *   E duas saídas do tipo **STD_LOGIC** : Q e Qbarra (Qbarra é opcional);
     *   Não temos nenhuma porta bidirecional.
 
-* Definir o funcionamento da arquitetura usando a interface definida:
-    * O comando **process()** possui uma lista de sensibilidade que deve conter os sinais que ativam o processo no evento da sua transição de estado:
-         * Neste caso, essa lista usa somente o sinal **_clock_**.
+*   Definir o funcionamento da arquitetura usando a interface definida:
+    *   O comando **process()** possui uma lista de sensibilidade que deve conter os sinais que ativam o processo no evento da sua transição de estado:
+        *   Neste caso, essa lista usa somente o sinal **clock**.
     *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
-        * O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
+        *   O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
 
 ```vhd
 		if (rising_edge(<clock_signal>))
+
 		if (falling_edge(<clock_signal>))
 ```
 
@@ -83,12 +84,12 @@ Antes de compilar, devemos definir que somente o arquivo atual será compilado. 
 
 [Compile][compilacao] o circuito.
 
-Para verificar o circuito resultante da compilação utilize o [RTL Viewer][compilacao]. O resultado deve ser parecido com [este][rtlFFD].
+Para verificar o circuito resultante da compilação utilize o [RTL Viewer][rtlViewer]. O resultado deve ser parecido com [este][rtlFFD].
 
 **Simulação:**
 Para testar o flip-flop, precisaremos de:
-- Sinal de *`clock`*;
-- Sinal de entrada de dados.
+-   Sinal de *`clock`*;
+-   Sinal de entrada de dados.
 
 Inicie uma [simulação][simulacaoVWF] e crie esses vetores de teste. Faça com que o sinal de entrada mude aleatoriamente em relação à mudança do *`clock`*.
 
@@ -101,12 +102,12 @@ Queremos implementar o registrador de 8 bits mostrado abaixo:
 
 Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
-- [Crie um novo arquivo][recursosQuartus]  com o nome *`registrador`*;
-- [Adicione][adicionarArqProjeto] esse arquivo ao projeto.
-- Adicione ao arquivo a [biblioteca IEEE][clausulaBiblioteca] e a [cláusula de uso][clausulaUse] para: *`ieee.std_logic_1164.all`*;
-- Crie uma [*Entity*][entidade] chamada *`registrador`* ;
-- Crie uma [*Architecture*][arquitetura] chamada *`comportamento`*;
-- Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
+-   [Crie um novo arquivo][recursosQuartus]  com o nome *`registrador`*;
+-   [Adicione][adicionarArqProjeto] esse arquivo ao projeto.
+-   Adicione ao arquivo a [biblioteca IEEE][clausulaBiblioteca] e a [cláusula de uso][clausulaUse] para: *`ieee.std_logic_1164.all`*;
+-   Crie uma [*Entity*][entidade] chamada *`registrador`* ;
+-   Crie uma [*Architecture*][arquitetura] chamada *`comportamento`*;
+-   Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
 **Personalização do código:**
 
@@ -126,7 +127,7 @@ O funcionamento do registrador, definido dentro da *Architecture*, será feito c
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
-[Compile][compilacao] o circuito e verifique, com o [RTL Viewer][compilacao], se o resultado da compilação foi o [desejado][rtlREG].
+[Compile][compilacao] o circuito e verifique, com o [RTL Viewer][rtlViewer], se o resultado da compilação foi o [desejado][rtlREG].
 
 **Simulação:**
 
@@ -158,40 +159,46 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 ***
 **Criação do projeto:**
 
-* [Crie o arquivo inicial][recursosQuartus] chamado de pipelineCircuit;
+*   [Crie o arquivo inicial][recursosQuartus] chamado de pipelineCircuit;
 
-* [Adicione ao projeto][adicionarArqProjeto];
+*   [Adicione ao projeto][adicionarArqProjeto];
 
-* Adicione a biblioteca *`IEEE`* e a cláusula de uso (*`ieee.std_logic_1164.all`*)  através da [biblioteca de modelos][bibliotecaTemplates];
+*   Adicione a biblioteca *`IEEE`* e a cláusula de uso (*`ieee.std_logic_1164.all`*)  através da [biblioteca de modelos][bibliotecaTemplates];
 
-* Adicione a entitade através da [biblioteca de modelos][bibliotecaTemplates];
+*   Adicione a entidade através da [biblioteca de modelos][bibliotecaTemplates];
 
-* Nomeie essa entidade como: pipelineCircuit;
+*   Nomeie essa entidade como: pipelineCircuit;
 
 *   Configure o *`generic`* dessa *`entity`*:
     *   MAX_BIT : natural := 8
 
 *   Configure o *`port`* dessa *`entity`*:
-    * DIN : in std_logic_vector(MAX_BIT-1 downto 0);
-	*   DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
-	*   ENABLE : in std_logic := '1';
-	*   CLK,RST : in std_logic);
+```vhd
+    DIN : in std_logic_vector(MAX_BIT-1 downto 0);
+	  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
+	  ENABLE : in std_logic := '1';
+	  CLK,RST : in std_logic);
+```
 
-* Salve o arquivo;
+*   Salve o arquivo;
 
-* Insira a arquitetura através da [biblioteca de modelos][bibliotecaTemplates];
+*   Insira a arquitetura através da [biblioteca de modelos][bibliotecaTemplates];
 
-* Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
+*   Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
 
-* Entre o *architecture* e o *begin* dessa *entity*, crie dois *signals*
+*   Entre o *`architecture`* e o *`begin`* dessa *`entity`*, crie dois *`signals`*
  do tipo *std\_logic\_vector(MAX_BIT-1 downto 0)*:
-	* signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
-	* signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
+```vhd
+	  signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
+	  signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
+```
 
-* Dentro do *begin* da *architecture* dessa *entity*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *port map*:
+*   Dentro do *`begin`* da *`architecture`* dessa *`entity`*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *port map*:
 
-	* registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
-	* registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
+```vhd
+	registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
+	registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
+```
 
 O resultado deverá ser similar a [este código][codigoPipeline].
 
@@ -201,15 +208,11 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 
 **Verificação:**
 
-A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a conexão feita entre os registradores [desejado][rtlREG].
-
-<!--- TODO PAREI AQUI    -->
-
-
-Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão da direita escolher: **`Conectivity Details`**
+A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a conexão feita entre os registradores:
+-   É necessário selecionar o pino na bloco do diagrama pelo lado de fora e com o botão da direita
 
 **Simulação:**
-
+<!--- TODO PAREI AQUI    -->
 ***
 
 **Referências:**
@@ -229,13 +232,12 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 [Referência Rápida VHDL](./_vhdlBasico)
 
 ***
-
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
-[//]: # (inicio dos links)
-
-<!--- [//]: # (#####################################)
-[//]: # (###########Links Internos##############)
+<!---
+######### (inicio dos links) ##########
+#######################################
+########### Links Internos ############
 --->
 
 [flipflopD]:  ./_esqueletoFlipFlopTipoD
@@ -254,7 +256,7 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [clausulaUse]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
-[concurrentStatements]: ./_recursosQuartus#concurrentStatements
+<!--- [concurrentStatements]: ./_recursosQuartus#concurrentStatements --->
 
 [inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
 
@@ -288,11 +290,10 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [vetorREG]: ./_simulacaoConfigRegistrador
 
-[//]: # (#####################################)
-
-[//]: # (###########Links Externos##############)
-
-[//]: # (#####################################)
+<!---
+#######################################
+###########Links Externos##############
+####################################### --->
 
  [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
 
@@ -306,8 +307,9 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
 
+[freeRangeVHDL]: http://github.com/fabriziotappero/Free-Range-VHDL-book
+<!---
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
 
-[freeRangeVHDL]: http://github.com/fabriziotappero/Free-Range-VHDL-book
-
-[//]: # (http://www.freerangefactory.org)
+//]: # (http://www.freerangefactory.org)
+--->
