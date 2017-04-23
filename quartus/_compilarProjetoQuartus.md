@@ -12,7 +12,7 @@ Para compilar o projeto, podem ser usadas as seguintes opções:
     -   Aguarde a finalização do processo;
     -   Verifique se ocorreu algum erro.
 
-![Imagem da Tela de Compilação](../imagens/aula1/TelaAnalysisElaboration.png)
+![Imagem da Tela de Compilação](imagens/aula1/TelaAnalysisElaboration.png)
 
 
 **Para verificar o circuito resultante da compilação, use:**
