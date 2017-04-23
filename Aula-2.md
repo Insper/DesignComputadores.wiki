@@ -192,7 +192,7 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 	* registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
 	* registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
-<!---TODO PAREI AQUI --->
+<!--- TODO PAREI AQUI    -->
 
 O resultado deverá ser similar a [este código][codigoPipeline].
 
@@ -237,7 +237,7 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [codigoFFD]:  ./_flipFlopTipoD
 
-[recursosQuartus]: ./quartus/_recursosQuartus
+[recursosQuartus]: quartus/_recursosQuartus
 
 [adicionarArqProjeto]:./_recursosQuartus#adicionar-um-arquivo-ao-projeto
 
