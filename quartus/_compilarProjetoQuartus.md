@@ -1,3 +1,4 @@
+<a name="compilar-o-circuito"></a>
 ## Compilação:
 
 Para compilar o projeto, podem ser usadas as seguintes opções:
@@ -14,7 +15,7 @@ Para compilar o projeto, podem ser usadas as seguintes opções:
 
 ![Imagem da Tela de Compilação](imagens/aula1/TelaAnalysisElaboration.png)
 
-[[imagens/Aula1/TelaAnalysisElaboration.png|Imagem da Tela]]
+<!--- [[imagens/Aula1/TelaAnalysisElaboration.png|Imagem da Tela]]  -->
 
 **Para verificar o circuito resultante da compilação, use:**
 
