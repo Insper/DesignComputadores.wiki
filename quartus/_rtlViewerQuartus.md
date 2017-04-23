@@ -5,6 +5,8 @@
 
 ![Imagem do Menu](imagensQuartus/rtlViewerMenu.png)
 
+-   Que exibirá o circuito:
+
 ![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_001.png)<br>
 
 -   Para navegar dentro do circuito RTL, utilize o sinal **"+"** no canto superior esquerdo do componente.
