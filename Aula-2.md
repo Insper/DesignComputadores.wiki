@@ -237,7 +237,7 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [codigoFFD]:  ./_flipFlopTipoD
 
-[recursosQuartus]: quartus/_recursosQuartus
+[recursosQuartus]: _recursosQuartus
 
 [adicionarArqProjeto]:./_recursosQuartus#adicionar-um-arquivo-ao-projeto
 
