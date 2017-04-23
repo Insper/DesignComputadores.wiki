@@ -146,8 +146,8 @@ Verifique o [resultado][simulREG] da simulação.
 ## 3) Criação de um projeto hierárquico:
 
 O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto.
-Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da *`architecture`*) e interligar essas funções da forma desejada.
-Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada.
+Para criar a hierarquia, utiliza-se um arquivo, o  *`top-level`*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da *`architecture`*) e interligar essas funções da forma desejada.
+Na instância (e na declaração) do *`Component`* é feita a definição das portas da função sendo utilizada.
 
 >Existe uma diferença entre [instanciar][instanciacao] um *`Component`* e [declarar][declaracao] um *`Component`*. Veja a dirferença nos referidos templates.
 
@@ -162,20 +162,20 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 * [Adicione ao projeto][adicionarArqProjeto];
 
-* Adicione a biblioteca *IEEE* e a cláusula de uso (*ieee.std_logic_1164.all*)  através da [biblioteca de modelos][bibliotecaTemplates];
+* Adicione a biblioteca *`IEEE`* e a cláusula de uso (*`ieee.std_logic_1164.all`*)  através da [biblioteca de modelos][bibliotecaTemplates];
 
 * Adicione a entitade através da [biblioteca de modelos][bibliotecaTemplates];
 
 * Nomeie essa entidade como: pipelineCircuit;
 
-* Configure o *generic* dessa *entity*:
-	* MAX_BIT : natural := 8
+*   Configure o *`generic`* dessa *`entity`*:
+    *   MAX_BIT : natural := 8
 
-*  Configure o *port* dessa *entity*:
-	*  DIN : in std_logic_vector(MAX_BIT-1 downto 0);
-	*  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
-	*  ENABLE : in std_logic := '1';
-	*  CLK,RST : in std_logic);
+*   Configure o *`port`* dessa *`entity`*:
+    * DIN : in std_logic_vector(MAX_BIT-1 downto 0);
+	*   DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
+	*   ENABLE : in std_logic := '1';
+	*   CLK,RST : in std_logic);
 
 * Salve o arquivo;
 
@@ -201,7 +201,7 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 
 **Verificação:**
 
-A verificação, com o [RTL Viewer][compilacao], deve ser se o resultado da compilação foi o [desejado][rtlREG].
+A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a conexão feita entre os registradores [desejado][rtlREG].
 
 <!--- TODO PAREI AQUI    -->
 
@@ -234,8 +234,9 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 
 [//]: # (inicio dos links)
 
-[//]: # (#####################################)
+<!--- [//]: # (#####################################)
 [//]: # (###########Links Internos##############)
+--->
 
 [flipflopD]:  ./_esqueletoFlipFlopTipoD
 
@@ -270,6 +271,8 @@ Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão 
 [topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
 [compilacao]: ./_compilarProjetoQuartus
+
+[rtlViewer]: ./_rtlViewerQuartus
 
 [entidadeRegistrador]: ./_entidadeRegistrador
 
