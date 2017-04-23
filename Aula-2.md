@@ -146,10 +146,10 @@ Verifique o [resultado][simulREG] da simulação.
 ## 3) Criação de um projeto hierárquico:
 
 O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto.
-Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da architecture) e interligar essas funções da forma desejada.
+Para criar a hierarquia, utiliza-se um arquivo, o  *top-level*, para instanciar as funções lógicas (com a [instância de um Component][instanciacao] dentro da *`architecture`*) e interligar essas funções da forma desejada.
 Na instância (e na declaração) do *Component* é feita a definição das portas da função sendo utilizada.
 
->Existe uma diferença entre [instanciar][instanciacao] um *Component* e [declarar][declaracao] um *`Component`*. Veja a dirferença nos referidos templates.
+>Existe uma diferença entre [instanciar][instanciacao] um *`Component`* e [declarar][declaracao] um *`Component`*. Veja a dirferença nos referidos templates.
 
 Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *`top-lovel`*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o didretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
 
@@ -198,7 +198,11 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 
 **Compilação:**
 
+[Compile][compilacao] o circuito.
+
 **Verificação:**
+
+A verificação, com o [RTL Viewer][compilacao], deve ser se o resultado da compilação foi o [desejado][rtlREG].
 
 Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão da direita escolher: **`Conectivity Details`**
 
