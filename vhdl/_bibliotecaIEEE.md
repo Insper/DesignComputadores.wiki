@@ -46,13 +46,15 @@ A tabela de resolução de valores para os sinais STD_LOGIC é a seguinte:
 | U | X | 0 | 1 | H | W | W | H | X |   | **H** |
 | U | X | X | X | X | X | X | X | X |   | **-** |
 
+
 <!---TODO melhorar algo  --->
 
 
+<!---
+[comment1]: # (This actually is the most platform independent comment1)
 
-[comment]: # (This actually is the most platform independent comment)
-
-[comment]: # (This actually is the most platform independent comment)
+[comment2]: # (This actually is the most platform independent comment2)
+--->
 
 <!---
 TODO Lista de palavras aceitas no TodoShow:
