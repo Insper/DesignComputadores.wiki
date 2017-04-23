@@ -175,10 +175,10 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 *   Configure o *`port`* dessa *`entity`*:
 ```vhd
-    DIN : in std_logic_vector(MAX_BIT-1 downto 0);
-	  DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
-	  ENABLE : in std_logic := '1';
-	  CLK,RST : in std_logic);
+DIN : in std_logic_vector(MAX_BIT-1 downto 0);
+DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
+ENABLE : in std_logic := '1';
+CLK,RST : in std_logic);
 ```
 
 *   Salve o arquivo;
@@ -190,15 +190,15 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 *   Entre o *`architecture`* e o *`begin`* dessa *`entity`*, crie dois *`signals`*
  do tipo *std\_logic\_vector(MAX_BIT-1 downto 0)*:
 ```vhd
-	  signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
-	  signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
+signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
+signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
 ```
 
 *   Dentro do *`begin`* da *`architecture`* dessa *`entity`*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *port map*:
 
 ```vhd
-	registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
-	registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
+registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
+registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
 ```
 
 O resultado deverá ser similar a [este código][codigoPipeline].
