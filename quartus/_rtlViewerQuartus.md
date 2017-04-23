@@ -1,33 +1,27 @@
 <a name="inicio"></a>
-
-## Compilação:
-
-Para compilar o projeto, podem ser usadas as seguintes opções:
-
-> *`Start Analysis & Synthesis`*: Analisa o projeto procurando por erros de sintaxe e semântica. Faz a extração da netlist e cria um banco de dados com todos arquivos do projeto. Sintetiza e faz o mapeamento da tecnologia para a lógica existente no projeto.
->
->*`Start Analysis & Elaboration`*: Analisa o projeto procurando por erros de sintaxe e semântica. Após a execução é possível utilizar o RTL Viewer e navegar pelos arquivos no Project Navigator.
-
-
-
--   Clique no ícone escolhido:
-    -   Aguarde a finalização do processo;
-    -   Verifique se ocorreu algum erro.
-
-![Imagem da Tela de Compilação](imagensQuartus/TelaAnalysisElaboration.png)
-
-<!--- [[imagens/Aula1/TelaAnalysisElaboration.png|Imagem da Tela]]  -->
-
-**Para verificar o circuito resultante da compilação, use:**
+## Para verificar o circuito resultante da compilação, use:
 
 -   Tools > Net List Viewers > RTL Viewer
 
 ![Imagem do Menu](imagensQuartus/rtlViewerMenu.png)
 
+
+
+Para navegar dentro do esquema RTL do circuito, utilize o sinal **""+""** no canto superior esquerdo do componente.
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_001.png)
+É possível continuar abrindo os blocos construtivos, com o sinal **"+"**, ou retornar para os blocos superiores, utilizando o sinal **"-"**.
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_002.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_003.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_004.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_005.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_006.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_007.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_008.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_009.png)
+![Imagem da Tela do RTL Viewer](imagensQuartus/RTLViewer_010.png)
+
+
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
 
-
-
-![Imagem da Tela de Compilação](imagensQuartus/TelaAnalysisElaboration.png)
-
 <!--- (inicio dos links)  -->
+<br>
