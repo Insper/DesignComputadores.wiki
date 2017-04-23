@@ -192,7 +192,6 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 	* registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
 	* registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
-<!--- TODO PAREI AQUI    -->
 
 O resultado deverá ser similar a [este código][codigoPipeline].
 
@@ -203,6 +202,9 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 **Verificação:**
 
 A verificação, com o [RTL Viewer][compilacao], deve ser se o resultado da compilação foi o [desejado][rtlREG].
+
+<!--- TODO PAREI AQUI    -->
+
 
 Precisa selecionar o pino na bloco do diagrama pelo lado de fora e com o botão da direita escolher: **`Conectivity Details`**
 
