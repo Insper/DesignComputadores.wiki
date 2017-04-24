@@ -1,6 +1,5 @@
---h1-title The new title!
 
-[[_TOC_]]
+<!-- --- title: My page title -->
 
 ## Objetivos:
 
