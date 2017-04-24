@@ -243,7 +243,7 @@ A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
 
 [Referência Rápida VHDL](./_vhdlBasico)
 
-[[include:Aula-1]]
+<<AllPages()>>
 
 ***
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
