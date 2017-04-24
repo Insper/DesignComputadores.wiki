@@ -225,8 +225,16 @@ A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a c
 **Simulação:**
 
 A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
--   Faça um vetor de entrada, de 8 bits, com incremento automático (função )
--
+-   Adicione os sinais que deseja observar. Neste caso, todos.
+-   Crie o sinal de clock.
+-   Faça um vetor de entrada, de 8 bits, com incremento automático e início em 0xF8.
+-   Mude a exibição dos dados para hexadecimal, no vetor de entrada e no de saída.
+-   Crie o sinal de reset com atuação no inicio da simulação e em outros pontos.
+-   Crie o sinal de habilitação habilitado no início da simulação de durante a simulação mude para desabilitado por um período superior ao da variação do contador de entrada.
+
+Os sinais de estimulo devem ficar parecidos com os mostrados abaixo:
+
+![telaSimulacaoSinaisPipeline](quartus/imagensQuartus/telaSimulacaoSinaisPipeline.png)
 
 <!--- TODO PAREI AQUI    -->
 
