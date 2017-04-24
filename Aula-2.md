@@ -155,7 +155,7 @@ Na instância (e na declaração) do *`Component`* é feita a definição das po
 
 >Existe uma diferença entre [instanciar][instanciacao] um *`Component`* e [declarar][declaracao] um *`Component`*. Veja a dirferença nos referidos templates.
 
-Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *`top-lovel`*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o didretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
+Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *`top-lovel`*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o diretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
 
 Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
