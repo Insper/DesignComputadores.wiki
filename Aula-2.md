@@ -12,8 +12,6 @@
 *   [Implementação de registrador](#2-registrador-em-vhdl);
 *   [Projeto hierárquico](#projHierarquico).
 
-[TOC]
-
 [Ir para o fim do documento](#fimDocumento).
 
 ## Implementações:
