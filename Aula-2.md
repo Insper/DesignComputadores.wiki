@@ -1,4 +1,6 @@
-# title: The new title!
+--h1-title The new title!
+
+[[_TOC_]]
 
 ## Objetivos:
 
