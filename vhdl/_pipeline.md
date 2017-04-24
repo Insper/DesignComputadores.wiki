@@ -22,13 +22,13 @@ architecture comportamento of pipelineCircuit is
 begin
 
 	-- Component Instantiation Statement (optional)
-		-- O mapa de portas precisa ser na mesma posicao (ordem) da definicao da entidade no arquivo dela.
-		registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
-		registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
-		DIN_REG2 <= DOUT_REG1(3 downto 0) & DOUT_REG1(7 downto 4);
+	-- O mapa de portas precisa ser na mesma posicao (ordem) da definicao da entidade no arquivo dela.
+	registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
+	registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
+	DIN_REG2 <= DOUT_REG1(3 downto 0) & DOUT_REG1(7 downto 4);
 
-		-- Ou utilizar o mapeamento completo.
-		-- registradorEntrada : entity work.registrador port map (DIN => DIN, DOUT_REG1 (3 downto 0) & DOUT_REG1 (7 downto 4) => DIN_REG2, ENABLE => ENABLE, CLK => CLK, RESET => RST);		
+	-- Ou utilizar o mapeamento completo.
+	-- registradorEntrada : entity work.registrador port map (DIN => DIN, DOUT_REG1 (3 downto 0) & DOUT_REG1 (7 downto 4) => DIN_REG2, ENABLE => ENABLE, CLK => CLK, RESET => RST);		
 
 end architecture;
 ```
