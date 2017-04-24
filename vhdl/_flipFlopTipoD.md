@@ -30,4 +30,4 @@ end comportamento;
 ```
 ### Esquema RTL do Flip-Flop do código acima.
 
-![Esquema RTL do Flip-Flop tipo D](imagens/aula2/flipFlopRTL.png)
+![Esquema RTL do Flip-Flop tipo D](imagensQuartus/flipFlopRTL.png)
