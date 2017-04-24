@@ -234,6 +234,8 @@ A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
 
 Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
 
+Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
+
 <!--- TODO PAREI AQUI    -->
 
 ***
@@ -315,7 +317,7 @@ Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][veto
 
 [vetorREG]: ./_simulacaoConfigRegistrador
 
-[vetoresPipeline]: ./_simulacaoConfigPipeline 
+[vetoresPipeline]: ./_simulacaoConfigPipeline
 <!---
 #######################################
 ###########Links Externos##############
