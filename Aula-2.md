@@ -1,4 +1,9 @@
-<!-- --- title: My page title -->
+---
+title: Markdown Cheatsheet
+area: docs
+section: content
+---
+
 
 ## Objetivos:
 
