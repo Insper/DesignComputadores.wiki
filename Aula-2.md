@@ -232,13 +232,12 @@ A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
 -   Crie o sinal de reset com atuação no inicio da simulação e em outros pontos.
 -   Crie o sinal de habilitação habilitado no início da simulação de durante a simulação mude para desabilitado por um período superior ao da variação do contador de entrada.
 
-Os sinais de estimulo devem ficar parecidos com os mostrados abaixo:
-
-![telaSimulacaoSinaisPipeline](quartus/imagensQuartus/telaSimulacaoSinaisPipeline.png)
+Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
 
 <!--- TODO PAREI AQUI    -->
 
 ***
+<br><br><br>
 
 **Referências:**
 
@@ -316,6 +315,7 @@ Os sinais de estimulo devem ficar parecidos com os mostrados abaixo:
 
 [vetorREG]: ./_simulacaoConfigRegistrador
 
+[vetoresPipeline]: ./_simulacaoConfigPipeline 
 <!---
 #######################################
 ###########Links Externos##############
