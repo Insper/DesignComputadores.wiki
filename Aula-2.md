@@ -173,7 +173,10 @@ Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 *   Nomeie essa entidade como: pipelineCircuit;
 
 *   Configure o *`generic`* dessa *`entity`*:
-    *   MAX_BIT : natural := 8
+
+```vhd
+MAX_BIT : natural := 8
+```
 
 *   Configure o *`port`* dessa *`entity`*:
 ```vhd
@@ -196,11 +199,17 @@ signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
 signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
 ```
 
-*   Dentro do *`begin`* da *`architecture`* dessa *`entity`*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *`port map`*:
+*   Dentro do *`begin`* da *`architecture`* dessa *`entity`*, [instancie][instanciacao] dois *`Components`* do tipo *`registrador`* e configure o *`port map`*:
 
 ```vhd
 registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
 registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
+```
+
+*   Faça a conexão entre os dois registradores:
+
+```vhd
+DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
 ```
 
 O resultado deverá ser similar a [este código][codigoPipeline].
@@ -211,11 +220,7 @@ O resultado deverá ser similar a [este código][codigoPipeline].
 
 **Verificação:**
 
-A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a conexão feita entre os registradores:
-
-```vhd
-DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
-```
+A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a conexão feita entre os registradores.
 
 **Simulação:**
 
