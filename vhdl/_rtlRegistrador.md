@@ -1,3 +1,5 @@
-### Esquema RTL do Registrador.
+### Esquema RTL do Registrador:
 
-![Esquema RTL do Registrador](imagens/aula2/registradorRTL.png)
+<br>
+
+![Esquema RTL do Registrador](imagensQuartus/registradorRTL.png)

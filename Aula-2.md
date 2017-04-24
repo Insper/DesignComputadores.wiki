@@ -1,3 +1,5 @@
+<!-- title: The new title! -->
+
 ## Objetivos:
 
 1.  Rever lógica sequencial a partir do uso de Templates do Quartus.
@@ -52,7 +54,7 @@ Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
 
 **Personalização do código:**
 
-**A personalização possui os seguintes passos:**
+A personalização possui os seguintes passos:
 
 *   Definir a interface do circuito (suas portas de entrada e saída):
     *   Precisamos de duas entradas do tipo **STD_LOGIC**: clock e dado;
@@ -194,7 +196,7 @@ signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
 signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
 ```
 
-*   Dentro do *`begin`* da *`architecture`* dessa *`entity`*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *port map*:
+*   Dentro do *`begin`* da *`architecture`* dessa *`entity`*, [instancie dois Components][instanciacao] do tipo *`registrador`* e configure o *`port map`*:
 
 ```vhd
 registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
@@ -218,7 +220,7 @@ DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
 **Simulação:**
 
 A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
--   Faça um vetor de entrada, de 8 bits, com incremento automático (função ) 
+-   Faça um vetor de entrada, de 8 bits, com incremento automático (função )
 -
 
 <!--- TODO PAREI AQUI    -->
