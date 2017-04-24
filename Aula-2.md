@@ -1,4 +1,4 @@
-<!-- title: The new title! -->
+# title: The new title!
 
 ## Objetivos:
 
