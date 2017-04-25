@@ -236,7 +236,7 @@ Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][veto
 
 Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
 
-<!--- TODO PAREI AQUI    -->
+<!--- TODO colocar avaliações do aprendizado, talvez pelo blackboard  -->
 
 ***
 <br><br><br>
