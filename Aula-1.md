@@ -187,6 +187,7 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 
 ## Circuito combinacional:
 -   Crie o seguinte circuito combinacional:
+##Pedir o circuito baseado na equaçao:
 
 ![](imagens/aula1/CircuitoCombinacional-1.png)
 
