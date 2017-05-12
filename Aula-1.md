@@ -180,18 +180,9 @@ END bdf_type;
 
 ***
 ## Discussão sobre a sintaxe/semântica.
-Como correlacionar “*ENTITY*“ e “*ARCHITECTURE*” com o chip físico?
 
-![](imagens/aula1/74LS08.PNG)
+Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER.
 
-O que está sendo definido no código abaixo?
-```vhd
-LIBRARY ieee;
-USE ieee.std_logic_1164.all;
-LIBRARY work;
-
-entrada1 : IN STD_LOGIC;
-```
 ***
 
 ## Circuito combinacional:
@@ -233,29 +224,7 @@ END bdf_type;
 ```
 ## Discussão sobre a sintaxe/semântica.
 
-Como correlacionar o uso de “*SIGNAL*” com uma placa de circuito impresso?
-
-Na definição abaixo, não está declarado se é entrada ou saída, por quê?
-
-SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
-
-![](imagens/aula1/pcb-1A-cortado.jpg)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER.
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
