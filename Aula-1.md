@@ -3,22 +3,22 @@
 #### Usaremos o Quartus Prime Lite para:
 
 -   Criar diagramas esquemáticos (circuitos) das portas lógicas:
-	-   Da porta AND;
-	-   Da porta OR;
-	-   Da porta NOT;
-	-   Circuito combinacional envolvendo as portas acima.
+    -   AND;
+    -   OR;
+    -   NOT;
+    -   E de circuitos combinacionais envolvendo as portas acima.
 -   Simular o funcionamento desses circuitos.
 -   Analisar o código VHDL criado a partir desses circuitos esquemáticos:
     -   E inferir a sua sintaxe.
-    
+
     [Ir para o fim do documento](#fimDocumento).
-    
+
 ***
 ## Criar projeto no Quartus Prime Lite:
 
 -  Menu File:
     -  New Project Wizard.
-    
+
 - Se aparecer a tela informativa:
 	-   Next;.
 -   Definir:
@@ -28,18 +28,18 @@
 
 -   Project Type:
     -   Empty Project.
-    
+
 -   Add Files:
     -   Next.
-    
+
 -   Family, Device & Board Settings:
 
     -   Cyclone IV E;
     -   EP4CE22F17C6 (a FPGA da placa DE0-nano).
-    
+
 -   EDA Tool Settings:
     -   Next.
-    
+
 -   Summary:
     -   Finish.
 ***
@@ -260,5 +260,3 @@ SIGNALSYNTHESIZED_WIRE_0 : STD_LOGIC;
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
 [//]: # (inicio dos links)
-
-
