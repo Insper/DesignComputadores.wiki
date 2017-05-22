@@ -1,4 +1,4 @@
-** Registrador com o total de bits configurável pelo *`generic`*:
+### Registrador com o total de bits configurável pelo *`generic`*:
 
 
 ```vhd
@@ -9,7 +9,7 @@ generic (
 port (DIN : in std_logic_vector(MAX_BIT-1 downto 0);
      DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
      ENABLE : in std_logic;
-     CLK, RESET : in std_logic); 
+     CLK, RESET : in std_logic);
 end registrador;
 
 architecture comportamento of registrador is
