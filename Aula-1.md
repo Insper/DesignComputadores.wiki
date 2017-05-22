@@ -236,4 +236,4 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 <!-- [//]: # (inicio dos links) -->
 
 [circuitoEquacaoEsquema-VHDL]:./_combinacionalEquacaoVHDL
-[simulacaoComEquacao]: ./_resultadoSicombinacionalEquacaoVHDL
+[simulacaoComEquacao]: ./_simulacaoCombinacionalEquacao
