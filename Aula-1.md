@@ -20,7 +20,7 @@
     -   New Project Wizard.
 
 -   Se aparecer a tela informativa:
-    -   Next;.
+    -   Next.
 -   Definir:
     -   O diretório do projeto;
     -   O nome do projeto;
