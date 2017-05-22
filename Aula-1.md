@@ -232,4 +232,4 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
-[//]: # (inicio dos links)
+<!-- [//]: # (inicio dos links) -->
