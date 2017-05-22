@@ -186,10 +186,12 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 ***
 
 ## Circuito combinacional:
--   Crie o circuito combinacional abaixo, compile e faça a simualção.
--   Gere o código VHDL e verifique quais novos comandos foram usados.
+-   Crie o circuito combinacional abaixo:
 
 SAIDA = A D + B' D + A B' C' ;
+
+-   Compile e faça a simulação. O resultado da simulação deve ser [parecido com este][simulacaoComEquacao].
+-   Gere o [código VHDL][circuitoEquacaoEsquema-VHDL] e verifique quais novos comandos foram usados.
 
 <!-- ![](imagens/aula1/CircuitoCombinacional-1.png)
 
@@ -232,3 +234,6 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 <a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
 
 <!-- [//]: # (inicio dos links) -->
+
+[circuitoEquacaoEsquema-VHDL]:./vhdl/_combinacionalEquacaoVHDL
+[simulacaoComEquacao]: ./quartus/_resultadoSicombinacionalEquacaoVHDL
