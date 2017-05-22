@@ -16,11 +16,11 @@
 ***
 ## Criar projeto no Quartus Prime Lite:
 
--  Menu File:
-    -  New Project Wizard.
+-   Menu File:
+    -   New Project Wizard.
 
-- Se aparecer a tela informativa:
-	-   Next;.
+-   Se aparecer a tela informativa:
+    -   Next;.
 -   Definir:
     -   O diretório do projeto;
     -   O nome do projeto;
@@ -186,10 +186,13 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 ***
 
 ## Circuito combinacional:
--   Crie o seguinte circuito combinacional:
-##Pedir o circuito baseado na equaçao:
+-   Crie os seguintes circuitos combinacionais e compare o resultado da simulação deles:
 
-![](imagens/aula1/CircuitoCombinacional-1.png)
+SAIDA = A D + B' D + A B' C' ;
+
+SAIDA = (C'+D)(A+D)(A+B')(B'+D);
+
+<!-- ![](imagens/aula1/CircuitoCombinacional-1.png)
 
 -   Compile e crie o código VHDL.
 
@@ -222,7 +225,7 @@ BEGIN
 	SYNTHESIZED_WIRE_1 <= entrada5 AND entrada6;
 	saida <= SYNTHESIZED_WIRE_0 OR SYNTHESIZED_WIRE_1 OR SYNTHESIZED_WIRE_2;
 END bdf_type;
-```
+``` -->
 ## Discussão sobre a sintaxe/semântica.
 
 Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER.
