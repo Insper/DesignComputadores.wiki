@@ -1,6 +1,6 @@
 ### Código VHDL referente à equação booleana:
 
-SAIDA = AD + B' + AB'C'
+SAIDA = AD + B'D + AB'C'
 
 ```vhd
 LIBRARY ieee;
