@@ -190,7 +190,7 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 
 SAIDA = A D + B' D + A B' C' ;
 
--   Compile e faça a simulação. O resultado da simulação deve ser [parecido com este][simulacaoComEquacao].
+-   Compile e faça a simulação. Os vetores de teste para a simulação devem ser [parecidos com estes][simulacaoComEquacao].
 -   Gere o [código VHDL][circuitoEquacaoEsquema-VHDL] e verifique quais novos comandos foram usados.
 
 <!-- ![](imagens/aula1/CircuitoCombinacional-1.png)
