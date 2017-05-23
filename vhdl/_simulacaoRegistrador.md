@@ -1,3 +1,3 @@
 ## Resultado da Simulação do Registrador:
 
-![Simulação do registrador](imagensQuartus/registrador_Simulacao.png  "Simulação do registrador")
+![Simulação do registrador](imagensQuartus/registrador_Simulacao-cortado.png  "Simulação do registrador")
