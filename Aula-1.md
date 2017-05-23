@@ -186,7 +186,7 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 ***
 
 ## Circuito combinacional:
--   Crie o circuito combinacional abaixo:
+-   Crie o circuito combinacional relativo à equação abaixo:
 
 SAIDA = A D + B' D + A B' C' ;
 
