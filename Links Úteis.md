@@ -1,33 +1,52 @@
 <a name="inicio"></a>
 
 ## Conteúdo:
-*   [Exemplos de codificação em VHDL](#Referenciasparacodigo);
-*   [Implementação de registrador](#2-registrador-em-vhdl);
-*   [Projeto hierárquico](#projHierarquico).
+*   [Exemplos de codificação em VHDL](#refCodigo);
+*   [Sintaxe do VHDL e tutoriais](#refVHDL);
+*   [Uso do Quartus](#refQuartus).
 
 [Ir para o fim do documento](#fimDocumento).
 
 ***
-<br>
+<a name="refCodigo"></a>
 
-**Referências para código:**
+**Referências para exemplos de código em VHDL:**
 
 [Exemplos da Intel (Altera) em VHDL][intelVHDLSupport].
 
-[VHDL Language Reference Guide][renertaVHDLRefGuide]
-
 [Intel Design Examples][designExamplesIntel]
 
+<br>
 
 ***
-**Referências para VHDL:**
+<a name="refVHDL"></a>
+**Referências para sintaxe do VHDL:**
+
+[VHDL Language Reference Guide (Renerta)][renertaVHDLRefGuide]
+
 [VHDL Tutorial: Learn by Example][VHDL-LearnByExample]
 
-[VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
+[VHDL on Line][vhdlOnLine]
+
+[VHDL Tutorial (apostila no site da Elsevier)][VHDLTutorialElsevier]
 
 [Livro (open source) sobre VHDL][freeRangeVHDL]
 
 [Referência Rápida VHDL](./_vhdlBasico)
+
+***
+
+<a name="refQuartus"></a>
+**Referências para uso do Quartus:**
+
+[Referência rápida (pagina interna)][novoProjeto]
+
+[Simulação no Quartus (University Program VWF)][simulacao]
+
+[Simulação no Quartus (Modelsim)][simulacao]
+
+[Analisador Lógico (SignalTap)][simulacao]
+
 ***
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
 
@@ -37,23 +56,17 @@
 ########### Links Internos ############
 --->
 
-[flipflopD]:  ./_esqueletoFlipFlopTipoD
+[simulacao]:  ./_simulacao
 
 [novoProjeto]: ./_criarProjetoQuartus
 
 
-<!--- [concurrentStatements]: ./_recursosQuartus#concurrentStatements --->
-
-
-[vetorREG]: ./_simulacaoConfigRegistrador
-
-[vetoresPipeline]: ./_simulacaoConfigPipeline
 <!---
 #######################################
 ###########Links Externos##############
 ####################################### --->
 
- [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
+[vhdlOnLine]: http://www.vhdl-online.de
 
 [intelVHDLSupport]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl.html
 
