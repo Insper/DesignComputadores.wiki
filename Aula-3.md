@@ -2,10 +2,12 @@
 
 ## Objetivos:
 
-1.  Rever lógica sequencial a partir do uso de Templates do Quartus.
-2.  Usar Template do Quartus.
-3.  Visualização RTL.
-4.  Usar projeto hierárquico (Instanciar) em VHDL.
+1.  Projetar máquinas de estados finitos (MEF ou FSM) para controlar circuitos digitais.
+2.  Usar o assistente do Quartus para criação de FSMs.
+3.  Visualização dos estados e das regras de transição entre estados através da opção: _State Machine Viewer_.
+4.  Simular o funcionamento dos circuitos.
+5.  Programar o kit de desenvolvimento com o circuito final.
+
 
 ## Conteúdo:
 *   [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
@@ -15,7 +17,7 @@
 [Ir para o fim do documento](#fimDocumento).
 
 ## Implementações:
-Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
+Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de .
 
 
 >*   Três dicas para facilitar a organização e reutilização de código:
@@ -24,8 +26,8 @@ Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementa�
 >     -   Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
 
 
-## 1) Flip-Flop em VHDL.
-Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
+## 1) Máquina de estados.
+A primeira máquina de estados será um contador de 0 até 3. A interface entre a máquina de estadocom a :
 
 Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
 

@@ -30,7 +30,7 @@
 
 [VHDL Tutorial (apostila no site da Elsevier)][VHDLTutorialElsevier]
 
-[Livro (open source) sobre VHDL][freeRangeVHDL]
+[Livro, Free-Range-VHDL-book (open source), sobre VHDL][freeRangeVHDL]
 
 [Referência Rápida VHDL](./_vhdlBasico)
 
