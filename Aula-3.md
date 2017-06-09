@@ -44,7 +44,7 @@ No módulo do fluxo de dados, os sinais estão conectados da seguinte forma:
 -   bt1, conectado ao segundo KEY
 -   bt2,
 -   bt3,
--   saida
+-   saida, 
 
 Devemos criar uma máquina de estado que execute a sequência mostrada neste diagrama.
 
