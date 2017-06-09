@@ -38,8 +38,8 @@ COMPONENT testeFSM is
 ```
 No módulo do fluxo de dados, os sinais estão conectados da seguinte forma:
 -   reset, conectado ao bt0 (botão na extrema direita da placa);
--   clock, conectador ao Sinal CLOCK_50 (entrada de clock de 50MHz);
--   bt1
+-   clock, conectado ao Sinal CLOCK_50 (entrada de clock de 50MHz);
+-   bt1, conectado ao segundo KEY
 -
 
 O posicionamento das entradas e saídas da placa DE2-115 podem ser vistos nesta [página][placaDE2-115].
@@ -76,7 +76,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 #######################################
 ########### Links Internos ############
 --->
-[placaDE2-115]:  ./_layoutDE2-115
+[placaDE2-115]:  ./_layoutDE2_115
 
 [novoProjeto]: ./_criarProjetoQuartus
 
