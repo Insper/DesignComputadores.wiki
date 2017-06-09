@@ -23,6 +23,8 @@ Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementa�
 ## 1) Contador com máquina de estados.
 A primeira máquina de estados será um contador de 0 até 3. Esse circuito está dividido em: FSM e Fluxo de Dados (FD). O programa com a descrição do fluxo de dados está disponível para download em **? ??? ??? ?? ?**
 
+Para se familiarizar com o posicionamento das entradas e saídas da placa DE2-115, acesse esta [página][placaDE2-115].
+
 A interface entre a máquina de estado e o circuito controlado deverá utilizar o seguinte padrão:
 
 ```vhd
@@ -33,16 +35,18 @@ COMPONENT testeFSM is
     bt1		:	 IN STD_LOGIC; -- Primeiro
     bt2		:	 IN STD_LOGIC;
     bt3		:	 IN STD_LOGIC;
-    saida1	:	 OUT STD_LOGIC_VECTOR(3 DOWNTO 0)
+    saida	:	 OUT STD_LOGIC_VECTOR(3 DOWNTO 0)
   );
 ```
 No módulo do fluxo de dados, os sinais estão conectados da seguinte forma:
--   reset, conectado ao bt0 (botão na extrema direita da placa);
+-   reset, conectado ao bt0 (KEY0 na extrema direita da placa);
 -   clock, conectado ao Sinal CLOCK_50 (entrada de clock de 50MHz);
 -   bt1, conectado ao segundo KEY
--
+-   bt2,
+-   bt3,
+-   saida
 
-O posicionamento das entradas e saídas da placa DE2-115 podem ser vistos nesta [página][placaDE2-115].
+Devemos criar uma máquina de estado que execute a sequência mostrada neste diagrama.
 
 Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
 
