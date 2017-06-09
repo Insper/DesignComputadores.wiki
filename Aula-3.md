@@ -39,9 +39,10 @@ COMPONENT testeFSM is
 No módulo do fluxo de dados, os sinais estão conectados da seguinte forma:
 -   reset, conectado ao bt0 (botão na extrema direita da placa);
 -   clock, conectador ao Sinal CLOCK_50 (entrada de clock de 50MHz);
-- bt1
-Onde, os sinais
-O posicionamento das entradas e saídas da placa DE2-115 podem ser vistos nesta [página][placaDE2-115] Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
+-   bt1
+-
+
+O posicionamento das entradas e saídas da placa DE2-115 podem ser vistos nesta [página][placaDE2-115].
 
 Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
 
@@ -51,7 +52,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 <br><br><br>
 
 **Referências:**
-
+<!---
 [Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
 
 [VHDL Language Reference Guide][renertaVHDLRefGuide]
@@ -67,7 +68,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 [Referência Rápida VHDL](./_vhdlBasico)
 
 ***
-
+-->
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
 
 <!---
@@ -79,6 +80,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 
 [novoProjeto]: ./_criarProjetoQuartus
 
+<!---
 [codigoFFD]:  ./_flipFlopTipoD
 
 [recursosQuartus]: _recursosQuartus
@@ -92,7 +94,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 [clausulaUse]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
 <!--- [concurrentStatements]: ./_recursosQuartus#concurrentStatements --->
-
+<!---
 [inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
 
 [simulacaoVWF]: ./_simulacao
@@ -130,7 +132,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 #######################################
 ###########Links Externos##############
 ####################################### --->
-
+<!---
  [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
 
 [intelVHDLSupport]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl.html#using
