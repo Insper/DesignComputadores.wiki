@@ -8,6 +8,7 @@
 4.  Simular o funcionamento dos circuitos.
 5.  Programar o kit de desenvolvimento com o circuito final.
 
+<!--- TODO acertar os itens abaixo:  -->
 
 ## Conteúdo:
 *   [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
@@ -19,21 +20,32 @@
 ## Implementações:
 Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de .
 
+## 1) Contador com máquina de estados.
+A primeira máquina de estados será um contador de 0 até 3. Esse circuito está dividido em: FSM e Fluxo de Dados (FD). O programa com a descrição do fluxo de dados está disponível para download em **? ??? ??? ?? ?**
 
->*   Três dicas para facilitar a organização e reutilização de código:
->     -   Use um arquivo para cada Entidade/Arquitetura(s);
->     -   Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
->     -   Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
+A interface entre a máquina de estado e o circuito controlado deverá utilizar o seguinte padrão:
 
-
-## 1) Máquina de estados.
-A primeira máquina de estados será um contador de 0 até 3. A interface entre a máquina de estadocom a :
-
-Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
+```vhd
+COMPONENT testeFSM is
+  PORT (
+    reset		:	 IN STD_LOGIC;
+    clock		:	 IN STD_LOGIC;
+    bt1		:	 IN STD_LOGIC; -- Primeiro
+    bt2		:	 IN STD_LOGIC;
+    bt3		:	 IN STD_LOGIC;
+    saida1	:	 OUT STD_LOGIC_VECTOR(3 DOWNTO 0)
+  );
+```
+No módulo do fluxo de dados, os sinais estão conectados da seguinte forma:
+-   reset, conectado ao bt0 (botão na extrema direita da placa);
+-   clock, conectador ao Sinal CLOCK_50 (entrada de clock de 50MHz);
+- bt1
+Onde, os sinais
+O posicionamento das entradas e saídas da placa DE2-115 podem ser vistos nesta [página][placaDE2-115] Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
 
 Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
 
-<!--- TODO colocar avaliações do aprendizado, talvez pelo blackboard  -->
+<!--- TODO colocar avaliações do aprendizado utilizando o socrative  -->
 
 ***
 <br><br><br>
@@ -63,8 +75,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 #######################################
 ########### Links Internos ############
 --->
-
-[flipflopD]:  ./_esqueletoFlipFlopTipoD
+[placaDE2-115]:  ./_layoutDE2-115
 
 [novoProjeto]: ./_criarProjetoQuartus
 
