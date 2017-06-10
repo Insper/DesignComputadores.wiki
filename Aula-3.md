@@ -11,8 +11,8 @@
 <!--- TODO acertar os itens abaixo:  -->
 
 ## Conteúdo:
-*   [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
-*   [Implementação de registrador](#2-registrador-em-vhdl);
+*   [Implementação de detector de sequência](#1-detector-de-sequencia);
+*   [Implementação de contador sequêncial](#2-registrador-em-vhdl);
 *   [Projeto hierárquico](#projHierarquico).
 
 [Ir para o fim do documento](#fimDocumento).
@@ -24,9 +24,10 @@ Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementa�
 A primeira máquina de estados será um detector de sequência. Esse circuito está organizado de forma hierárquica e dividido em três módulos:
 
 -   O _top level_, que faz a interligação entre os módulos e a conexão aos pinos da FPGA;
--   O fluxo de dados (FD), que possui o circuito a ser controlado. Inicialmente será um _display_ de 7 segmentos. O código do controlador do display está em conversorHex7Seg.vhd.
--   A máquina de estados (FSM)
-O programa com a descrição do fluxo de dados está disponível para download em **? ??? ??? ?? ?**
+-   O fluxo de dados (FD), que possui o circuito a ser controlado. Inicialmente será um _display_ de 7 segmentos. O código do controlador do _display_ está em um arquivo separado.
+-   A máquina de estados (FSM), que será implementada de acordo com o funcionamento de cada circuito.
+
+A descrição desses arquivos está disponível [aqui][maqEstados].
 
 Para se familiarizar com o posicionamento das entradas e saídas da placa DE2-115, acesse esta [página][placaDE2-115].
 
@@ -93,6 +94,8 @@ A primeira máquina de estados será um detector de sequência. contador de 0 at
 [placaDE2-115]:  ./_layoutDE2_115
 
 [novoProjeto]: ./_criarProjetoQuartus
+
+[maqEstados]: ./_maquinaEstados
 
 <!---
 [codigoFFD]:  ./_flipFlopTipoD
