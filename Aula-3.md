@@ -20,8 +20,13 @@
 ## Implementações:
 Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de .
 
-## 1) Contador com máquina de estados.
-A primeira máquina de estados será um contador de 0 até 3. Esse circuito está dividido em: FSM e Fluxo de Dados (FD). O programa com a descrição do fluxo de dados está disponível para download em **? ??? ??? ?? ?**
+## 1) Detector de sequência.
+A primeira máquina de estados será um detector de sequência. Esse circuito está organizado de forma hierárquica e dividido em três módulos:
+
+-   O _top level_, que faz a interligação entre os módulos e a conexão aos pinos da FPGA;
+-   O fluxo de dados (FD), que possui o circuito a ser controlado. Inicialmente será um _display_ de 7 segmentos. O código do controlador do display está em conversorHex7Seg.vhd.
+-   A máquina de estados (FSM)
+O programa com a descrição do fluxo de dados está disponível para download em **? ??? ??? ?? ?**
 
 Para se familiarizar com o posicionamento das entradas e saídas da placa DE2-115, acesse esta [página][placaDE2-115].
 
@@ -39,12 +44,12 @@ COMPONENT testeFSM is
   );
 ```
 No módulo do fluxo de dados, os sinais estão conectados da seguinte forma:
--   reset, conectado ao bt0 (KEY0 na extrema direita da placa);
+-   reset, conectado ao bt0, que por sua vez é conectado com a chave de contato momentâneo KEY0, está na extrema direita da placa;
 -   clock, conectado ao Sinal CLOCK_50 (entrada de clock de 50MHz);
--   bt1, conectado ao segundo KEY
--   bt2,
--   bt3,
--   saida, 
+-   bt1, conectado à segunda chave de contato momentâneo: KEY1;
+-   bt2, conectado a KEY2;
+-   bt3, conectado a KEY3;
+-   saida,
 
 Devemos criar uma máquina de estado que execute a sequência mostrada neste diagrama.
 
@@ -53,6 +58,11 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 <!--- TODO colocar avaliações do aprendizado utilizando o socrative  -->
 
 ***
+
+## 1) Contador com máquina de estados.
+A primeira máquina de estados será um detector de sequência. contador de 0 até 3. Esse circuito está dividido em: FSM e Fluxo de Dados (FD). O programa com a descrição do fluxo de dados está disponível para download em **? ??? ??? ?? ?**
+
+
 <br><br><br>
 
 **Referências:**
