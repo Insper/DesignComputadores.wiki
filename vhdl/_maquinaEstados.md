@@ -171,9 +171,9 @@ begin
 			"1111111"; -- Apaga todos segmentos.
 	-- 				
 	saida7seg <= 		"1100010" when (overFlow='1') else
-							"1111111" when (apaga='1' and negativo='0') else
-							"0111111" when (apaga='0' and negativo='1') else
-							rascSaida7seg;
+			"1111111" when (apaga='1' and negativo='0') else
+			"0111111" when (apaga='0' and negativo='1') else
+			rascSaida7seg;
 end architecture;
 ```
 

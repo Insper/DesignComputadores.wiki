@@ -67,6 +67,8 @@ A primeira máquina de estados será um detector de sequência. contador de 0 at
 <br><br><br>
 
 **Referências:**
+
+Página com [links][linksUteis] de referências sobre VHDL, Quartus, etc ...
 <!---
 [Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
 
@@ -97,6 +99,7 @@ A primeira máquina de estados será um detector de sequência. contador de 0 at
 
 [maqEstados]: ./_maquinaEstados
 
+[linksUteis]: ./Links-Úteis
 <!---
 [codigoFFD]:  ./_flipFlopTipoD
 
