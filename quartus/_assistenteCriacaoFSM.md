@@ -27,3 +27,36 @@ Para criar os estados da FSM, utilize a ferramenta _State Tool_:
 Para criar as transições entre os estados da FSM, utilize a ferramenta _State Tool_:
 
 ![Imagem da Tela](imagensQuartus/telaCriarFSM-DetalhePainel-1B.png)
+
+A edição das características da FSM é feita através do _State Machine Wizard_:
+
+![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-1.png)
+
+As características da FSM são configuradas através das abas do assistente e com o botão direito do mouse. As características gerais são mostradas abaixo:
+
+![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-2.png)
+
+
+![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-3.png)
+
+![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-4.png)
+
+![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-5.png)
+
+Para definir as transições, temos os valores de entrada e as seguintes operações:
+
+Símbolo | Comparação    |  | Símbolo | Operação Lógica
+--------|---------------|--|---------|----
+"=="    | EQUAL         |  |  "&"   | AND
+"!="    | INEQUAL       |  |  "\|"  | OR
+"<="    | LESSER THAN   |  |  "^"   | XOR
+"<"     | LESSER        |  |  "~&"  | NAND
+">="    | GREATER THAN  |  |  "~\|" | NOR
+">"     | GREATER       |  |  "~^"  | XNOR
+  ---   | ---           |  |  "~"   | NOT
+
+![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-6.png)
+
+O valor de saída aceita números decimais inteiros.
+
+![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-7.png)
