@@ -6,7 +6,7 @@
 
 [Aula 3 (Máquina de Estados Finitos)](./Aula-3)
 
-[Aula 4 (???)](./Aula-4)
+[Aula 4 ( Assunto )](./Aula-4)
 
 [Aula 5 ( Assunto )](./Aula-5)
 
