@@ -45,7 +45,7 @@ COMPONENT testeFSM is
   );
 ```
 No módulo do fluxo de dados, os sinais estão conectados da seguinte forma:
--   reset, conectado ao bt0, que por sua vez é conectado com a chave de contato momentâneo KEY0, está na extrema direita da placa;
+-   reset, conectado ao bt0, que por sua vez é conectado com a chave de contato momentâneo KEY0 (está na extrema direita da placa);
 -   clock, conectado ao Sinal CLOCK_50 (entrada de clock de 50MHz);
 -   bt1, conectado à segunda chave de contato momentâneo: KEY1;
 -   bt2, conectado a KEY2;
@@ -58,10 +58,13 @@ Para usar o assistente de criação de máquina de estados, visite esta [página
 
 Devemos criar uma máquina de estado que execute a sequência mostrada neste diagrama:
 
+![Digrama de estados](./imagensQuartus/sequenciadorFSM-1.png)
 
+Execute a simulação e verifique o funcionamento do circuito.
 
+[Compile][compilar] o projeto para gerar o arquivo _assembly_ e [grave][gravarFPGA] o resultado na placa DE2-115.
 
-Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
+Teste o funcionamento.
 
 <!--- TODO colocar avaliações do aprendizado utilizando o socrative  -->
 
@@ -110,3 +113,7 @@ Página com [links][linksUteis] de referências sobre VHDL, Quartus, etc ...
 [assistenteFSM]: ./_assistenteCriacaoFSM
 
 [linksUteis]: ./Links-Úteis
+
+[gravarFPGA]: ./_gravacaoFPGA
+
+[compilar]: ./_compilarProjetoQuartus

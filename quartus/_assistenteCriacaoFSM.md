@@ -105,3 +105,7 @@ Transições:
 
 Codificação:
 ![Imagem da Tela](imagensQuartus/telaStateMachineViewer-2.png)
+
+Note que os estados são representados de duas formas:
+-   Com um cículo simples: significa que eles não possuem conexão com a lógica externa;
+-   Com um cículo duplo: são os estados que possuem conexão com a lógica externa à FSM.
