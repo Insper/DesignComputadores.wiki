@@ -34,9 +34,13 @@ Para criar as transições entre os estados da FSM, utilize a ferramenta _State 
 
 ![Imagem da Tela](imagensQuartus/telaCriarFSM-DetalhePainel-1B.png)
 
+***
+
 A edição das características da FSM é feita através do _State Machine Wizard_:
 
 ![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-1.png)
+
+***
 
 As características da FSM são configuradas através das abas do assistente e com o botão direito do mouse. As características gerais são mostradas abaixo:
 
@@ -67,10 +71,13 @@ O valor de saída aceita números decimais inteiros.
 
 ![Imagem da Tela](imagensQuartus/telaCriarFSM-StateMachineWizard-7.png)
 
+***
+
 O resultado da edição é atualizado para o grafo da máquina de estados:
 
 ![Imagem da Tela](imagensQuartus/telaCriarFSM-grafo-1.png)
 
+***
 
 Para gerar o código HDL referente a essa FSM, utiliza-se o botão _Generate HDL File_:
 
@@ -85,8 +92,12 @@ Será criado um arquivo com o código VHDL referente à FSM definida anteriormen
 
 ![Imagem da Tela](imagensQuartus/telaCriarFSM-GerarHDL-3.png)
 
+<br>
+
+***
 
 Para verificar os detalhes da implementação, como a tabela de transição gerada ou a codificação dos estado, utilize o _State Machine Viewer_.
+
 Ele está no menu: Tools > Net List Viewers > State Machine Viewer.
 
 Transições:
