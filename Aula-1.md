@@ -35,7 +35,8 @@
 -   Family, Device & Board Settings:
 
     -   Cyclone IV E;
-    -   EP4CE22F17C6 (a FPGA da placa DE0-nano).
+    -   EP4CE22F17C6 (a FPGA da placa DE0-nano);
+    -   EP4CE115F29C7 (a FPGA da placa DE2-115).
 
 -   EDA Tool Settings:
     -   Next.
