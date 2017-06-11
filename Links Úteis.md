@@ -39,6 +39,14 @@
 <a name="refQuartus"></a>
 **Referências para uso do Quartus:**
 
+Quartus Prime Standard Edition [Handbook Volume 1][manualV1]: Design and Synthesis
+
+Quartus Prime Standard Edition [Handbook Volume 2][manualV2]: Design Implementation and Optimization
+
+Quartus Prime Standard Edition [Handbook Volume 3][manualV3]: Verification
+
+Página das opções de literatura da [Intel][intelLiteratura].
+
 [Referência rápida (pagina interna)][novoProjeto]
 
 [Simulação no Quartus (University Program VWF)][simulacao]
@@ -79,6 +87,17 @@
 [VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
 
 [freeRangeVHDL]: http://github.com/fabriziotappero/Free-Range-VHDL-book
+
+[manualV1]: https://www.altera.com/documentation/mwh1409960181641.html
+
+[manualV2]: https://www.altera.com/documentation/mwh1410471376527.html
+
+[manualV3]: https://www.altera.com/documentation/mwh1410385117325.html
+
+[intelLiteratura]: https://www.altera.com/documentation/lit-index.html
+
+
+
 <!---
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
 
@@ -154,6 +173,4 @@
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
 
 //]: # (http://www.freerangefactory.org)
---->
-
 --->
