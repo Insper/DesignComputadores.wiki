@@ -10,7 +10,7 @@
 
 [Aula 5 (Funcionamento da FPGA)](./Aula-5)
 
-[Aula 6 ( Assunto )](./Aula-6)
+[Aula 6 (Apresentação do pedido de projeto)](./Aula-6)
 
 [Aula 7 (Decomposição das instruções do tipo R)](./Aula-7)
 
@@ -38,17 +38,17 @@
 
 [Aula 19 (Unidade de controle para o pipeline microprogramada)](./Aula-19)
 
-[Aula 20 ( Assunto )](./Aula-20)
+[Aula 20 (Pipeline do MIPS-DLX)](./Aula-20)
 
-[Aula 21 ( Assunto )](./Aula-21)
+[Aula 21 (Unidade de controle para o pipeline microprogramada)](./Aula-21)
 
-[Aula 22 ( Assunto )](./Aula-22)
+[Aula 22 (Pipeline Hazards)](./Aula-22)
 
-[Aula 23 ( Assunto )](./Aula-23)
+[Aula 23 (Pipeline Hazards)](./Aula-23)
 
-[Aula 24 ( Assunto )](./Aula-24)
+[Aula 24 (Pipeline Hazards)](./Aula-24)
 
-[Aula 25 ( Assunto )](./Aula-25)
+[Aula 25 (Portas de entrada e saída. Metaestabilidade.)](./Aula-25)
 
 [Aula 26 ( Assunto )](./Aula-26)
 
@@ -64,7 +64,7 @@
 
 ***
 
-Página com [links](./Links-Úteis) de referências sobre VHDL, Quartus, etc ...
+[Página com links](./Links-Úteis) de referências sobre VHDL, Quartus, etc ...
 
 
 <!---

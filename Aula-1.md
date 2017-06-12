@@ -232,9 +232,19 @@ END bdf_type;
 
 Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER.
 
-<a name="fimDocumento"></a> [Ir para o início do documento](#objetivos).
+<br><br>
+
+**Referências:**
+
+[Página com links][linksUteis] de referências sobre VHDL, Quartus, etc ...
+
+<a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
+
 
 <!-- [//]: # (inicio dos links) -->
 
 [circuitoEquacaoEsquema-VHDL]:./_combinacionalEquacaoVHDL
 [simulacaoComEquacao]: ./_simulacaoCombinacionalEquacao
+[linksUteis]: ./Links-Úteis
+
+<!--- FIM --->

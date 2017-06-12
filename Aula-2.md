@@ -12,7 +12,7 @@
 *   [Implementação de registrador](#2-registrador-em-vhdl);
 *   [Projeto hierárquico](#projHierarquico).
 
-[Ir para o fim do documento](#fimDocumento).
+[Ir para o fim do documento](#fimDocumento) e referências.
 
 ## Implementações:
 Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
@@ -250,23 +250,11 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 <!--- TODO colocar avaliações do aprendizado, talvez pelo blackboard  -->
 
 ***
-<br><br><br>
+<br><br>
 
 **Referências:**
 
-[Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
-
-[VHDL Language Reference Guide][renertaVHDLRefGuide]
-
-[VHDL Tutorial: Learn by Example][VHDL-LearnByExample]
-
-[Intel Design Examples][designExamplesIntel]
-
-[VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
-
-[Livro (open source) sobre VHDL][freeRangeVHDL]
-
-[Referência Rápida VHDL](./_vhdlBasico)
+[Página com links][linksUteis] de referências sobre VHDL, Quartus, etc ...
 
 ***
 
@@ -334,21 +322,10 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 ###########Links Externos##############
 ####################################### --->
 
- [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
+[linksUteis]: ./Links-Úteis
 
-[intelVHDLSupport]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl.html#using
+[IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
 
-[renertaVHDLRefGuide]: http://vhdl.renerta.com
-
-[VHDL-LearnByExample]: http://esd.cs.ucr.edu/labs/tutorial/
-
-[designExamplesIntel]: https://www.altera.com/support/support-resources/design-examples.html
-
-[VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
-
-[freeRangeVHDL]: http://github.com/fabriziotappero/Free-Range-VHDL-book
 <!---
-[CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
-
-//]: # (http://www.freerangefactory.org)
+fim
 --->

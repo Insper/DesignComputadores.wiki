@@ -98,23 +98,7 @@ Utilizando um novo fluxo de dados, faremos o controle de uma ULA com as funçõe
 **Referências:**
 
 [Página com links][linksUteis] de referências sobre VHDL, Quartus, etc ...
-<!---
-[Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
 
-[VHDL Language Reference Guide][renertaVHDLRefGuide]
-
-[VHDL Tutorial: Learn by Example][VHDL-LearnByExample]
-
-[Intel Design Examples][designExamplesIntel]
-
-[VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
-
-[Livro (open source) sobre VHDL][freeRangeVHDL]
-
-[Referência Rápida VHDL](./_vhdlBasico)
-
-***
--->
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
 
 <!---
@@ -137,3 +121,5 @@ Utilizando um novo fluxo de dados, faremos o controle de uma ULA com as funçõe
 [compilar]: ./_compilarProjetoQuartus
 
 [qsf-DE2-115]: ./_qsfDE2_115
+
+<!---   FIM  --->
