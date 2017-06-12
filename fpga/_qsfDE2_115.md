@@ -1,8 +1,13 @@
 **Pinos DE2-115**
 
-O conteúdo abaixo deve ser importado com a ferramenta do menu:
+<a name="inicio"></a>
+
+O conteúdo abaixo deve ser salvo em um arquivo chamado de DE2_115.qsf.
+Em seguida, esse arquivo deve ser importado para o projeto com a ferramenta do menu:
 
 -   Assignments > Import Assignments
+
+<br>
 
 Nomenclatura dos pinos da FPGA utilizada na placa DE2-115.
 
@@ -1186,3 +1191,5 @@ set_instance_assignment -name IO_MAXIMUM_TOGGLE_RATE "0 MHz" -to HEX1
 set_instance_assignment -name IO_MAXIMUM_TOGGLE_RATE "0 MHz" -to KEY
 set_instance_assignment -name IO_MAXIMUM_TOGGLE_RATE "0 MHz" -to SW
 ```
+
+<a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
