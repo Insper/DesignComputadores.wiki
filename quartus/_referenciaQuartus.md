@@ -8,9 +8,9 @@
 
 -   [Gravar compilação na FPGA.](./_gravacaoFPGA)
 
--   [Nome.](./_programaFPGA-1)
+-   [Nome - Verificar!!!!!.](./_programaFPGA-1)
 
--   [Nome.](./_recursosQuartus)
+-   [Localização de recursos no menu do Quartus.](./_recursosQuartus)
 
 -   [RTL Viewer.](./_rtlViewerQuartus)
 
