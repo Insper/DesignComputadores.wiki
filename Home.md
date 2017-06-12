@@ -16,27 +16,27 @@
 
 [Aula 8 (Decomposição das instruções do tipo I)](./Aula-8)
 
-[Aula 9 ( Assunto )](./Aula-9)
+[Aula 9 (Decomposição das instruções do tipo J)](./Aula-9)
 
-[Aula 10 ( Assunto )](./Aula-10)
+[Aula 10 (Definição das funções necessárias na ALU)](./Aula-10)
 
-[Aula 11 ( Assunto )](./Aula-11)
+[Aula 11 (ALU em VHDL)](./Aula-11)
 
 [Aula 12 ( Assunto )](./Aula-12)
 
-[Aula 13 ( Assunto )](./Aula-13)
+[Aula 13 (Lógica de controle para execução em single clock)](./Aula-13)
 
-[Aula 14 ( Assunto )](./Aula-14)
+[Aula 14 (Lógica de controle para execução em single clock)](./Aula-14)
 
-[Aula 15 ( Assunto )](./Aula-15)
+[Aula 15 (Verificação de aprendizagem)](./Aula-15)
 
 [Aula 16 ( Assunto )](./Aula-16)
 
-[Aula 17 ( Assunto )](./Aula-17)
+[Aula 17 (Técnicas de depuração de hardware)](./Aula-17)
 
-[Aula 18 ( Assunto )](./Aula-18)
+[Aula 18 (AssuntoExecução de assembly com as instruções implementadas)](./Aula-18)
 
-[Aula 19 ( Assunto )](./Aula-19)
+[Aula 19 (Unidade de controle para o pipeline microprogramada)](./Aula-19)
 
 [Aula 20 ( Assunto )](./Aula-20)
 
