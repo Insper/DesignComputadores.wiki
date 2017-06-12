@@ -6,15 +6,15 @@
 
 [Aula 3 (Máquina de Estados Finitos)](./Aula-3)
 
-[Aula 4 ( Assunto )](./Aula-4)
+[Aula 4 (Temporização em circuitos digitais)](./Aula-4)
 
-[Aula 5 ( Assunto )](./Aula-5)
+[Aula 5 (Funcionamento da FPGA)](./Aula-5)
 
 [Aula 6 ( Assunto )](./Aula-6)
 
-[Aula 7 ( Assunto )](./Aula-7)
+[Aula 7 (Decomposição das instruções do tipo R)](./Aula-7)
 
-[Aula 8 ( Assunto )](./Aula-8)
+[Aula 8 (Decomposição das instruções do tipo I)](./Aula-8)
 
 [Aula 9 ( Assunto )](./Aula-9)
 
