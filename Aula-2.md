@@ -135,7 +135,10 @@ O funcionamento do registrador, definido dentro da *Architecture*, será feito c
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
-Lembre que o reset deve ser feito em todo o vetor. Para tanto, utilize o comando: DOUT <= (OTHERS => '0');
+Lembre que o reset deve ser feito em todo o vetor. Para tanto, utilize o comando:
+
+-   DOUT <= (OTHERS => '0');
+
 Ele faz com que todos os bits do registrador, na quantidade definida no generics, recebam a atribuição do nível lógico '0'.
 
 [Compile][compilacao] o circuito e verifique, com o [RTL Viewer][rtlViewer], se o resultado da compilação foi o [desejado][rtlREG].
