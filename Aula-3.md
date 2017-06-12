@@ -86,7 +86,7 @@ Faça o teste usando os botões KEY1 (incrementa) e KEY3 (decrementa).
 
 
 ## 3) Controlar uma ULA simples.
-
+Utilizando o
 
 
 
@@ -94,7 +94,7 @@ Faça o teste usando os botões KEY1 (incrementa) e KEY3 (decrementa).
 
 **Referências:**
 
-Página com [links][linksUteis] de referências sobre VHDL, Quartus, etc ...
+[Página com links][linksUteis] de referências sobre VHDL, Quartus, etc ...
 <!---
 [Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
 
