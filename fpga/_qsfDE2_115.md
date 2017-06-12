@@ -2,13 +2,11 @@
 
 O conteúdo abaixo deve ser importado com a ferramenta do menu:
 
--   Assignments > Import Assignments 
+-   Assignments > Import Assignments
 
+Nomenclatura dos pinos da FPGA utilizada na placa DE2-115.
 
-Descrição dos pinos da FPGA utilizada na placa DE2-115.
-
-'''vhd
-
+```text
 #============================================================
 # Build by Altera University Program
 #============================================================
@@ -1187,5 +1185,4 @@ set_instance_assignment -name IO_MAXIMUM_TOGGLE_RATE "0 MHz" -to HEX0
 set_instance_assignment -name IO_MAXIMUM_TOGGLE_RATE "0 MHz" -to HEX1
 set_instance_assignment -name IO_MAXIMUM_TOGGLE_RATE "0 MHz" -to KEY
 set_instance_assignment -name IO_MAXIMUM_TOGGLE_RATE "0 MHz" -to SW
-
-'''
+```
