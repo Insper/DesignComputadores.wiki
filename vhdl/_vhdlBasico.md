@@ -8,19 +8,19 @@
 
 ***
 ### Regras de Ouro do VHDL: ###
-* VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
-	* As linhas de código não são executadas sequencialmente com exeção de algumas construções da linguagem.
-	* As linhas de código serão executadas simultaneamente.
-* Deve-se possuir uma visão de como o circuito final será.
+*   VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
+   *   As linhas de código não são executadas sequencialmente com exeção de algumas construções da linguagem.
+	 *   As linhas de código serão executadas simultaneamente.
+*   Deve-se possuir uma visão de como o circuito final será.
 
 ***
 ### Invariantes do VHDL: ###
 
--  Não distingue maiúscas de minúsculas (not case sensitive);
--  Não é sensível as espaços e tabulações;
--  Comentários iniciam com dois sinais de menos: `--`;
--  O uso de parenteses nas operações é uma boa prática. Existe precedência entre as operações.
--  Os comandos VHDL terminam com ponto e vírgula: `;`;
+-   Não distingue maiúscas de minúsculas (not case sensitive);
+-   Não é sensível as espaços e tabulações;
+-   Comentários iniciam com dois sinais de menos: `--`;
+-   O uso de parenteses nas operações é uma boa prática. Existe precedência entre as operações.
+-   Os comandos VHDL terminam com ponto e vírgula: `;`;
 
 ***
 ### Unidades de projeto: ###
@@ -42,10 +42,10 @@ São os sinais que os circuitos externos a essa `Entity`utilizam para interagir 
 Descreve o funcionamento do circuito.
 Um mesmo circuito pode ser implementado com diferentes modelos de funcionamento:
 
-* Data\-Flow (fluxo de dados):
-* Behavioral (comportamental):
-* Structural (estrutural):
-* Híbrido:
+*   Data\-Flow (fluxo de dados):
+*   Behavioral (comportamental):
+*   Structural (estrutural):
+*   Híbrido:
 
 
 
@@ -71,6 +71,11 @@ Um mesmo circuito pode ser implementado com diferentes modelos de funcionamento:
 
 ***
 ### Laços: ###
+
+
+### Generics ###
+
+### Generate if ###
 
 
 ***
