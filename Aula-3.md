@@ -86,8 +86,11 @@ Faça o teste usando os botões KEY1 (incrementa) e KEY3 (decrementa).
 
 
 ## 3) Controlar uma ULA simples.
-Utilizando o
-
+Utilizando um novo fluxo de dados, faremos o controle de uma ULA com as funções:
+-   Somar;
+-   Subtrair;
+-   XOR lógico;
+-   AND lógico.
 
 
 <br><br>

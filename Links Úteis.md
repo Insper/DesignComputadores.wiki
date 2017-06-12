@@ -47,7 +47,7 @@ Quartus Prime Standard Edition [Handbook Volume 3][manualV3]: Verification
 
 Página das opções de literatura da [Intel][intelLiteratura].
 
-[Referência rápida (pagina interna)][novoProjeto]
+[Referência rápida (pagina interna)][refQuartus]
 
 [Simulação no Quartus (University Program VWF)][simulacao]
 
@@ -65,8 +65,6 @@ Página das opções de literatura da [Intel][intelLiteratura].
 --->
 
 [simulacao]:  ./_simulacao
-
-[novoProjeto]: ./_criarProjetoQuartus
 
 
 <!---
@@ -96,7 +94,7 @@ Página das opções de literatura da [Intel][intelLiteratura].
 
 [intelLiteratura]: https://www.altera.com/documentation/lit-index.html
 
-
+[refQuartus]: ./_referenciaQuartus
 
 <!---
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
