@@ -1,22 +1,21 @@
 ### Páginas internas de referência do programa Quartus:
 
--   [Criar novo projeto.](./_criarProjetoQuartus)
+-   [Localização de recursos no menu do Quartus.](./_recursosQuartus)
 
--   [Assistente de criação para máquina de estados finitos.](./_assistenteCriacaoFSM)
+-   [Criar novo projeto.](./_criarProjetoQuartus)
 
 -   [Compilar projeto.](./_compilarProjetoQuartus)
 
--   [Gravar compilação na FPGA.](./_gravacaoFPGA)
-
--   [Nome - Verificar!!!!!.](./_programaFPGA-1)
-
--   [Localização de recursos no menu do Quartus.](./_recursosQuartus)
-
 -   [RTL Viewer.](./_rtlViewerQuartus)
 
--   [Nome.](./_simulacaoCombinacionalEquacao)
-
 -   [Simulação.](./_simulacao)
+
+-   [Gravar compilação na FPGA.](./_gravacaoFPGA)
+
+-   [Assistente de criação para máquina de estados finitos.](./_assistenteCriacaoFSM)
+
+
+-   [Nome - Verificar!!!!!.](./_programaFPGA-1)
 
 <br>
 <br>
