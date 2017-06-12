@@ -118,7 +118,12 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 Para descrever a interface do *`registrador`*, a sua *`Entity`*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
 
-Além disso, para obter um código reconfigurável, utilizaremos a configuração  *`generic`*, dentro da *`Entity`*, para definir a largura de dados do registrador (utilizaremos 8 bits).
+Além disso, para obter um código reconfigurável, utilizaremos a configuração  *`generic`*, dentro da *`Entity`*, para definir a largura de dados do registrador (utilizaremos 8 bits):
+```vhd
+    generic (
+        MAX_BIT : natural := 8
+    );
+```
 
 Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
 
@@ -129,6 +134,8 @@ O código da *`Entity`* será similar a [este código][entidadeRegistrador].
 O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template][bibliotecaTemplates] *`Basic Positive Edge Register with Asynchronous Reset and Clock Enable`*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *`Architecture`*:
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
+
+Lembre que o reset deve ser feito em todo o vetor. Utilize o comando: (OTHERS => '0')
 
 [Compile][compilacao] o circuito e verifique, com o [RTL Viewer][rtlViewer], se o resultado da compilação foi o [desejado][rtlREG].
 
