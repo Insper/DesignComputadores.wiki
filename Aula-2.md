@@ -118,14 +118,15 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 Para descrever a interface do *`registrador`*, a sua *`Entity`*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
 
-Além disso, para obter um código reconfigurável, utilizaremos a configuração  *`generic`*, dentro da *`Entity`*, para definir a largura de dados do registrador (utilizaremos 8 bits):
+Além disso, para obter um código reconfigurável, usaremos o *`generic`* dentro da *`Entity`*. Ele é uma forma de parametrizar o código, sendo possível alterar o parâmetro, em tempo de compilação, a cada instanciação do componente. No nosso caso, utilizaremos o *`generic`* para definir a largura de dados do registrador (utilizaremos 8 bits):
+
 ```vhd
     generic (
         MAX_BIT : natural := 8
     );
 ```
 
-Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
+Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset), ambos ativos em nível alto.
 
 O código da *`Entity`* será similar a [este código][entidadeRegistrador].
 
@@ -139,7 +140,7 @@ Lembre que o reset deve ser feito em todo o vetor. Para tanto, utilize o comando
 
 -   DOUT <= (OTHERS => '0');
 
-Ele faz com que todos os bits do registrador, na quantidade definida no generics, recebam a atribuição do nível lógico '0'.
+Ele faz com que todos os bits do registrador, na quantidade definida no parâmetro *`generic`*, recebam a atribuição do nível lógico '0'.
 
 [Compile][compilacao] o circuito e verifique, com o [RTL Viewer][rtlViewer], se o resultado da compilação foi o [desejado][rtlREG].
 
