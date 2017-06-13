@@ -34,6 +34,8 @@
 
 [Referência Rápida VHDL](./_vhdlBasico)
 
+[Resumo de VHDL em PDF.][ehwangVHDL]
+
 ***
 
 <a name="refQuartus"></a>
@@ -95,6 +97,8 @@ Página das opções de literatura da [Intel][intelLiteratura].
 [intelLiteratura]: https://www.altera.com/documentation/lit-index.html
 
 [refQuartus]: ./_referenciaQuartus
+
+[ehwangVHDL]: http://faculty.lasierra.edu/~ehwang/digitaldesign/contents/vhdl.pdf
 
 <!---
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
