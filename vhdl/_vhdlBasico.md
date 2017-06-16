@@ -50,17 +50,16 @@ O VHDL utiliza uma abstração do tipo caixa-preta com uma estrutura hierárquic
 
 Essa abordagem permite:
 -   Reutilizar o código criado anteriormente pelos projetistas;
--   Facilitar a compreenção do circuito através de análise da interligação dos blocos (nomeados adequadamente). Ao invés de analisar o circuito com uma grande quantidade de portas lógicas.  
+-   Facilitar a compreenção do circuito através da análise da interligação dos módulos (nomeados adequadamente). O que é mais simples do que analisar o circuito com uma grande quantidade de portas lógicas interligadas.  
+
+**PAREI AQUI**
 
 Para isso, os dois principais blocos construtivos de qualquer circuito em VHDL são:
 -   A entidade (`entity`), que descreve
 -   A arquitetura (`architecture`), que descreve o funcionamento interno do
 
 
-**PAREI AQUI**
 
-
-"And here's to you, <span style="background-color:yellow">Mrs. Robinson</span>, Jesus loves you more than you will know."
 
 #### Bibliotecas: ####
 
