@@ -9,22 +9,42 @@
 ***
 ### Regras de Ouro do VHDL: ###
 *   VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
-   *   As linhas de código não são executadas sequencialmente com exeção de algumas construções da linguagem.
-	 *   As linhas de código serão executadas simultaneamente.
+    *   As linhas de código não são executadas sequencialmente com exeção de algumas construções da linguagem.
+    *   As linhas de código serão executadas simultaneamente.
 *   Deve-se possuir uma visão de como o circuito final será.
+    *   Se ele for muito complexo, use uma divisão em blocos menores até chegar às unidades construtivas básicas.
 
 ***
 ### Invariantes do VHDL: ###
 
--   Não distingue maiúscas de minúsculas (not case sensitive);
--   Não é sensível as espaços e tabulações;
--   Comentários iniciam com dois sinais de menos: `--`;
--   O uso de parenteses nas operações é uma boa prática. Existe precedência entre as operações.
--   Os comandos VHDL terminam com ponto e vírgula: `;`;
+-   Não distingue maiúscas de minúsculas (case insensitive).
+-   Não é sensível as espaços e tabulações.
+-   Comentários iniciam com dois sinais de menos: `--`.
+-   O uso de parenteses nas operações é uma boa prática. Apesar de existir precedência entre as operações, o uso de parenteses aumenta a legibilidade.
+-   Os comandos VHDL terminam com ponto e vírgula: `;`.
+-   O comando _if_ necessita que:
+    -   Cada _if_ deve ter os seus correspondentes comandos: _then_  e _end if;_.
+    -   No caso do _else if_, no VHDL, ele é chamado de _elsif_.
+-   Os comandos _case_ e _loop_ possuem um comando de término:
+    -   O _end case_ e o _end loop_.
+-   Os identificadores são os nomes dados às variáveis, sinais, portas, entre outros.
+    -   Eles não podem limite de comprimento.
+    -   Esses nomes só podem utilizar uma combinação dos seguintes conjuntos de caracteres:
+        -   Letras (A-Z e a-z);
+        -   Números (0-9);
+        -   O caractere de sublinhado: "\_".
+    -   Os identificadores precisam iniciar com uma letra.
+    -   Eles não podem terminar com o caractere de sublinhado. E não podem usar dois caracteres de sublinhado consecutivos.
 
+-   Existe um conjunto de [palarvas reservadas](#tabelaPalavrasReservadas) que não podem ser utilizadas como identificadores.
 ***
 ### Unidades de projeto: ###
 
+```diff
++ this will be highlighted in green
+- this will be highlighted in red
+```
+<font color="green"> Some green text </font>
 
 #### Bibliotecas: ####
 
@@ -79,6 +99,7 @@ Um mesmo circuito pode ser implementado com diferentes modelos de funcionamento:
 
 
 ***
+<a name="tabelaPalavrasReservadas"></a>
 ### Palavras Reservadas: ###
 São identificadores reservados da linguagem VHDL.
 Possuem propósito especial e não devem ser utilizadas para declarar identificadores no código sendo escrito.
