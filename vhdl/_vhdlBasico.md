@@ -7,7 +7,7 @@
 [Ir para o fim do documento](#fimDocumento).
 
 ***
-### Regras de Ouro do VHDL: ###
+## Regras de Ouro do VHDL: ##
 *   VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
     *   As linhas de código não são executadas sequencialmente com exeção de algumas construções da linguagem.
     *   As linhas de código serão executadas simultaneamente.
@@ -15,7 +15,7 @@
     *   Se ele for muito complexo, use uma divisão em blocos menores até chegar às unidades construtivas básicas.
 
 ***
-### Invariantes do VHDL: ###
+## Invariantes do VHDL: ##
 
 -   Não distingue maiúscas de minúsculas (case insensitive).
 -   Não é sensível as espaços e tabulações.
@@ -38,20 +38,36 @@
 
 -   Existe um conjunto de [palarvas reservadas](#tabelaPalavrasReservadas) que não podem ser utilizadas como identificadores.
 ***
-### Unidades de projeto: ###
+## Unidades de projeto: ##
+O VHDL utiliza uma abstração do tipo caixa-preta com uma estrutura hierárquica que permite:
+-   Agrupar unidades funcionais básicas para criar um circuito mais complexo e:
+    -   Disponibilizar seu uso através de uma interface desse módulo;
+    -   Que esconde os detalhes do circuito que executa a funcionalidade desejada (a caixa-preta).
+-   A cada nível hierárquico agrupam-se:
+    -   Mais módulos e cria-se um circuito cada vez mais complexo;
+    -   Que será disponibilizado, para o nível superior, através de uma nova interface de uso (ou seja, um novo módulo, mais complexo, composto de módulos mais simples).
+-   Variar a quantidade de detalhes disponíveis a cada nível hierárquico.
 
-```diff
-+ this will be highlighted in green
-- this will be highlighted in red
-```
-<font color="green"> Some green text </font>
+Essa abordagem permite:
+-   Reutilizar o código criado anteriormente pelos projetistas;
+-   Facilitar a compreenção do circuito através de análise da interligação dos blocos (nomeados adequadamente). Ao invés de analisar o circuito com uma grande quantidade de portas lógicas.  
+
+Para isso, os dois principais blocos construtivos de qualquer circuito em VHDL são:
+-   A entidade (`entity`), que descreve
+-   A arquitetura (`architecture`), que descreve o funcionamento interno do
+
+
+**PAREI AQUI**
+
+
+"And here's to you, <span style="background-color:yellow">Mrs. Robinson</span>, Jesus loves you more than you will know."
 
 #### Bibliotecas: ####
 
 
 #### Entidades: ####
 Define as entradas e saídas do circuito, ou seja, sua interface.
-São os sinais que os circuitos externos a essa `Entity`utilizam para interagir com ela.
+São os sinais que os circuitos externos a essa `Entity` utilizam para interagir com ela.
 
 **Estrutura básica:**
 
