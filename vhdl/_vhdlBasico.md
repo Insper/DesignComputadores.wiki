@@ -1,11 +1,17 @@
 <a name="inicioDocumento"></a>
 # VHDL Básico #
 
->**Resumo do livro Free Range VHDL de 2013**
->**Escrito por Bryan Mealy e Fabrizio Tappero**
+>**Baseado no livro Free Range VHDL, de 2013, escrito por Bryan Mealy e Fabrizio Tappero.**
 
 [Ir para o fim do documento](#fimDocumento).
 
+**Conteúdo:**
+-   [Regras de Ouro do VHDL](#regras-de-ouro-do-vhdl);
+-   [Invariantes do VHDL](#invariantes-do-vhdl);
+-   [Unidades de projeto](#unidades-de-projeto);
+-   [Entidades](#entidades);
+-   [Arquiteturas](#arquiteturas);
+-   [Sinais e Variáveis](#sinais-e-variaveis);
 ***
 ## Regras de Ouro do VHDL: ##
 *   VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
@@ -39,7 +45,7 @@
 -   Existe um conjunto de [palarvas reservadas](#tabelaPalavrasReservadas) que não podem ser utilizadas como identificadores.
 ***
 ## Unidades de projeto: ##
-O VHDL utiliza uma abstração do tipo caixa-preta com uma estrutura hierárquica que permite:
+O VHDL utiliza uma abstração do tipo "caixa-preta" com uma estrutura hierárquica que permite:
 -   Agrupar unidades funcionais básicas para criar um circuito mais complexo e:
     -   Disponibilizar seu uso através de uma interface desse módulo;
     -   Que esconde os detalhes do circuito que executa a funcionalidade desejada (a caixa-preta).
@@ -52,23 +58,108 @@ Essa abordagem permite:
 -   Reutilizar o código criado anteriormente pelos projetistas;
 -   Facilitar a compreenção do circuito através da análise da interligação dos módulos (nomeados adequadamente). O que é mais simples do que analisar o circuito com uma grande quantidade de portas lógicas interligadas.  
 
-**PAREI AQUI**
+**Principais elementos de projeto:**
 
-Para isso, os dois principais blocos construtivos de qualquer circuito em VHDL são:
--   A entidade (`entity`), que descreve
--   A arquitetura (`architecture`), que descreve o funcionamento interno do
+Os principais elementos de projeto da linguagem VHDL são:
+-   Entidades (`entity`);
+-   Arquiteturas (`architecture`);
+-   Configurações (`configuration`);
+-   Pacotes (`package`). Juntamente com corpos de pacotes (`package bodies`).
 
+Os dois blocos construtivos de qualquer circuito em VHDL são:
+-   A entidade (`entity`), que descreve os pinos de acesso à "caixa-preta". Ou seja, a interface de uso do circuito.
+-   A arquitetura (`architecture`), que descreve o funcionamento interno do circuito definido pela entidade correspondente.
 
-
-
-#### Bibliotecas: ####
-
+![Estrutura Básica](imagensVHDL/VHDL1-Wikipedia.png)
 
 #### Entidades: ####
+As entidades podem ser correlacionadas com o encapsulamento de um chip, onde temos os pinos de entrada, saída e eventualmente bidirecionais.
+
+A construção mínima da entidade deve possuir uma seção declarativa, chamada de `port();`. Nela são definidos os nomes dos pinos, sua direção, o tipo de dados relacionado a ele e, opcionalmente, um valor de inicialização.
+
+Além da seção `port();` pode existir uma seção chamada de `generic();`, onde são definidos parâmetros configuráveis em tempo de compilação.
+
+Essa seção simula a passagem de argumentos que serão utilizados na compilação. Pode-se definir, por exemplo, o número de _bits_ utilizados como entrada ou saída daquele módulo. Em tempo de execução a parametrização não pode ser alterada, já que os circuitos foram criados na compilação. Lembre que estamos criando circuitos e não executando uma rotina de programa.
+
+Os [tipos de dados](#tiposDados) que existem na linguagem VHDL estão definidos em uma seção mais à frente.
+
+![Entidade](imagensVHDL/entidade.png)
+
+# <<<<< _PAREI AQUI_ >>>>> #
+
+Para criar um módulo simples, falar das bibliotecas e use
+
+**Estrutura básica:**
+
+```vhdl
+-- A library clause declares a name as a library.  It
+-- does not create the library; it simply forward declares
+-- it.
+library <library_name>;
+```
+
+```vhdl
+-- Use clauses import declarations into the current scope.
+-- If more than one use clause imports the same name into the
+-- the same scope, none of the names are imported.
+
+-- Import all the declarations in a package
+use <library_name>.<package_name>.all;
+
+-- Import a specific declaration from a package
+use <library_name>.<package_name>.<object_name>;
+
+-- Import a specific entity from a library
+use <library_name>.<entity_name>;
+
+-- Import from the work library.  The work library is an alias
+-- for the library containing the current design unit.
+use work.<package_name>.all;
+
+-- Commonly imported packages:
+	-- STD_LOGIC and STD_LOGIC_VECTOR types, and relevant functions
+	use ieee.std_logic_1164.all;
+
+	-- SIGNED and UNSIGNED types, and relevant functions
+	use ieee.numeric_std.all;
+```
+
+```vhdl
+entity <entity_name> is
+	generic
+	(
+		<name>	: <type>  :=	<default_value>;
+		<name>	: <type>  :=	<default_value>
+	);
+
+	port
+	(
+		-- Input ports
+    -- "in" indica que é uma porta de entrada. O valor de inicialização é opcional.
+		<name>	: in  <type>;  
+		<name>	: in  <type> := <default_value>;  
+
+		-- Inout ports
+    -- "inout" indica que é uma porta bidirecional. Não existe valor de inicialização.
+		<name>	: inout <type>;
+
+		-- Output ports
+    -- "out" indica que é uma porta de saída. O valor de inicialização é opcional.
+		<name>	: out <type>;
+		<name>	: out <type> := <default_value>
+	);
+end <entity_name>;   -- Também pode ser utilizado: "end entity";
+```
+
+**Exemplos:**
+
+
+
+
 Define as entradas e saídas do circuito, ou seja, sua interface.
 São os sinais que os circuitos externos a essa `Entity` utilizam para interagir com ela.
 
-**Estrutura básica:**
+
 
 
 
@@ -82,7 +173,33 @@ Um mesmo circuito pode ser implementado com diferentes modelos de funcionamento:
 *   Structural (estrutural):
 *   Híbrido:
 
+```vhdl
+-- Library Clause(s) (optional)
+-- Use Clause(s) (optional)
 
+architecture <arch_name> of <entity_name> is
+
+	-- Declarations (optional)
+
+begin
+
+	-- Process Statement (optional)
+
+	-- Concurrent Procedure Call (optional)
+
+	-- Concurrent Signal Assignment (optional)
+
+	-- Conditional Signal Assignment (optional)
+
+	-- Selected Signal Assignment (optional)
+
+	-- Component Instantiation Statement (optional)
+
+	-- Generate Statement (optional)
+
+end <arch_name>;
+
+```
 
 
 #### Sinais e Variáveis: ####
@@ -103,7 +220,7 @@ Um mesmo circuito pode ser implementado com diferentes modelos de funcionamento:
 
 ***
 ### Objetos de Dados: ###
-
+<a name="tiposDados"></a>
 ***
 ### Laços: ###
 
@@ -111,6 +228,10 @@ Um mesmo circuito pode ser implementado com diferentes modelos de funcionamento:
 ### Generics ###
 
 ### Generate if ###
+
+#### Bibliotecas: ####
+
+
 
 
 ***
