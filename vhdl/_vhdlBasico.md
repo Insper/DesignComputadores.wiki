@@ -11,7 +11,8 @@
 -   [Unidades de projeto](#unidades-de-projeto);
 -   [Entidades](#entidades);
 -   [Arquiteturas](#arquiteturas);
--   [Sinais e Variáveis](#sinais-e-variaveis);
+-   [Sinais e Variáveis](#sinais-e-variáveis);
+-   [Estilos usados nas Arquiteturas](#estilos-usados-nas-arquiteturas);
 ***
 ## Regras de Ouro do VHDL: ##
 *   VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
@@ -148,7 +149,7 @@ entity <entity_name> is
 		<name>	: out <type>;
 		<name>	: out <type> := <default_value>
 	);
-end <entity_name>;   -- Também pode ser utilizado: "end entity";
+end <entity_name> ;   -- Também pode ser utilizado: "end entity";
 ```
 
 **Exemplos:**
@@ -197,7 +198,7 @@ begin
 
 	-- Generate Statement (optional)
 
-end <arch_name>;
+end architecture;
 
 ```
 
