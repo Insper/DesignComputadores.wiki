@@ -125,7 +125,7 @@ Todo projeto deve ter no mínimo uma entidade. Toda entidade deve possuir um nom
 
 As entidades podem ser correlacionadas com o encapsulamento de um chip, onde temos os pinos de entrada, saída e eventualmente bidirecionais.
 
-A construção mínima da entidade deve possuir uma seção declarativa, chamada de `port();`. Nela são definidos os nomes dos pinos, sua direção, o tipo de dados relacionado a ele e, opcionalmente, um valor de inicialização. São os sinais que os circuitos externos a essa entidade utilizam para interagir com ela.
+A construção mínima da entidade deve possuir uma seção declarativa, chamada de `port();`. Nela são definidos os nomes dos pinos, sua direção (modo), o tipo de dados relacionado a ele e, opcionalmente, um valor de inicialização. São os sinais que os circuitos externos a essa entidade utilizam para interagir com ela.
 
 Além da seção `port();` pode existir uma seção chamada de `generic();`, onde são definidos parâmetros configuráveis em tempo de compilação.
 
@@ -133,9 +133,7 @@ Essa seção simula a passagem de argumentos que serão utilizados na compilaç�
 
 Os [tipos de dados](#tiposDados) que existem na linguagem VHDL estão definidos em uma seção mais à frente.
 
-![Entidade](imagensVHDL/entidade.png)
-
-<br><br><br>
+<br>
 
 **Estrutura básica:**
 
@@ -143,30 +141,34 @@ O modelo geral de uma entidade está mostrado abaixo (retirada do Quartus Prime 
 
 ```vhdl
 entity <entity_name> is
-	generic
+	generic                      
 	(
+    -- O generic é opcional.
 		<name>	: <type>  :=	<default_value>;
 		<name>	: <type>  :=	<default_value>
 	);
-	port
+	port    -- O port é obrigatório.
 	(
 		-- Input ports
-    -- "in" indica que é uma porta de entrada. O valor de inicialização é opcional.
+    -- "in" indica que é uma porta no modo de entrada.
+    -- O valor de inicialização é opcional.
 		<name>	: in  <type>;  
 		<name>	: in  <type> := <default_value>;  
 
 		-- Inout ports
-    -- "inout" indica que é uma porta bidirecional. Não existe valor de inicialização.
+    -- "inout" indica que é uma porta no modo bidirecional.
+    -- Não existe valor de inicialização.
 		<name>	: inout <type>;
 
 		-- Output ports
-    -- "out" indica que é uma porta de saída. O valor de inicialização é opcional.
+    -- "out" indica que é uma porta no modo de saída.
+    -- O valor de inicialização é opcional.
 		<name>	: out <type>;
 		<name>	: out <type> := <default_value>
 	);
 end <entity_name> ;   -- Também pode ser utilizado: "end entity";
 ```
-<br><br><br>
+<br><br>
 
 **Exemplos:**
 
@@ -230,8 +232,12 @@ begin
 	       result <= a * b;
 end rtl;
 ```
+<br>
+
 ***
+
 #### Arquiteturas: ####
+
 Toda entidade deve possuir, ao menos, uma arquitetura. Ela deve descrever o funcionamento interno do circuito associado à entidade. Para uma mesma entidade, pode-se ter arquiteturas diferentes, que descrevem circuitos de forma diferente ou com funcionalidade diferente.
 
 Uma arquitetura pode ser modelada de formas diferentes. Esses modelos de funcionamento são:
@@ -246,7 +252,6 @@ Uma arquitetura pode ser modelada de formas diferentes. Esses modelos de funcion
 *   Híbrido:
     *   Uma mistura dos modelos acima.
 
-# <<<<< _PAREI AQUI_ >>>>> #
 Abaixo temos um modelo geral de uma arquitetura (retirada do Quartus Prime Lite). Note que existem vários comandos opcionais.
 
 ```vhdl
@@ -255,9 +260,12 @@ Abaixo temos um modelo geral de uma arquitetura (retirada do Quartus Prime Lite)
 
 architecture <arch_name> of <entity_name> is
 
+  -- Área reservada para declarações.
 	-- Declarations (optional)
 
 begin
+
+  -- Descrição do funcionamento do circuito, pode utilizar os seguintes comandos:
 
 	-- Process Statement (optional)   -- podem existir vários
 
@@ -275,18 +283,62 @@ begin
 
 end architecture;
 ```
-Entre a definição da arquitetura e o `begin`, temos a área reservada para declarações (caso existam).
 
-Entre o `begin` e o `end`, temos a área reservada para a descrição do funcionamento do componente. Os co
+Entre a definição da arquitetura e o `begin`, temos a área reservada para declarações (caso existam). Em seguida, entre o `begin` e o `end`, temos a área reservada para a descrição do funcionamento do componente. Os detalhes sobre os grupos de comandos que podem ser utilizados na descrição do funcionamento, está disponível nos links abaixo:
 
-<br><br><br>
+-   [Process Statement]()
+
+-   [Concurrent Procedure Call]();
+
+-   [Concurrent Signal Assignment]();
+
+-   [Conditional Signal Assignment]();
+
+-   [Selected Signal Assignment]();
+
+-   [Component Instantiation]();
+
+-   [Generate Statement]().
+
+<br>
 
 **Exemplos:**
+Abaixo temos uma entidade com 2 pinos de entrada e um de saída que pode ser utilizada com as funções: AND, OR e XOR. A arquitetura a ser utilizada pode ser configurada com o comando `configuration` ou no momento da instaciação.
 
+```vhdl
+-- Quartus Prime VHDL Template
+-- Configurable gate architecture
 
+library ieee;
+use ieee.std_logic_1164.all;
+entity configurable_gate is
+	port
+	(
+        i1 : in std_logic;
+        i2 : in std_logic;
+        o1 : out std_logic
+	);
+end configurable_gate;
 
+-- Three possible architectures
+architecture and_gate of configurable_gate is
+begin
+        o1 <= i1 AND i2;
+end and_gate;
 
+architecture or_gate of configurable_gate is
+begin
+        o1 <= i1 OR i2;
+end or_gate;
 
+architecture xor_gate of configurable_gate is
+begin
+        o1 <= i1 XOR i2;
+end xor_gate;
+```
+
+***
+# PAREI AQUI #
 
 #### Sinais e Variáveis: ####
 
