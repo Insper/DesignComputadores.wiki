@@ -2,6 +2,8 @@
 # VHDL Básico #
 
 >**Baseado no livro Free Range VHDL, de 2013, escrito por Bryan Mealy e Fabrizio Tappero.**
+>
+>**E nos slides do curso de VHDL da Altera.**
 
 [Ir para o fim do documento](#fimDocumento).
 
@@ -67,30 +69,25 @@ Os principais elementos de projeto da linguagem VHDL são:
 -   Configurações (`configuration`);
 -   Pacotes (`package`). Juntamente com corpos de pacotes (`package bodies`).
 
-Os dois blocos construtivos de qualquer circuito em VHDL são:
+Para que esses elementos de projeto funcionem, é necessário adicionar as definições de tipos, as funções de conversão entre os tipos, algumas constantes matemáticas, algumas funções aritméticas, entre outros recursos. Isso é feito através da inclusão de bibliotecas padronizadas.
+
+Os dois blocos construtivos que estão presentes em todos circuitos em VHDL são:
 -   A entidade (`entity`), que descreve os pinos de acesso à "caixa-preta". Ou seja, a interface de uso do circuito.
 -   A arquitetura (`architecture`), que descreve o funcionamento interno do circuito definido pela entidade correspondente.
 
-![Estrutura Básica](imagensVHDL/VHDL1-Wikipedia.png)
+![Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2A.png)
 
-#### Entidades: ####
-As entidades podem ser correlacionadas com o encapsulamento de um chip, onde temos os pinos de entrada, saída e eventualmente bidirecionais.
+![Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2B.png)
 
-A construção mínima da entidade deve possuir uma seção declarativa, chamada de `port();`. Nela são definidos os nomes dos pinos, sua direção, o tipo de dados relacionado a ele e, opcionalmente, um valor de inicialização.
+#### Bibliotecas: ####
 
-Além da seção `port();` pode existir uma seção chamada de `generic();`, onde são definidos parâmetros configuráveis em tempo de compilação.
+Para adicionar uma biblioteca precisamos de dois comandos:
+*   O `library`, que declara a biblioteca;
+*   O `use`, que importa os recursos que existem na biblioteca definida.
 
-Essa seção simula a passagem de argumentos que serão utilizados na compilação. Pode-se definir, por exemplo, o número de _bits_ utilizados como entrada ou saída daquele módulo. Em tempo de execução a parametrização não pode ser alterada, já que os circuitos foram criados na compilação. Lembre que estamos criando circuitos e não executando uma rotina de programa.
+O exemplo abaixo mostra a utilização dos comandos `library` e `use`. Veja que existe uma biblioteca chamada `work` que se refere aos módulos do projeto atual.
 
-Os [tipos de dados](#tiposDados) que existem na linguagem VHDL estão definidos em uma seção mais à frente.
-
-![Entidade](imagensVHDL/entidade.png)
-
-# <<<<< _PAREI AQUI_ >>>>> #
-
-Para criar um módulo simples, falar das bibliotecas e use
-
-**Estrutura básica:**
+Os nomes entre os sinais `<` e `>`, incluindo os sinais, devem ser personalizados para a aplicação em desenvolvimento.
 
 ```vhdl
 -- A library clause declares a name as a library.  It
@@ -125,6 +122,27 @@ use work.<package_name>.all;
 	use ieee.numeric_std.all;
 ```
 
+#### Entidades: ####
+Todo projeto deve ter no mínimo uma entidade. Toda entidade deve possuir um nome. Ela descreve a visão externa do seu módulo.
+
+As entidades podem ser correlacionadas com o encapsulamento de um chip, onde temos os pinos de entrada, saída e eventualmente bidirecionais.
+
+A construção mínima da entidade deve possuir uma seção declarativa, chamada de `port();`. Nela são definidos os nomes dos pinos, sua direção, o tipo de dados relacionado a ele e, opcionalmente, um valor de inicialização. São os sinais que os circuitos externos a essa entidade utilizam para interagir com ela.
+
+Além da seção `port();` pode existir uma seção chamada de `generic();`, onde são definidos parâmetros configuráveis em tempo de compilação.
+
+Essa seção simula a passagem de argumentos que serão utilizados na compilação. Pode-se definir, por exemplo, o número de _bits_ utilizados como entrada ou saída daquele módulo. Em tempo de execução a parametrização não pode ser alterada, já que os circuitos foram criados na compilação. Lembre que estamos criando circuitos e não executando uma rotina de programa.
+
+Os [tipos de dados](#tiposDados) que existem na linguagem VHDL estão definidos em uma seção mais à frente.
+
+![Entidade](imagensVHDL/entidade.png)
+
+<br><br><br>
+
+**Estrutura básica:**
+
+O modelo geral de uma entidade está mostrado abaixo (retirada do Quartus Prime Lite). Note que alguns trechos são opcionais, como o `generic` e os valores de inicialização.
+
 ```vhdl
 entity <entity_name> is
 	generic
@@ -132,7 +150,6 @@ entity <entity_name> is
 		<name>	: <type>  :=	<default_value>;
 		<name>	: <type>  :=	<default_value>
 	);
-
 	port
 	(
 		-- Input ports
@@ -151,28 +168,88 @@ entity <entity_name> is
 	);
 end <entity_name> ;   -- Também pode ser utilizado: "end entity";
 ```
+<br><br><br>
 
 **Exemplos:**
 
+Abaixo temos um exemplo do modelo, disponível no Quartus Prime Lite, de um somador configurável através de `generic`:
 
+```vhdl
+-- Quartus Prime VHDL Template
+-- Signed Adder
 
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
-Define as entradas e saídas do circuito, ou seja, sua interface.
-São os sinais que os circuitos externos a essa `Entity` utilizam para interagir com ela.
+entity signed_adder is
+	generic
+	(
+      	DATA_WIDTH : natural := 8
+	);
+	port
+	(
+    		a	   : in signed	((DATA_WIDTH-1) downto 0);
+    		b	   : in signed	((DATA_WIDTH-1) downto 0);
+    		result : out signed ((DATA_WIDTH-1) downto 0)
+	);
 
+end entity;
 
+architecture rtl of signed_adder is
+begin
+	       result <= a + b;
+end rtl;
+```
+Na instaciação do componente existe a opção de alterar o valor do `generic`. Se o valor não for alterado, será criado um somador de 8 bits. Para saber como instanciar um módulo e alterar o `generic`, veja a [seção sobre instanciação](#instanciar).
 
+Abaixo, temos outro exemplo de entidade usando o `generic`. Note que é possível fazer aritmética com o valor do `generic` para definir a largura de dados dos `ports`.
 
+```vhdl
+-- Quartus Prime VHDL Template
+-- Unsigned Multiply
 
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
+entity unsigned_multiply is
+	generic
+	(
+		      DATA_WIDTH : natural := 8
+	);
+	port
+	(
+      		a	   : in unsigned ((DATA_WIDTH-1) downto 0);
+      		b	   : in unsigned ((DATA_WIDTH-1) downto 0);
+      		result  : out unsigned ((2*DATA_WIDTH-1) downto 0)
+	);
+
+end entity;
+
+architecture rtl of unsigned_multiply is
+begin
+	       result <= a * b;
+end rtl;
+```
+***
 #### Arquiteturas: ####
-Descreve o funcionamento do circuito.
-Um mesmo circuito pode ser implementado com diferentes modelos de funcionamento:
+Toda entidade deve possuir, ao menos, uma arquitetura. Ela deve descrever o funcionamento interno do circuito associado à entidade. Para uma mesma entidade, pode-se ter arquiteturas diferentes, que descrevem circuitos de forma diferente ou com funcionalidade diferente.
+
+Uma arquitetura pode ser modelada de formas diferentes. Esses modelos de funcionamento são:
 
 *   Data\-Flow (fluxo de dados):
+    *   Um conjunto de comandos concorrentes que representam o fluxo dos dados pelo circuito.
 *   Behavioral (comportamental):
+    *   Um conjunto de comandos concorrentes que representam o comportamento da entidade;
+    *   Um conjunto de comandos sequenciais que representam o comportamento da entidade.
 *   Structural (estrutural):
+    *   Um conjunto de componentes interconectados que representam a estrutura da entidade.
 *   Híbrido:
+    *   Uma mistura dos modelos acima.
+
+# <<<<< _PAREI AQUI_ >>>>> #
+Abaixo temos um modelo geral de uma arquitetura (retirada do Quartus Prime Lite). Note que existem vários comandos opcionais.
 
 ```vhdl
 -- Library Clause(s) (optional)
@@ -184,7 +261,7 @@ architecture <arch_name> of <entity_name> is
 
 begin
 
-	-- Process Statement (optional)
+	-- Process Statement (optional)   -- podem existir vários
 
 	-- Concurrent Procedure Call (optional)
 
@@ -199,22 +276,90 @@ begin
 	-- Generate Statement (optional)
 
 end architecture;
-
 ```
+Entre a definição da arquitetura e o `begin`, temos a área reservada para declarações (caso existam).
+
+Entre o `begin` e o `end`, temos a área reservada para a descrição do funcionamento do componente. Os co
+
+<br><br><br>
+
+**Exemplos:**
+
+
+
+
 
 
 #### Sinais e Variáveis: ####
+
+O alto nível dos tipos de dados  do VHDL permitem que eles sejam representados de forma similar as linguagens de programação de alto nível.
+
+Um tipo de dados é uma representação abstrata de dados armazenados. Esses tipos de dados podem representar fios individuais em um circuito ou uma coleção de fios.
 
 ***
 ### Estilos usados nas Arquiteturas: ###
 
 #### Comportamental: ####
 
+O estilo comportamental não fornece detalhes sobre como o projeto é implementado no hardware. Ele define como as saídas do circuito reagem às entradas e suas variações. Assim, os detalhes da implementação do circuito são deixados aos cuidados da ferramenta de síntese.
+
+A modelagem comportamental está em um nível de abastração acima da modelagem de fluxo de dados. Pode-se dizer que a modelagem comportamental, no projeto de circuitos, é a própria abordagem "caixa-preta".
+
+A modelagem comportamental se baseia na declaração do processo (`process`), que é um tipo de declaração simultânea que executa o seu conteúdo de forma sequencial.
+
+A principal diferença entre `process` e as outras três declarações concorrentes está na abordagem da concorrência que o processo usa.
+
+##### Comando `Process`: #####
+
+
+
+
 #### Fluxo de Dados: ####
 
-#### Estrutural?????: ####
+Esse estilo de arquitetura especifica um circuito como uma representação simultânea do fluxo de dados através do circuito.
 
-#### Comando `Process`: ####
+Na abordagem de fluxo de dados, os circuitos são descritos mostrando as relações de entrada e saída entre os vários componentes internos do VHDL. Esses componentes incluem operadores como AND, OR, XOR, etc.
+
+As três formas de declarações simultâneas que falamos até agora:
+*   Atribuição de sinal concorrente;
+*   Atribuição de sinal condicional;
+*   Atribuição de sinal selecionada.
+
+Essas três são todas as declarações que são encontradas em arquiteturas de estilo de fluxo de dados. Em outras palavras, se você usou exclusivamente instruções de atribuição de sinal concorrentes, condicionais e selecionadas em seus modelos VHDL, você usou um modelo de fluxo de dados.
+
+Se você possui um conhecimento prático da lógica digital, é bastante fácil imaginar os circuitos subjacentes em termos de portões de lógica padrão. Essas instruções de atribuição de sinal descrevem efetivamente como os dados fluem dos sinais à direita
+ do operador de atribuição (o "<=") para o sinal no lado esquerdo desse operador.
+
+O estilo de arquitetura de fluxo de dados tem pontos fortes e pontos fracos. É bom que você possa ver o fluxo de dados no circuito examinando o código VHDL. Os modelos de fluxo de dados também permitem que você faça uma estimativa inteligente sobre como a lógica real aparecerá quando você decidir sintetizar o circuito. A modelagem de fluxo de dados funciona bem para circuitos pequenos e relativamente simples. Mas, à medida que os circuitos se tornam mais complicados, muitas vezes é vantajoso mudar para modelos de estilo comportamental.
+
+```vhdl
+entity portaAND2entradas is
+      port (
+          X, Y : in   BIT;
+          Z    : out  BIT
+      );
+end entity and_2;
+
+architecture FluxoDados of portaAND2entradas is
+begin
+      Z <= X AND Y;
+end architecture;
+
+```
+
+#### Estrutural: ####
+
+Em VHDL, a modularidade é conseguida através do uso de pacotes (`packages`), componentes (`components`) e funções (`functions`). Nas seções a seguir, vamos ver como usar os componentes.
+
+A abordagem para usar um componente no VHDL é:
+   1) Nomeie o módulo que você planeja descrever (a entidade);
+   2) Descreva o que o módulo fará (a arquitetura);
+   3) Deixe o programa saber que o módulo existe e pode ser usado (declaração do componente);
+   4) Use o módulo em seu código (instanciação de componentes ou mapeamento).
+
+Vamos agora usar esses princípios em um exemplo prático. Nossa abordagem é descrever uma abordagem de modelo para o projeto estrutural VHDL usando um circuito combinatório simples e bem conhecido.
+
+
 
 ***
 ### Operadores VHDL: ###
@@ -222,20 +367,23 @@ end architecture;
 ***
 ### Objetos de Dados: ###
 <a name="tiposDados"></a>
+
+O VHDL é uma linguagem fortemente tipada, ou seja,
+
+
+![Conversão de tipos em VHDL](imagensVHDL/vhdl-type-conversions-914x1024.png)
+
 ***
 ### Laços: ###
 
 
-### Generics ###
-
 ### Generate if ###
-
-#### Bibliotecas: ####
 
 
 
 
 ***
+<br><br><br>
 <a name="tabelaPalavrasReservadas"></a>
 ### Palavras Reservadas: ###
 São identificadores reservados da linguagem VHDL.
