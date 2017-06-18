@@ -75,8 +75,6 @@ Os dois blocos construtivos que estão presentes em todos circuitos em VHDL são
 -   A entidade (`entity`), que descreve os pinos de acesso à "caixa-preta". Ou seja, a interface de uso do circuito.
 -   A arquitetura (`architecture`), que descreve o funcionamento interno do circuito definido pela entidade correspondente.
 
-![Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2A.png)
-
 ![Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2B.png)
 
 #### Bibliotecas: ####
