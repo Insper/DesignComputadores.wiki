@@ -14,9 +14,14 @@
 -   [Entidades](#entidades);
 -   [Arquiteturas](#arquiteturas);
 -   [Classes de Objetos](#classes-de-objetos);
+-   [Tipos de dados](#tipos-de-dados);
 -   [Estilos usados nas Arquiteturas](#estilos-usados-nas-arquiteturas);
--   ??? ??? ??? ??? ??? ???;
+    -   [Estilo Comportamental](#comportamental);
+    -   [Estilo Fluxo de Dados](#fluxo-de-dados);
+    -   [Estilo Estrutural](#estrutural).
+-   [Instanciação de Componentes](#instanciação-de-componentes);
 -   [Lista de palavras reservadas](#palavras-reservadas).
+
 ***
 ## Regras de Ouro do VHDL: ##
 *   VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
@@ -116,11 +121,11 @@ use <library_name>.<entity_name>;
 use work.<package_name>.all;
 
 -- Commonly imported packages:
-	-- STD_LOGIC and STD_LOGIC_VECTOR types, and relevant functions
-	use ieee.std_logic_1164.all;
+  -- STD_LOGIC and STD_LOGIC_VECTOR types, and relevant functions
+  use ieee.std_logic_1164.all;
 
-	-- SIGNED and UNSIGNED types, and relevant functions
-	use ieee.numeric_std.all;
+  -- SIGNED and UNSIGNED types, and relevant functions
+  use ieee.numeric_std.all;
 ```
 
 #### Entidades: ####
@@ -146,31 +151,31 @@ O modelo geral de uma entidade está mostrado abaixo (retirada do Quartus Prime 
 
 ```vhdl
 entity <entity_name> is
-	generic                      
-	(
+  generic                      
+  (
     -- O generic é opcional.
-		<name>	: <type>  :=	<default_value>;
-		<name>	: <type>  :=	<default_value>
-	);
-	port    -- O port é obrigatório.
-	(
-		-- Input ports
+  <name>	: <type>  :=	<default_value>;
+  <name>	: <type>  :=	<default_value>
+  );
+  port    -- O port é obrigatório.
+  (
+  -- Input ports
     -- "in" indica que é uma porta no modo de entrada.
     -- O valor de inicialização é opcional.
-		<name>	: in  <type>;  
-		<name>	: in  <type> := <default_value>;  
+  <name>	: in  <type>;  
+  <name>	: in  <type> := <default_value>;  
 
-		-- Inout ports
+  -- Inout ports
     -- "inout" indica que é uma porta no modo bidirecional.
     -- Não existe valor de inicialização.
-		<name>	: inout <type>;
+  <name>	: inout <type>;
 
-		-- Output ports
+  -- Output ports
     -- "out" indica que é uma porta no modo de saída.
     -- O valor de inicialização é opcional.
-		<name>	: out <type>;
-		<name>	: out <type> := <default_value>
-	);
+  <name>	: out <type>;
+  <name>	: out <type> := <default_value>
+  );
 end <entity_name>;   -- Também pode ser utilizado: "end entity";
 ```
 <br><br>
@@ -188,22 +193,22 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity signed_adder is
-	generic
-	(
+  generic
+  (
       	DATA_WIDTH : natural := 8
-	);
-	port
-	(
+  );
+  port
+  (
     		a	   : in signed	((DATA_WIDTH-1) downto 0);
     		b	   : in signed	((DATA_WIDTH-1) downto 0);
     		result : out signed ((DATA_WIDTH-1) downto 0)
-	);
+  );
 
 end entity;
 
 architecture rtl of signed_adder is
 begin
-	       result <= a + b;
+         result <= a + b;
 end rtl;
 ```
 Na instaciação do componente existe a opção de alterar o valor do `generic`. Se o valor não for alterado, será criado um somador de 8 bits. Para saber como instanciar um módulo e alterar o `generic`, veja a [seção sobre instanciação](#instanciar).
@@ -219,28 +224,27 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity unsigned_multiply is
-	generic
-	(
-		      DATA_WIDTH : natural := 8
-	);
-	port
-	(
+  generic
+  (
+        DATA_WIDTH : natural := 8
+  );
+  port
+  (
       		a	   : in unsigned ((DATA_WIDTH-1) downto 0);
       		b	   : in unsigned ((DATA_WIDTH-1) downto 0);
       		result  : out unsigned ((2*DATA_WIDTH-1) downto 0)
-	);
+  );
 
 end entity;
 
 architecture rtl of unsigned_multiply is
 begin
-	       result <= a * b;
+         result <= a * b;
 end rtl;
 ```
 <br>
 
 ***
-
 #### Arquiteturas: ####
 
 Toda entidade deve possuir, ao menos, uma arquitetura. Ela deve descrever o funcionamento interno do circuito associado à entidade. Para uma mesma entidade, pode-se ter arquiteturas diferentes, que descrevem circuitos de forma diferente ou com funcionalidade diferente.
@@ -266,26 +270,26 @@ Abaixo temos um modelo geral de uma arquitetura (retirada do Quartus Prime Lite)
 architecture <arch_name> of <entity_name> is
 
   -- Área reservada para declarações.
-	-- Declarations (optional)
+  -- Declarations (optional)
 
 begin
 
   -- Descrição do funcionamento do circuito.
   -- Pode utilizar os seguintes comandos:
 
-	-- Process Statement (optional)   -- podem existir vários
+  -- Process Statement (optional)   -- podem existir vários
 
-	-- Concurrent Procedure Call (optional)
+  -- Concurrent Procedure Call (optional)
 
-	-- Concurrent Signal Assignment (optional)
+  -- Concurrent Signal Assignment (optional)
 
-	-- Conditional Signal Assignment (optional)
+  -- Conditional Signal Assignment (optional)
 
-	-- Selected Signal Assignment (optional)
+  -- Selected Signal Assignment (optional)
 
-	-- Component Instantiation Statement (optional)
+  -- Component Instantiation Statement (optional)
 
-	-- Generate Statement (optional)
+  -- Generate Statement (optional)
 
 end architecture;
 ```
@@ -318,12 +322,12 @@ Abaixo temos uma entidade com 2 pinos de entrada e um de saída. Note que essa e
 library ieee;
 use ieee.std_logic_1164.all;
 entity configurable_gate is
-	port
-	(
+  port
+  (
         i1 : in std_logic;
         i2 : in std_logic;
         o1 : out std_logic
-	);
+  );
 end configurable_gate;
 
 -- Three possible architectures
@@ -344,28 +348,38 @@ end xor_gate;
 ```
 
 ***
-# PAREI AQUI #
-
 #### Classes de Objetos ####
 
 Em VHDL, os objetos são uma representação abstrata de dados armazenados. Existem quatro classes de objetos:
 
-*   A classe `variable`, que é usada para armazenar informações locais.
-*   A classe `constant`, que é similar a uma `variable` com valor imutável.
-*   A classe `signal`, que é
-*   A classe `file`, que é
+*   A classe `variable` é usada para armazenar informações locais:
+    *   Seu valor é alterado no momento da atribuição. É utilizada em trechos de código que possuem execução sequencial.
+*   A classe `constant` é similar a uma `variable` mas seu valor é imutável após a atribuição inicial.
+*   A classe `signal` é usada para descrever conexões entre os elementos do projeto (como um fio):
+    *   Pode ser usada em trechos de código sequencial ou concorrente. Seu valor pode ser alterado mas a mudança ocorre "algum tempo" depois da avalição da expressão de atribuição.
+*   A classe `file` é usada para armazenar dados de forma persistente:
+    *   A principal aplicação é na simulação, onde pode salvar resultados ou carregar vetores de teste.
 
- A esses objetos deve-se possuir um tipo u `variable` pode ser de diferentes tipos:
-    *   `std_logic`;
-    *   `integer`;
-    *   personalizados, etc.
+Ao criar os objetos dessas classes, deve-se associar cada objeto a um tipo de dados. A sintaxe geral é vista abaixo:
+
+![Classe Objeto Tipo](./imagensVHDL/classeObjetoTipo-1.png)
+
+# PAREI AQUI #
+
+### Tipos de Dados: ###
+<a name="tiposDados"></a>
+
+Cada tipo de dados define:
+*   Um conjunto de valores que podem ser atribuídos a esses objetos;
+*   E um conjunto de operações que podem ser executadas com os objetos desse tipo.
+
 
 É obrigatório declarar um objeto do tipo `signal` ou `variable` antes de usá-los:
 
 -   Os sinais são declarados no topo do corpo da arquitetura, logo antes do `begin`;
 -   As variáveis devem ser declaradas dentro do `process`.
 
-![Classe Objeto Tipo](./imagensVHDL/classeObjetoTipo-1.png)
+
 
 A atribuição de um novo valor a um objeto `signal` deve ser feita com o operador de atribuição, que possui um `process` implicito:
 *   <=
@@ -373,11 +387,42 @@ A atribuição de um novo valor a um objeto `signal` deve ser feita com o operad
 Para um objeto do tipo `variable`, deve-se utilizar outro operador de atribuição:
 *   :=  
 
-A diferença entre `variables` e `signals` está no momento quando seu valor muda. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada.
+A diferença entre `variables` e `signals` está no momento da mudança de seu valor. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada.
 
 Isso tem conseqüências importantes para os valores atualizados de variáveis ​​e sinais. Isso significa que você nunca deve assumir que uma atribuição de sinal pode acontecer instantaneamente e também significa que você pode aproveitar variáveis ​​sempre que você precisa implementar um contador ou armazenar valores durante a execução de um processo.
 
 Além disso, o uso de uma variável deve ser sempre dentro da construção `process`.
+
+
+O tipo `std_logic` só existirá se for declarado o uso da biblioteca:
+*   `ieee.std_logic_1164.all`
+
+
+***
+#### Conversão de Tipos ####
+
+Como o VHDL é uma linguagem fortemente tipada, para fazer operações com objetos de diferentes tipos, temos que fazer a conversão de tipos desses objetos. Ela pode ser feita através de `type cast` ou através de funções de conversão. A figura abaixo mostra as formas de fazer as conversões e os casos em que aplicamos cada uma.
+
+![Conversão de tipos em VHDL](imagensVHDL/vhdl-type-conversions-914x1024.png)
+
+
+### Instanciação de Componentes ###
+
+***
+## Paradigma de Programação VHDL ##
+
+### Declarações Concorrentes ###
+
+### Operador de Atribuição para Sinais (`signal`) ###
+
+### Declarações Concorrentes de Atribuição para Sinais (`signal`) ###
+
+### Atribuição Condicional (`when`) para Sinais (`signal`) ###
+
+### Atribuição Seletiva (`whith select`) para Sinais (`signal`) ###
+
+### Declaração de Processos (`process`) ###
+<a name="processo"></a>
 
 Sempre que for necessário um ambiente de execução sequencial, onde as linhas de código são executadas uma após a outra (como em C ou Java), é necessário utilizar a construção `process`. Dentro de um processo, todas as instruções são executadas sequencialmente de cima para baixo. No entanto, o processo em si será executado simultaneamente com o resto do código.
 
@@ -415,50 +460,11 @@ end architecture;
 ```
 
 
-O tipo `std_logic` só existirá se for declarado o uso da biblioteca:
-*   `ieee.std_logic_1164.all`
-
-***
-
-***
-### Operadores VHDL: ###
-
-***
-### Objetos de Dados: ###
-<a name="tiposDados"></a>
-
-O VHDL é uma linguagem fortemente tipada, ou seja,
-
-
-![Conversão de tipos em VHDL](imagensVHDL/vhdl-type-conversions-914x1024.png)
-
-***
-### Laços: ###
-
-
-### Generate if ###
-
-***
-***
-## Paradigma de Programação VHDL ##
-
-### Declarações Concorrentes ###
-
-### Operador de Atribuição para Sinais (`signal`) ###
-
-### Declarações Concorrentes de Atribuição para Sinais (`signal`) ###
-
-### Atribuição Condicional (`when`) para Sinais (`signal`) ###
-
-### Atribuição Seletiva (`whith select`) para Sinais (`signal`) ###
-
-### Declaração de Processos (`process`) ###
-<a name="processo"></a>
 
 ***
 ## Estilos usados nas Arquiteturas: ##
 
-#### Comportamental: ####
+### Comportamental: ###
 
 O estilo comportamental não fornece detalhes sobre como o projeto é implementado no hardware. Ele define como as saídas do circuito reagem às entradas e suas variações. Assim, os detalhes da implementação do circuito são deixados aos cuidados da ferramenta de síntese.
 
@@ -473,7 +479,7 @@ A principal diferença entre `process` e as outras três declarações concorren
 
 
 
-#### Fluxo de Dados: ####
+### Fluxo de Dados: ###
 
 Esse estilo de arquitetura especifica um circuito como uma representação simultânea do fluxo de dados através do circuito.
 
@@ -506,7 +512,7 @@ end architecture;
 
 ```
 
-#### Estrutural: ####
+### Estrutural: ###
 
 Em VHDL, a modularidade é conseguida através do uso de pacotes (`packages`), componentes (`components`) e funções (`functions`). A seguir, veremos como usar os componentes.
 
@@ -554,6 +560,18 @@ begin
     U1: INVERT port map (I1=>I, O1=>Z);   --faz a conexão de forma explicita.
 end STRUCTURAL;
 ```
+
+
+***
+### Laços: ###
+
+### Operadores VHDL: ###
+
+### Generate if ###
+
+***
+
+
 ***
 <br><br>
 <a name="tabelaPalavrasReservadas"></a>
