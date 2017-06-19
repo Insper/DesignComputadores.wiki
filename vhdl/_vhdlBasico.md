@@ -32,18 +32,19 @@
 -   O uso de parenteses nas operações é uma boa prática. Apesar de existir precedência entre as operações, o uso de parenteses aumenta a legibilidade.
 -   Os comandos VHDL terminam com ponto e vírgula: `;`.
 -   O comando _if_ necessita que:
-    -   Cada _if_ deve ter os seus correspondentes comandos: _then_  e _end if;_.
-    -   No caso do _else if_, no VHDL, ele é chamado de _elsif_.
+    -   Cada _if_ tenha os seus comandos correspondentes: _then_  e _end if;_.
+    -   No caso do _else if_, no VHDL, ele é chamado de: _elsif_.
 -   Os comandos _case_ e _loop_ possuem um comando de término:
     -   O _end case_ e o _end loop_.
 -   Os identificadores são os nomes dados às variáveis, sinais, portas, entre outros.
-    -   Eles não podem limite de comprimento.
+    -   Eles não possuem limite de comprimento.
     -   Esses nomes só podem utilizar uma combinação dos seguintes conjuntos de caracteres:
         -   Letras (A-Z e a-z);
         -   Números (0-9);
         -   O caractere de sublinhado: "\_".
     -   Os identificadores precisam iniciar com uma letra.
-    -   Eles não podem terminar com o caractere de sublinhado. E não podem usar dois caracteres de sublinhado consecutivos.
+    -   Eles não podem terminar com o caractere de sublinhado.
+    -   E não podem usar dois caracteres de sublinhado consecutivos.
 
 -   Existe um conjunto de [palarvas reservadas](#tabelaPalavrasReservadas) que não podem ser utilizadas como identificadores.
 ***
@@ -242,12 +243,12 @@ Toda entidade deve possuir, ao menos, uma arquitetura. Ela deve descrever o func
 
 Uma arquitetura pode ser modelada de formas diferentes. Esses modelos de funcionamento são:
 
-*   Data\-Flow (fluxo de dados):
+*   [Data\-Flow (fluxo de dados):](#fluxo-de-dados)
     *   Um conjunto de comandos concorrentes que representam o fluxo dos dados pelo circuito.
-*   Behavioral (comportamental):
+*   [Behavioral (comportamental):](#comportamental)
     *   Um conjunto de comandos concorrentes que representam o comportamento da entidade;
     *   Um conjunto de comandos sequenciais que representam o comportamento da entidade.
-*   Structural (estrutural):
+*   [Structural (estrutural):](#estrutural)
     *   Um conjunto de componentes interconectados que representam a estrutura da entidade.
 *   Híbrido:
     *   Uma mistura dos modelos acima.
@@ -265,7 +266,8 @@ architecture <arch_name> of <entity_name> is
 
 begin
 
-  -- Descrição do funcionamento do circuito, pode utilizar os seguintes comandos:
+  -- Descrição do funcionamento do circuito.
+  -- Pode utilizar os seguintes comandos:
 
 	-- Process Statement (optional)   -- podem existir vários
 
@@ -286,7 +288,7 @@ end architecture;
 
 Entre a definição da arquitetura e o `begin`, temos a área reservada para declarações (caso existam). Em seguida, entre o `begin` e o `end`, temos a área reservada para a descrição do funcionamento do componente. Os detalhes sobre os grupos de comandos que podem ser utilizados na descrição do funcionamento, está disponível nos links abaixo:
 
--   [Process Statement]()
+-   [Process Statement](#declaração-de-processos-(`process`));
 
 -   [Concurrent Procedure Call]();
 
@@ -346,8 +348,107 @@ O alto nível dos tipos de dados  do VHDL permitem que eles sejam representados 
 
 Um tipo de dados é uma representação abstrata de dados armazenados. Esses tipos de dados podem representar fios individuais em um circuito ou uma coleção de fios.
 
+*   O tipo `variable` é usado para armazenar informações locais.
+*   O tipo `constant` é similar a uma `variable`, porém, seu valor não pode ser alterado.
+*   Um objeto `signal` ou `variable` pode ser de diferentes tipos:
+    *   `std_logic`;
+    *   `integer`;
+    *   personalizados, etc.
+
+É obrigatório declarar um objeto do tipo `signal` ou `variable` antes de usá-los:
+
+-   Os sinais são declarados no topo do corpo da arquitetura, logo antes do `begin`;
+-   As variáveis devem ser declaradas dentro do `process`.
+
+A atribuição de um novo valor a um objeto do tipo `signal` deve ser feita com o operador de atribuição:
+*   <=
+
+Para um objeto do tipo `variable`, deve-se utilizar outro operador de atribuição:
+*   :=  
+
+A diferença entre `variables` e `signals` está no momento quando seu valor muda. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada.
+
+Isso tem conseqüências importantes para os valores atualizados de variáveis ​​e sinais. Isso significa que você nunca deve assumir que uma atribuição de sinal pode acontecer instantaneamente e também significa que você pode aproveitar variáveis ​​sempre que você precisa implementar um contador ou armazenar valores durante a execução de um processo.
+
+Além disso, o uso de uma variável deve ser sempre dentro da construção `process`.
+
+Sempre que for necessário um ambiente de execução sequencial, onde as linhas de código são executadas uma após a outra (como em C ou Java), é necessário utilizar a construção `process`. Dentro de um processo, todas as instruções são executadas sequencialmente de cima para baixo. No entanto, o processo em si será executado simultaneamente com o resto do código.
+
+No exemplo abaixo, a execução do `process` e a atribuição ao `port` G não são executadas sequencialmente. Eles são executados concorrentemente (tudo ao mesmo tempo).
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity circuitoExemplo is
+    port (
+        A,B,C : in   std_logic;
+        F, G  : out  std_logic
+    );
+end entity;
+
+architecture nome of circuitoExemplo is
+
+    signal sig_1 : std_logic;
+
+begin
+    process (a,b,c)     -- Este process é executado em paralelo com a atribuição ao G.
+
+          variable var_1 : integer;
+
+    begin          -- Daqui até o "end process", a execução é sequencial.
+          F <= not (A and B and C);     
+          sig_1 <= A;
+          var_1 := 34;
+    end process;   -- Fim do trecho sequencial.
+
+    G <= not (A and B);  -- Esta atribuição é executada em paralelo com o process.
+
+end architecture;
+```
+
+
+O tipo `std_logic` só existirá se for declarado o uso da biblioteca:
+*   `ieee.std_logic_1164.all`
+
 ***
-### Estilos usados nas Arquiteturas: ###
+
+***
+### Operadores VHDL: ###
+
+***
+### Objetos de Dados: ###
+<a name="tiposDados"></a>
+
+O VHDL é uma linguagem fortemente tipada, ou seja,
+
+
+![Conversão de tipos em VHDL](imagensVHDL/vhdl-type-conversions-914x1024.png)
+
+***
+### Laços: ###
+
+
+### Generate if ###
+
+***
+***
+## Paradigma de Programação VHDL ##
+
+### Declarações Concorrentes ###
+
+### Operador de Atribuição para Sinais (`signal`) ###
+
+### Declarações Concorrentes de Atribuição para Sinais (`signal`) ###
+
+### Atribuição Condicional (`when`) para Sinais (`signal`) ###
+
+### Atribuição Seletiva (`whith select`) para Sinais (`signal`) ###
+
+### Declaração de Processos (`process`) ###
+
+***
+## Estilos usados nas Arquiteturas: ##
 
 #### Comportamental: ####
 
@@ -371,9 +472,9 @@ Esse estilo de arquitetura especifica um circuito como uma representação simul
 Na abordagem de fluxo de dados, os circuitos são descritos mostrando as relações de entrada e saída entre os vários componentes internos do VHDL. Esses componentes incluem operadores como AND, OR, XOR, etc.
 
 As três formas de declarações simultâneas que falamos até agora:
-*   Atribuição de sinal concorrente;
-*   Atribuição de sinal condicional;
-*   Atribuição de sinal selecionada.
+*   Atribuição concorrente de sinal;
+*   Atribuição condicional de sinal;
+*   Atribuição seletiva de sinal.
 
 Essas três são todas as declarações que são encontradas em arquiteturas de estilo de fluxo de dados. Em outras palavras, se você usou exclusivamente instruções de atribuição de sinal concorrentes, condicionais e selecionadas em seus modelos VHDL, você usou um modelo de fluxo de dados.
 
@@ -383,14 +484,14 @@ Se você possui um conhecimento prático da lógica digital, é bastante fácil 
 O estilo de arquitetura de fluxo de dados tem pontos fortes e pontos fracos. É bom que você possa ver o fluxo de dados no circuito examinando o código VHDL. Os modelos de fluxo de dados também permitem que você faça uma estimativa inteligente sobre como a lógica real aparecerá quando você decidir sintetizar o circuito. A modelagem de fluxo de dados funciona bem para circuitos pequenos e relativamente simples. Mas, à medida que os circuitos se tornam mais complicados, muitas vezes é vantajoso mudar para modelos de estilo comportamental.
 
 ```vhdl
-entity portaAND2entradas is
+entity AND2 is
       port (
           X, Y : in   BIT;
           Z    : out  BIT
       );
 end entity and_2;
 
-architecture FluxoDados of portaAND2entradas is
+architecture FluxoDados of AND2 is
 begin
       Z <= X AND Y;
 end architecture;
@@ -399,7 +500,7 @@ end architecture;
 
 #### Estrutural: ####
 
-Em VHDL, a modularidade é conseguida através do uso de pacotes (`packages`), componentes (`components`) e funções (`functions`). Nas seções a seguir, vamos ver como usar os componentes.
+Em VHDL, a modularidade é conseguida através do uso de pacotes (`packages`), componentes (`components`) e funções (`functions`). A seguir, veremos como usar os componentes.
 
 A abordagem para usar um componente no VHDL é:
    1) Nomeie o módulo que você planeja descrever (a entidade);
@@ -407,37 +508,49 @@ A abordagem para usar um componente no VHDL é:
    3) Deixe o programa saber que o módulo existe e pode ser usado (declaração do componente);
    4) Use o módulo em seu código (instanciação de componentes ou mapeamento).
 
-Vamos agora usar esses princípios em um exemplo prático. Nossa abordagem é descrever uma abordagem de modelo para o projeto estrutural VHDL usando um circuito combinatório simples e bem conhecido.
+Abaixo pode-se ver um exemplo de descrição estrutural. É a constução de uma porta NAND através da conexão de uma porta AND e outra NOT (definidas em outro arquivo do projeto).
 
+```vhdl
+entity NAND2 is
+   port (
+        A,B : in BIT;
+        Z   : out BIT
+  );
+end NAND2;
 
+architecture STRUCTURAL of NAND2 is
 
+    -- Utilizado com um fio entre a saída da porta AND e a entrada do INVERSOR.
+    signal I: Bit;     
+
+    -- A entidade do componente está definida em outro arquivo do projeto.
+    -- Aqui é declarada a sua utilização.
+
+    component AND_2 is
+        port(
+            I1,I2: in Bit;
+            O1: out BIT
+        );
+    end component;
+
+    component INVERT is
+        port(
+            I1: in Bit;
+            O1: out Bit
+        );
+    end component;
+
+begin
+    -- Instancia os componentes e faz as conexões (mapeamento):
+    U0: AND_2 port map (I1,I2,I);         --faz a conexão através do posicionamento.
+    U1: INVERT port map (I1=>I, O1=>Z);   --faz a conexão de forma explicita.
+end STRUCTURAL;
+```
 ***
-### Operadores VHDL: ###
-
-***
-### Objetos de Dados: ###
-<a name="tiposDados"></a>
-
-O VHDL é uma linguagem fortemente tipada, ou seja,
-
-
-![Conversão de tipos em VHDL](imagensVHDL/vhdl-type-conversions-914x1024.png)
-
-***
-### Laços: ###
-
-
-### Generate if ###
-
-
-
-
-***
-<br><br><br>
+<br><br>
 <a name="tabelaPalavrasReservadas"></a>
-### Palavras Reservadas: ###
-São identificadores reservados da linguagem VHDL.
-Possuem propósito especial e não devem ser utilizadas para declarar identificadores no código sendo escrito.
+## Palavras Reservadas: ##
+São identificadores reservados da linguagem VHDL. Possuem propósito especial e não devem ser utilizadas para declarar identificadores no código sendo escrito.
 
 | Palavra  | Utilização |  
 |--|---|
