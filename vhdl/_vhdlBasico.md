@@ -15,6 +15,8 @@
 -   [Arquiteturas](#arquiteturas);
 -   [Classes de Objetos](#classes-de-objetos);
 -   [Estilos usados nas Arquiteturas](#estilos-usados-nas-arquiteturas);
+-   ??? ??? ??? ??? ??? ???;
+-   [Lista de palavras reservadas](#palavras-reservadas).
 ***
 ## Regras de Ouro do VHDL: ##
 *   VHDL é uma descrição, ou projeto, do hardware e não uma programação dele.
@@ -290,7 +292,7 @@ end architecture;
 
 Entre a definição da arquitetura e o `begin`, temos a área reservada para declarações (caso existam). Em seguida, entre o `begin` e o `end`, temos a área reservada para a descrição do funcionamento do circuito. Os detalhes sobre os grupos de declarações, que podem ser utilizados na descrição do funcionamento, está disponível nos links abaixo:
 
--   [Process Statement](#declaração-de-processos-(`process`));
+-   [Process Statement](#processo);
 
 -   [Concurrent Procedure Call]();
 
@@ -351,7 +353,7 @@ Em VHDL, os objetos são uma representação abstrata de dados armazenados. Exis
 *   A classe `variable`, que é usada para armazenar informações locais.
 *   A classe `constant`, que é similar a uma `variable` com valor imutável.
 *   A classe `signal`, que é
-*   A classe `file`, que é 
+*   A classe `file`, que é
 
  A esses objetos deve-se possuir um tipo u `variable` pode ser de diferentes tipos:
     *   `std_logic`;
@@ -365,7 +367,7 @@ Em VHDL, os objetos são uma representação abstrata de dados armazenados. Exis
 
 ![Classe Objeto Tipo](./imagensVHDL/classeObjetoTipo-1.png)
 
-A atribuição de um novo valor a um objeto do tipo `signal` deve ser feita com o operador de atribuição:
+A atribuição de um novo valor a um objeto `signal` deve ser feita com o operador de atribuição, que possui um `process` implicito:
 *   <=
 
 Para um objeto do tipo `variable`, deve-se utilizar outro operador de atribuição:
@@ -451,6 +453,7 @@ O VHDL é uma linguagem fortemente tipada, ou seja,
 ### Atribuição Seletiva (`whith select`) para Sinais (`signal`) ###
 
 ### Declaração de Processos (`process`) ###
+<a name="processo"></a>
 
 ***
 ## Estilos usados nas Arquiteturas: ##
