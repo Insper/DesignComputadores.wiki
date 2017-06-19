@@ -13,7 +13,7 @@
 -   [Unidades de projeto](#unidades-de-projeto);
 -   [Entidades](#entidades);
 -   [Arquiteturas](#arquiteturas);
--   [Sinais e Variáveis](#sinais-e-variáveis);
+-   [Classes de Objetos](#classes-de-objetos);
 -   [Estilos usados nas Arquiteturas](#estilos-usados-nas-arquiteturas);
 ***
 ## Regras de Ouro do VHDL: ##
@@ -65,16 +65,16 @@ Essa abordagem permite:
 **Principais elementos de projeto:**
 
 Os principais elementos de projeto da linguagem VHDL são:
--   Entidades (`entity`);
--   Arquiteturas (`architecture`);
--   Configurações (`configuration`);
--   Pacotes (`package`). Juntamente com corpos de pacotes (`package bodies`).
+-   [Entidades](#entidades) (`entity`):
+    -   descreve os pinos de acesso à "caixa-preta". Ou seja, a interface de uso do circuito.
+-   [Arquiteturas](#arquiteturas) (`architecture`):
+    -   descreve o funcionamento interno do circuito.
+-   [Configurações]() (`configuration`):
+    -   associa uma entidade com uma arquitetura, formando um circuito.
+-   [Pacotes]() (`package` e `package bodies`):
+    -   é uma biblioteca contendo outros modelos, definições, etc...
 
-Para que esses elementos de projeto funcionem, é necessário adicionar as definições de tipos, as funções de conversão entre os tipos, algumas constantes matemáticas, algumas funções aritméticas, entre outros recursos. Isso é feito através da inclusão de bibliotecas padronizadas.
-
-Os dois blocos construtivos que estão presentes em todos circuitos em VHDL são:
--   A entidade (`entity`), que descreve os pinos de acesso à "caixa-preta". Ou seja, a interface de uso do circuito.
--   A arquitetura (`architecture`), que descreve o funcionamento interno do circuito definido pela entidade correspondente.
+As definições básicas da linguagem (como os tipos, as funções de conversão entre os tipos, constantes matemáticas, funções aritméticas, entre outros recursos), estão contidas nas bibliotecas padronizadas (IEEE). Que devem ser incluídas no projeto.
 
 ![Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2B.png)
 
@@ -122,7 +122,7 @@ use work.<package_name>.all;
 ```
 
 #### Entidades: ####
-Todo projeto deve ter no mínimo uma entidade. Toda entidade deve possuir um nome. Ela descreve a visão externa do seu módulo.
+Todo projeto deve ter no mínimo uma entidade, que descreve a visão externa do seu módulo. Toda entidade deve possuir um nome.
 
 As entidades podem ser correlacionadas com o encapsulamento de um chip, onde temos os pinos de entrada, saída e eventualmente bidirecionais.
 
@@ -130,7 +130,9 @@ A construção mínima da entidade deve possuir uma seção declarativa, chamada
 
 Além da seção `port();` pode existir uma seção chamada de `generic();`, onde são definidos parâmetros configuráveis em tempo de compilação.
 
-Essa seção simula a passagem de argumentos que serão utilizados na compilação. Pode-se definir, por exemplo, o número de _bits_ utilizados como entrada ou saída daquele módulo. Em tempo de execução a parametrização não pode ser alterada, já que os circuitos foram criados na compilação. Lembre que estamos criando circuitos e não executando uma rotina de programa.
+Essa seção simula a passagem de argumentos que serão utilizados na compilação. Pode-se definir, por exemplo, o número de _bits_ utilizados como entrada ou saída daquele módulo.
+
+Em tempo de execução a parametrização não pode ser alterada, já que os circuitos foram criados durante a compilação. Lembre que estamos criando circuitos e não executando uma rotina de programa.
 
 Os [tipos de dados](#tiposDados) que existem na linguagem VHDL estão definidos em uma seção mais à frente.
 
@@ -167,7 +169,7 @@ entity <entity_name> is
 		<name>	: out <type>;
 		<name>	: out <type> := <default_value>
 	);
-end <entity-name>;   -- Também pode ser utilizado: "end entity";
+end <entity_name>;   -- Também pode ser utilizado: "end entity";
 ```
 <br><br>
 
@@ -241,7 +243,7 @@ end rtl;
 
 Toda entidade deve possuir, ao menos, uma arquitetura. Ela deve descrever o funcionamento interno do circuito associado à entidade. Para uma mesma entidade, pode-se ter arquiteturas diferentes, que descrevem circuitos de forma diferente ou com funcionalidade diferente.
 
-Uma arquitetura pode ser modelada de formas diferentes. Esses modelos de funcionamento são:
+Uma mesma arquitetura pode ser modelada com estilos diferentes. Esses estilos são:
 
 *   [Data\-Flow (fluxo de dados):](#fluxo-de-dados)
     *   Um conjunto de comandos concorrentes que representam o fluxo dos dados pelo circuito.
@@ -286,7 +288,7 @@ begin
 end architecture;
 ```
 
-Entre a definição da arquitetura e o `begin`, temos a área reservada para declarações (caso existam). Em seguida, entre o `begin` e o `end`, temos a área reservada para a descrição do funcionamento do componente. Os detalhes sobre os grupos de comandos que podem ser utilizados na descrição do funcionamento, está disponível nos links abaixo:
+Entre a definição da arquitetura e o `begin`, temos a área reservada para declarações (caso existam). Em seguida, entre o `begin` e o `end`, temos a área reservada para a descrição do funcionamento do circuito. Os detalhes sobre os grupos de declarações, que podem ser utilizados na descrição do funcionamento, está disponível nos links abaixo:
 
 -   [Process Statement](#declaração-de-processos-(`process`));
 
@@ -305,7 +307,7 @@ Entre a definição da arquitetura e o `begin`, temos a área reservada para dec
 <br>
 
 **Exemplos:**
-Abaixo temos uma entidade com 2 pinos de entrada e um de saída que pode ser utilizada com as funções: AND, OR e XOR. A arquitetura a ser utilizada pode ser configurada com o comando `configuration` ou no momento da instaciação.
+Abaixo temos uma entidade com 2 pinos de entrada e um de saída. Note que essa entidade pode ser utilizada com diferentes funções: AND, OR e XOR. A arquitetura a ser utilizada pode ser configurada com o comando `configuration` ou no momento da instaciação.
 
 ```vhdl
 -- Quartus Prime VHDL Template
@@ -342,15 +344,16 @@ end xor_gate;
 ***
 # PAREI AQUI #
 
-#### Sinais e Variáveis: ####
+#### Classes de Objetos ####
 
-O alto nível dos tipos de dados  do VHDL permitem que eles sejam representados de forma similar as linguagens de programação de alto nível.
+Em VHDL, os objetos são uma representação abstrata de dados armazenados. Existem quatro classes de objetos:
 
-Um tipo de dados é uma representação abstrata de dados armazenados. Esses tipos de dados podem representar fios individuais em um circuito ou uma coleção de fios.
+*   A classe `variable`, que é usada para armazenar informações locais.
+*   A classe `constant`, que é similar a uma `variable` com valor imutável.
+*   A classe `signal`, que é
+*   A classe `file`, que é 
 
-*   O tipo `variable` é usado para armazenar informações locais.
-*   O tipo `constant` é similar a uma `variable`, porém, seu valor não pode ser alterado.
-*   Um objeto `signal` ou `variable` pode ser de diferentes tipos:
+ A esses objetos deve-se possuir um tipo u `variable` pode ser de diferentes tipos:
     *   `std_logic`;
     *   `integer`;
     *   personalizados, etc.
@@ -359,6 +362,8 @@ Um tipo de dados é uma representação abstrata de dados armazenados. Esses tip
 
 -   Os sinais são declarados no topo do corpo da arquitetura, logo antes do `begin`;
 -   As variáveis devem ser declaradas dentro do `process`.
+
+![Classe Objeto Tipo](./imagensVHDL/classeObjetoTipo-1.png)
 
 A atribuição de um novo valor a um objeto do tipo `signal` deve ser feita com o operador de atribuição:
 *   <=
