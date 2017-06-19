@@ -167,7 +167,7 @@ entity <entity_name> is
 		<name>	: out <type>;
 		<name>	: out <type> := <default_value>
 	);
-end <entity_name> ;   -- Também pode ser utilizado: "end entity";
+end <entityName>;   -- Também pode ser utilizado: "end entity";
 ```
 <br><br>
 
@@ -489,7 +489,7 @@ entity AND2 is
           X, Y : in   BIT;
           Z    : out  BIT
       );
-end entity and_2;
+end entity;
 
 architecture FluxoDados of AND2 is
 begin
