@@ -167,7 +167,7 @@ entity <entity_name> is
 		<name>	: out <type>;
 		<name>	: out <type> := <default_value>
 	);
-end <entityName>;   -- Também pode ser utilizado: "end entity";
+end <entity-name>;   -- Também pode ser utilizado: "end entity";
 ```
 <br><br>
 
