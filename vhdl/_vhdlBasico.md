@@ -362,7 +362,10 @@ Em VHDL, os objetos são uma representação abstrata de dados armazenados. Exis
 
 Ao criar os objetos dessas classes, deve-se associar cada objeto a um tipo de dados. A sintaxe geral é vista abaixo:
 
-![Classe Objeto Tipo](./imagensVHDL/classeObjetoTipo-1.png)
+<!---- ![Classe Objeto Tipo](./imagensVHDL/classeObjetoTipo-1.png)  --->
+
+<img src="./imagensVHDL/classeObjetoTipo-1.png" align="center" width="400">
+
 
 # PAREI AQUI #
 
@@ -379,7 +382,7 @@ Cada tipo de dados define:
 -   Os sinais são declarados no topo do corpo da arquitetura, logo antes do `begin`;
 -   As variáveis devem ser declaradas dentro do `process`.
 
-
+Sinais declarados na arquitetura são chamados de sinais intermediários e não possui declaração de modo (`in`, `out` ou `inout`).
 
 A atribuição de um novo valor a um objeto `signal` deve ser feita com o operador de atribuição, que possui um `process` implicito:
 *   <=
@@ -404,6 +407,21 @@ O tipo `std_logic` só existirá se for declarado o uso da biblioteca:
 Como o VHDL é uma linguagem fortemente tipada, para fazer operações com objetos de diferentes tipos, temos que fazer a conversão de tipos desses objetos. Ela pode ser feita através de `type cast` ou através de funções de conversão. A figura abaixo mostra as formas de fazer as conversões e os casos em que aplicamos cada uma.
 
 ![Conversão de tipos em VHDL](imagensVHDL/vhdl-type-conversions-914x1024.png)
+
+<!---
+Important Points
+ The use of signed/unsigned types is desirable any time your “bags of bits” (signals, variables or constants) stop being “bags” and become numbers of type signed, unsigned or even integers. A typical example is the variable used for a counter for which there is really no reason to use a std logic vector type for. Refer to line 17, 22 and 33 of Listing 10.3. The standard IEEE library numeric std is needed when you want to use signed and/or unsigned types. The standard IEEE library numeric std is almost always preferred over the non-standard std logic arith library.
+
+Any use of the non-standard Synopsys libraries: std logic signed, std logic unsigned and std logic arith is highly discouraged. You cannot increment a std logic vector type signal, you need to first convert it into an unsigned, a signed or an integer:
+
+library IEEE;
+use IEEE.std_logic_1164.all;
+use ieee.numeric_std.all
+signal val1, val2 : std_logic_vector( 31 downto 0 );
+val2 <= val1 + 1;   -- ILLEGAL OPERATION
+val2 <= std_logic_vector( unsigned(val1) + 1 );
+
+--->
 
 
 ### Instanciação de Componentes ###
@@ -459,7 +477,25 @@ begin
 end architecture;
 ```
 
-
+<!---  Let us now review some of the important concepts that have been intro-
+duced in this chapter.
+ The three main flavors of VHDL modeling styles include data-flow,
+behavioral and structural models.
+ VHDL behavioral models, by definition, use process statements.
+ VHDL data-flow models by definition use concurrent signal assign-
+ment, conditional signal assignment and/or selected signal assignment.
+ The process statement is a concurrent statement. Statements appear-
+ing within the process statement are sequential statements.
+ The if statement has a direct analogy to the conditional signal as-
+signment statement used in data-flow modeling.
+ The case statement has a direct analogy to the selected signal assign-
+ment statement used in data-flow modeling.
+ Both the case statement and the if statement can be nested. Con-
+current, conditional and selected signal assignment statements
+cannot be nested.
+ The simplest concurrent statement is the concurrent signal assignment
+statement (e.g. “ F <= A; ”). Its sequential equivalent is the sequential
+signal assignment statement and it looks identical. --->
 
 ***
 ## Estilos usados nas Arquiteturas: ##
@@ -561,18 +597,93 @@ begin
 end STRUCTURAL;
 ```
 
+<!---
+Important Points
+Structural modeling in VHDL supports hierarchical design concepts. The ability to abstract digital circuits to higher levels is the key to understanding and designing complex digital circuits.
+
+Digital design using schematic capture is an outdated approach: you should resist the inclination and/or directive at all costs.
+
+The VHDL structural model supports the reuse of design units. This includes units you have previously designed as well as the ability to
+use predefined module libraries.
+
+If you use one FPGA software development tool from one of the major FPGA players in the market, you will be able to use digital blocks already developed once you declare them. In this case the entity declaration is not the one of Listing 8.2 but instead a simple library inclusionin your VHDL code that looks like:
+
+library UNISIM;
+use UNISIM.VComponents.all;
+
+All digital blocks available from this library package are described in
+the documentation of the FPGA software development tool (e.g. Xilinx
+ISE).
+--->
 
 ***
 ### Laços: ###
 
 ### Operadores VHDL: ###
 
+#### Operadores Lógicos ####
+
+#### Operadores Relacionais ####
+
+#### Operadores de Deslocamento ####
+
+#### Operador Outros (`others`) ####
+
+#### Operadores de Concatenação ####
+
+#### Operadores Módulo e Resto ####
+
+#### Circuitos Sequenciais ####
+
+#### Elementos de Armazenamento ####
+
+
+
+Elementos de armazenamento em VHDL são inferidos pela ausência da especificação do valor de saída para qualquer, possível, condição de entrada.
+
+A geração não intencional de elementos de armazenamento geralmente é listada pelo sintetizador como geração de `latch`. Mais uma vez, os `latchs` são geradas quando há pelo menos uma condição de entrada que não possui uma especificação de saída correspondente.
+
+Os elementos de memória podem ser induzidos tanto:
+-   No estilo de modelagem por fluxo de dados;
+-   Quanto no estilo de modelagem comportamental.
+
+Se um sinal for declarado na entidade como sendo de saída (`out`), ele não poderá aparecer no lado direito de um operador de atribuição de `signal`. Esta limitação pode ser contornada usando-se `signals` intermediários para quaisquer atribuições funcionais. Em seguida, atribui-se o `signal` intermediário ao `signal` de saída (uma atribuição concorrente).
+
+A especificação de modo de `buffer` deve ser evitada. Em seu lugar pode-se utilizar a declaração de `signals` intermediários.
+
 ### Generate if ###
 
 ***
+### Máquinas de Estados Finitos ###
 
+
+<!---  Important Points
+ Modeling FSMs from a state diagram is a straightforward process using
+VHDL behavioral modeling. The process is so straightforward that
+it is often considered cookie cutter. The real engineering involved in
+implementing FSM is in the generation of the state diagram that solved
+the problem at hand.
+ Due to the general versatility of VHDL, there are many approaches
+that can be used to model FSMs using VHDL. The approach used
+here details only one of those styles but is generally considered the
+most straightforward of all styles.
+ The actual encoding of the FSM’s state variables when enumeration
+types are used is left up to the synthesis tool. If a preferred method
+of variable encoding is desired, using the attribute approach detail in
+this section is a simple but viable alternative.  --->
 
 ***
+
+### RTL ###
+<!--- Important Points
+ VHDL can be used to easily implement circuits at the register transfer
+level. The corresponding VHDL models can be implemented in either
+structural of full behavioral format.
+ RTL level VHDL models should strive for simplicity in their designs.
+If the behavioral models in the RTL design become complicated, the
+chances that your circuit works correctly greatly diminish due to the
+synthesis of the complicated circuit. --->
+
 <br><br>
 <a name="tabelaPalavrasReservadas"></a>
 ## Palavras Reservadas: ##
