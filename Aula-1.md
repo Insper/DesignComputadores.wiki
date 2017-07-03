@@ -22,40 +22,16 @@ Crie um projeto no Quartus com o nome Aula1. Caso precise de auxílio, acesse a 
 
 ***
 ## Criar o diagrama lógico do circuito:
--   Menu File:
-    -   New:
-        -   Block Diagram/Schematic File.
--   Na tela de edição que foi aberta:
-    -   Use o simbolo da porta AND para abrir a biblioteca.
-
-![Edição de Diagrama](imagens/aula1/TelaEdicaoDiagrama.png)
-
--   No navegador da biblioteca:
-    -   Primitives:
-        -   Logic:
-            -   and2;
-            -   OK.
-
-![biblioteca de simbolos](imagens/aula1/TelaBibliotecaSimbolosLogicos.png)
-
-## Editar as entradas e saídas do circuito:
--   Na tela de edição:
-    -   Use o simbolo “In”:
-        -   Selecione como entrada:
-            -   Insira os pinos de entrada;
-        -   Selecione como saída:
-            -   Insira os pinos de saída.
-
-![edicaoPinos](imagens/aula1/TelaEdicaoDiagramasEntradaSaida.png)
 
 
--   Modifique os nomes dos sinais de entrada e de saída:
-    -   Com duplo clique nos nomes atuais:
-        -   Mude para Entrada_1;
-        -   Mude para Entrada_2;
-        -   Mude para Saida;
+Para desenhar o diagrama lógico do circuito (portas AND, OR, NOT), existe a opção (dentro do menu `File` > `New`):
 
-![renomearPinos](imagens/aula1/TelaRenomearPinos.png)
+`Block Diagram/Schematic File`
+
+Caso precise de ajuda, acesse a página:
+
+[Criar Esquema no Quartus](./_criaDiagramaLogico).
+
 
 ## Para simular é preciso compilar o circuito:
 -   Clique no ícone 'Start Compilation':
