@@ -79,30 +79,40 @@ Os principais elementos de projeto da linguagem VHDL são:
 -   [Configurações]() (`configuration`):
     -   associa uma entidade com uma arquitetura, formando um circuito.
 -   [Pacotes]() (`package` e `package bodies`):
-    -   é uma biblioteca contendo outros modelos, definições, etc...
+    -   é uma forma de armazenar modelos, definições, etc...
 
-As definições básicas da linguagem (como os tipos, as funções de conversão entre os tipos, constantes matemáticas, funções aritméticas, entre outros recursos), estão contidas nas bibliotecas padronizadas (IEEE). Que devem ser incluídas no projeto.
+O VHDL possui dois pacotes embutidos (não precisam ser declarados):
+-   Standard;
+-   TEXTIO.
 
 ![Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2B.png)
 
 #### Bibliotecas: ####
+As definições básicas da linguagem (como os tipos, as funções de conversão entre os tipos, constantes matemáticas, funções aritméticas, entre outros recursos), estão contidas nas bibliotecas.
+
+Uma biblioteca pode conter um ou mais pacotes. O VHDL possui duas bibliotecas implícitas (não precisam ser declaradas):
+-   Work: se refere aos módulos do projeto atual;
+-   STD: contem os pacotes:
+    -   standard, que define os tipos: bit, boolean integer, real e time.
+    -   textio: que define as operações com arquivos.
 
 Para adicionar uma biblioteca precisamos de dois comandos:
-*   O `library`, que declara a biblioteca;
-*   O `use`, que importa os recursos que existem na biblioteca definida.
+*   O `library`, que declara a biblioteca para ser utilizada:
+    *   É um nome simbólico para o caminho (`path`) da biblioteca.
+*   O `use`, que especifica o pacote e objetos que existem na biblioteca definida com `library`.
 
-O exemplo abaixo mostra a utilização dos comandos `library` e `use`. Veja que existe uma biblioteca chamada `work` que se refere aos módulos do projeto atual.
+A biblioteca mais comum é a `IEEE`. E seus pacotes comumente usados são:
+*   `ieee.std_logic_1164.all`
+*   `ieee.numeric_std.all`
 
-Os nomes entre os sinais `<` e `>`, incluindo os sinais, devem ser personalizados para a aplicação em desenvolvimento.
+O exemplo abaixo mostra a utilização dos comandos `library` e `use`.
+Os nomes entre os sinais `<` e `>`, incluindo os sinais, devem ser personalizados para a biblioteca e pacotes necessários à aplicação em desenvolvimento.
 
 ```vhdl
 -- A library clause declares a name as a library.  It
--- does not create the library; it simply forward declares
--- it.
+-- does not create the library; it simply forward declares it.
 library <library_name>;
-```
 
-```vhdl
 -- Use clauses import declarations into the current scope.
 -- If more than one use clause imports the same name into the
 -- the same scope, none of the names are imported.
@@ -129,7 +139,7 @@ use work.<package_name>.all;
 ```
 
 #### Entidades: ####
-Todo projeto deve ter no mínimo uma entidade, que descreve a visão externa do seu módulo. Toda entidade deve possuir um nome.
+Todo projeto deve possuir, no mínimo, uma entidade. Toda entidade deve possuir um nome. A entidade descreve a visão externa (interface) do circuito que a utiliza.
 
 As entidades podem ser correlacionadas com o encapsulamento de um chip, onde temos os pinos de entrada, saída e eventualmente bidirecionais.
 
@@ -211,7 +221,7 @@ begin
          result <= a + b;
 end rtl;
 ```
-Na instaciação do componente existe a opção de alterar o valor do `generic`. Se o valor não for alterado, será criado um somador de 8 bits. Para saber como instanciar um módulo e alterar o `generic`, veja a [seção sobre instanciação](#instanciar).
+Na instaciação do componente existe a opção de alterar o valor do `generic`. Se o valor não for alterado, será criado um somador de 8 bits (como foi definido na entidade). Para saber como instanciar um módulo e alterar o `generic`, veja a [seção sobre instanciação](#instanciar).
 
 Abaixo, temos outro exemplo de entidade usando o `generic`. Note que é possível fazer aritmética com o valor do `generic` para definir a largura de dados dos `ports`.
 
@@ -362,20 +372,58 @@ Em VHDL, os objetos são uma representação abstrata de dados armazenados. Exis
 
 Ao criar os objetos dessas classes, deve-se associar cada objeto a um tipo de dados. A sintaxe geral é vista abaixo:
 
-<!---- ![Classe Objeto Tipo](./imagensVHDL/classeObjetoTipo-1.png)  --->
-
 <img src="./imagensVHDL/classeObjetoTipo-1.png" align="center" width="400">
 
-
 # PAREI AQUI #
+
+
+ports, signals and variables
+```
+<Classe do objeto> <nome/identificador do objeto>: <tipo de dado> [:=valor inicial];
+```
+
 
 ### Tipos de Dados: ###
 <a name="tiposDados"></a>
 
+O VHDL é uma linguagem fortemente tipada e nela existem três categorias de tipos de dados:
+
+1.  Tipos escalares (`scalar`): seus valores possuem uma ordem sequencial.
+
+2.  Tipos compostos: podem ser compostos de elementos:
+    -   de um único tipo, caracterizando um arranjo (`array type`);
+    -   de tipos diferentes, caracterizando um registro (`record type`).
+
+3.  Tipos de acesso: permitem o  acesso a objetos de um dado tipo através de ponteiros (`pointers`).
+
+além dos tipos de dados predefinidos, o programador pode criar novos tipos e subtipos de dados. Em geral, esses novos tipos estão disponíveis em pacotes ou bibliotecas VHDL.
+
 Cada tipo de dados define:
-*   Um conjunto de valores que podem ser atribuídos a esses objetos;
+*   Um conjunto de valores que esses objetos podem assumir;
 *   E um conjunto de operações que podem ser executadas com os objetos desse tipo.
 
+![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDLptbr.png)
+
+![Tipos de dados Em VHDL](imagensVHDL/tipos_vhdl.png)
+
+![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDL.png)
+
+Ou seja, um objeto de certo tipo não pode receber valores de outro tipo de objeto sem antes ser feira a conversão de tipos.
+
+O pacote `standard` da biblioteca `std`, que é incluído por padrão, r
+
+Os tipos predefinidos são: real, time
+
+-   `bit`: é um tipo com dois valores ('0' ou '1'). No seu lugar, é mais usado o `std_logic`.
+-   `bit_vector`: um `array` de `bit`. No seu lugar, é mais usado o `std_logic_vector`.
+-   `boolean`: um tipo enumerado com dois valores (`true` ou `false`).
+-   `boolean_vector`: é um vetor composto somente com tipos `boolean`.
+-   `integer`: .
+-   `natural`: é um subtipo de `integer` onde não existem os números negativos.
+-   `positive`: é um subtipo de `integer` onde não existe o zero e os números negativos.
+-   `integer_vector`: é um vetor composto somente com tipos `integer`.
+-   `character`: é um tipo enumerado com 256 símbolos.
+-   `string`: é um vetor composto somente com tipos `character`.
 
 É obrigatório declarar um objeto do tipo `signal` ou `variable` antes de usá-los:
 
@@ -390,16 +438,23 @@ A atribuição de um novo valor a um objeto `signal` deve ser feita com o operad
 Para um objeto do tipo `variable`, deve-se utilizar outro operador de atribuição:
 *   :=  
 
-A diferença entre `variables` e `signals` está no momento da mudança de seu valor. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada.
+A diferença entre `variables` e `signals` está no momento da mudança de seu valor. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada (existe uma temporização implícita).
+A variável é geralmente utilizada para descrever o comportamento e os sinais para representar as ligações (fios).
 
-Isso tem conseqüências importantes para os valores atualizados de variáveis ​​e sinais. Isso significa que você nunca deve assumir que uma atribuição de sinal pode acontecer instantaneamente e também significa que você pode aproveitar variáveis ​​sempre que você precisa implementar um contador ou armazenar valores durante a execução de um processo.
+Caso as atribuições sejam feitas dentro de uma construção `process`, elas serão agendadas para o término desse mesmo `process`. A atribuição real não é feita antes do término do processo.
+
+~~Isso tem conseqüências importantes para os valores atualizados de variáveis ​​e sinais. Isso significa que você nunca deve assumir que uma atribuição de sinal pode acontecer instantaneamente e também significa que você pode aproveitar variáveis ​​sempre que você precisa implementar um contador ou armazenar valores durante a execução de um processo.~~
 
 Além disso, o uso de uma variável deve ser sempre dentro da construção `process`.
-
 
 O tipo `std_logic` só existirá se for declarado o uso da biblioteca:
 *   `ieee.std_logic_1164.all`
 
+```vhdl
+    type my_count is range 0 to 100;     -- user-defined type
+    constant max_count : my_count := 31; -- user-defined constant
+    signal tmp_sclk : std_logic;         -- intermediate signal
+```
 
 ***
 #### Conversão de Tipos ####
@@ -408,21 +463,73 @@ Como o VHDL é uma linguagem fortemente tipada, para fazer operações com objet
 
 ![Conversão de tipos em VHDL](imagensVHDL/vhdl-type-conversions-914x1024.png)
 
-<!---
-Important Points
- The use of signed/unsigned types is desirable any time your “bags of bits” (signals, variables or constants) stop being “bags” and become numbers of type signed, unsigned or even integers. A typical example is the variable used for a counter for which there is really no reason to use a std logic vector type for. Refer to line 17, 22 and 33 of Listing 10.3. The standard IEEE library numeric std is needed when you want to use signed and/or unsigned types. The standard IEEE library numeric std is almost always preferred over the non-standard std logic arith library.
+O uso de um vetor, como o `std_logic_vector`, não define o significado de seus componentes. Ou seja, ele só define que existe um grupo de sinais juntos. Dessa forma, para fazer operações com esses vetores é necessário convertê-los em tipos com ou sem sinal (`signed`, `unsigned`, ou `integer`). Essa conversão permite que o grupo de bits seja entendido como números e seja possível fazer cálculos com os mesmos.
 
-Any use of the non-standard Synopsys libraries: std logic signed, std logic unsigned and std logic arith is highly discouraged. You cannot increment a std logic vector type signal, you need to first convert it into an unsigned, a signed or an integer:
+Um bom exemplo é a descrição de um contador, onde não se pode incrementar um sinal `std_logic_vector`. É preciso convertê-lo primeiro  em `signed`, `unsiged` ou `integer`, fazer o incremento e se for o caso, convertê-lo novamente para `std_logic_vector`. Isso pode ser visto no trecho de código abaixo:
 
-library IEEE;
-use IEEE.std_logic_1164.all;
-use ieee.numeric_std.all
-signal val1, val2 : std_logic_vector( 31 downto 0 );
-val2 <= val1 + 1;   -- ILLEGAL OPERATION
-val2 <= std_logic_vector( unsigned(val1) + 1 );
+```vhdl
+    library IEEE;
+    use IEEE.std_logic_1164.all;
+    use ieee.numeric_std.all
 
---->
+    signal val1, val2 : std_logic_vector( 31 downto 0 );
 
+    -- Incorreto:
+    val2 <= val1 + 1;
+
+    -- Correto:
+    val2 <= std_logic_vector( unsigned(val1) + 1 );
+```
+
+Para fazer cálculos com tipos `signed` ou `unsigned` é necessário utilizar o pacote padronizado pelo IEEE: `numeric_std`. Por questões de compatibilidade, é preferível usar as bibliotecas e pacotes padronizados pelo IEEE.
+
+A Synopsys possui bibliotecas que não são padronizadas, apesar da sua popularidade, e deve ser evitado o seu uso. Elas são:
+-   `std_logic_signed`;
+-   `std_logic_unsigned`;
+-   `std_logic_arith`.
+
+#### Atributos ####
+
+Atributos de sinais
+sinal‘delayed(<Tempo>) – Valor do sinal atrasado em <Tempo> unidades de tempo
+sinal‘stable(<Tempo>) – True se nenhum evento ocorrer sobre o sinal nas últimas
+<Tempo> unidades de tempo.
+sinal‘quiet(<Tempo>) – True se o sinal sinal se mantiver constante por <Tempo>
+unidades de tempo
+sinal‘last_value – Valor do sinal sinal antes da última variação/mudança
+sinal‘last_event – Instante no qual o sinal sinal sofreu alteração pela última vez
+sinal‘last_active – Instante no qual o sinal sinalesteve ativo na última vez
+sinal‘event – True se um evento ocorreu no sinal sinal no ciclo corrente
+sinal‘active – True se o sinal sinal está ativo no ciclo corrente
+sinal‘transaction – Valor de bit alterado a cada vez que o sinal sinal sofre alterações
+
+Atributos de escalares
+-   sinal’left – primeiro (mais a esquerda) valor em sinal
+-   sinal’right – último (mais a direita) valor em sinal
+-   sinal’low – menor valor em sinal
+-   sinal’high – maior valor em sinal
+-   sinal’ascending – True se sinal está em uma faixa ascendente, False caso contrário
+-   sinal’image(x) – string representando o valor de x
+-   sinal’value(s) – o valor em <Nome do Sinal> que é representado por s
+
+Aplicados apenas a tipos discretos ou físicos:
+-   sinal‘pos(x) – número da posição x em sinal;
+-   sinal‘val(n) – valor contido na posição "n" do sinal.
+-   sinal‘succ(x) – valor em sinal na posição um a mais que a de x
+-   sinal‘pred(x) – valor em sinal na posição um a menos que a de x
+-   sinal‘leftof(x) – valor em sinal na posição um a esquerda de x
+-   sinal‘rightof(x) – valor em sinal na posição um a direita de x
+
+Atributos de vetores
+-   sinal‘left(N) – Limite esquerdo da faixa de dimensão N do sinal sinal
+-   sinal‘right(N) – Limite direito da faixa de dimensão N do sinal sinal
+-   sinal‘low(N) – Limite inferior da faixa de dimensão N do sinal sinal
+-   sinal‘high(N) – Limite superior da faixa de dimensão N do sinal sinal
+-   sinal‘range(N) – Faixa do índice de dimensão N do sinal sinal
+-   sinal‘reverse_range(N) – Reverso do índice de dimensão N do sinal sinal
+-   sinal‘length(N) – Comprimento do índice de dimensão N do sinal sinal
+-   sinal‘ascending(N) – True se faixa do indice de dimensão N de sinal está em uma faixa acendente, Falso caso contrário
+-   sinal‘element(N) – Elemento subtipo de sinal
 
 ### Instanciação de Componentes ###
 
@@ -477,9 +584,23 @@ begin
 end architecture;
 ```
 
-<!---  Let us now review some of the important concepts that have been intro-
-duced in this chapter.
- The three main flavors of VHDL modeling styles include data-flow,
+<!---
+Os três principais sabores dos estilos de modelagem VHDL incluem modelos de fluxo de dados, comportamentais e estruturais.
+Modelos comportamentais VHDL, por definição, usam declarações do processo.
+
+Os modelos de fluxo de dados VHDL, por definição, usam atribuição de sinal concorrente, atribuição de sinal condicional e / ou atribuição de sinal selecionada.
+
+A declaração do processo é uma declaração simultânea. As declarações que aparecem dentro da declaração do processo são instruções sequenciais.
+
+A instrução if tem uma analogia direta com a instrução de atribuição de sinal condicional usada no modelagem de fluxo de dados.
+
+A afirmação do caso tem uma analogia direta com a instrução de atribuição de sinal selecionada usada no modelagem de fluxo de dados.
+
+Tanto a declaração do caso como a instrução if podem ser aninhadas. Declarações de atribuição de sinal condicionais, condicionais e selecionadas não podem ser aninhadas.
+
+A declaração simultânea mais simples é a declaração de atribuição de sinal simultânea (por exemplo, "F <= A;"). Seu equivalente seqüencial é a declaração de atribuição de sinal seqüencial e parece idêntico.
+
+The three main flavors of VHDL modeling styles include data-flow,
 behavioral and structural models.
  VHDL behavioral models, by definition, use process statements.
  VHDL data-flow models by definition use concurrent signal assign-
@@ -598,22 +719,30 @@ end STRUCTURAL;
 ```
 
 <!---
-Important Points
+
+Modelagem estrutural em VHDL suporta conceitos de design hierárquico. A capacidade de abstrair circuitos digitais para níveis mais altos é a chave para entender e projetar circuitos digitais complexos.
+
+O design digital usando captura esquemática é uma abordagem desatualizada: você deve resistir à inclinação e / ou diretiva a todo custo.
+
+O modelo estrutural VHDL suporta a reutilização de unidades de design. Isso inclui as unidades que você já criou, bem como a capacidade de usar bibliotecas de módulos predefinidos.
+
+Se você usa uma ferramenta de desenvolvimento de software FPGA de um dos principais players de FPGA no mercado, você poderá usar blocos digitais já desenvolvidos uma vez que os declarar. Nesse caso, a declaração da entidade não é a da Lista 8.2, mas sim uma inclusão de biblioteca simples em seu código VHDL que se parece:
+
 Structural modeling in VHDL supports hierarchical design concepts. The ability to abstract digital circuits to higher levels is the key to understanding and designing complex digital circuits.
 
 Digital design using schematic capture is an outdated approach: you should resist the inclination and/or directive at all costs.
 
-The VHDL structural model supports the reuse of design units. This includes units you have previously designed as well as the ability to
-use predefined module libraries.
+The VHDL structural model supports the reuse of design units. This includes units you have previously designed as well as the ability to use predefined module libraries.
 
 If you use one FPGA software development tool from one of the major FPGA players in the market, you will be able to use digital blocks already developed once you declare them. In this case the entity declaration is not the one of Listing 8.2 but instead a simple library inclusionin your VHDL code that looks like:
 
+```vhdl
+
 library UNISIM;
 use UNISIM.VComponents.all;
+```
 
-All digital blocks available from this library package are described in
-the documentation of the FPGA software development tool (e.g. Xilinx
-ISE).
+All digital blocks available from this library package are described in the documentation of the FPGA software development tool (e.g. Xilinx ISE).
 --->
 
 ***
@@ -658,31 +787,20 @@ A especificação de modo de `buffer` deve ser evitada. Em seu lugar pode-se uti
 
 
 <!---  Important Points
- Modeling FSMs from a state diagram is a straightforward process using
-VHDL behavioral modeling. The process is so straightforward that
-it is often considered cookie cutter. The real engineering involved in
-implementing FSM is in the generation of the state diagram that solved
-the problem at hand.
- Due to the general versatility of VHDL, there are many approaches
-that can be used to model FSMs using VHDL. The approach used
-here details only one of those styles but is generally considered the
-most straightforward of all styles.
- The actual encoding of the FSM’s state variables when enumeration
-types are used is left up to the synthesis tool. If a preferred method
-of variable encoding is desired, using the attribute approach detail in
-this section is a simple but viable alternative.  --->
+ Modeling FSMs from a state diagram is a straightforward process using VHDL behavioral modeling. The process is so straightforward that it is often considered cookie cutter. The real engineering involved in implementing FSM is in the generation of the state diagram that solved the problem at hand.
+
+Due to the general versatility of VHDL, there are many approaches that can be used to model FSMs using VHDL. The approach used here details only one of those styles but is generally considered the most straightforward of all styles.
+
+The actual encoding of the FSM’s state variables when enumeration types are used is left up to the synthesis tool. If a preferred method of variable encoding is desired, using the attribute approach detail in this section is a simple but viable alternative.  --->
 
 ***
 
 ### RTL ###
 <!--- Important Points
- VHDL can be used to easily implement circuits at the register transfer
-level. The corresponding VHDL models can be implemented in either
-structural of full behavioral format.
- RTL level VHDL models should strive for simplicity in their designs.
-If the behavioral models in the RTL design become complicated, the
-chances that your circuit works correctly greatly diminish due to the
-synthesis of the complicated circuit. --->
+VHDL can be used to easily implement circuits at the register transfer level. The corresponding VHDL models can be implemented in either structural of full behavioral format.
+
+RTL level VHDL models should strive for simplicity in their designs.
+If the behavioral models in the RTL design become complicated, the chances that your circuit works correctly greatly diminish due to the synthesis of the complicated circuit. --->
 
 <br><br>
 <a name="tabelaPalavrasReservadas"></a>
