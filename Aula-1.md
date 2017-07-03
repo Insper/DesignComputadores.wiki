@@ -16,33 +16,10 @@
 ***
 ## Criar projeto no Quartus Prime Lite:
 
--   Menu File:
-    -   New Project Wizard.
+Crie um projeto no Quartus com o nome Aula1. Caso precise de auxílio, acesse a página:
 
--   Se aparecer a tela informativa:
-    -   Next.
--   Definir:
-    -   O diretório do projeto;
-    -   O nome do projeto;
-    -   Qual é o “Top-Level Design” (o main da linguagem C).
+[Criar Projeto no Quartus](./_criarProjetoQuartus).
 
--   Project Type:
-    -   Empty Project.
-
--   Add Files:
-    -   Next.
-
--   Family, Device & Board Settings:
-
-    -   Cyclone IV E;
-    -   EP4CE22F17C6 (a FPGA da placa DE0-nano);
-    -   EP4CE115F29C7 (a FPGA da placa DE2-115).
-
--   EDA Tool Settings:
-    -   Next.
-
--   Summary:
-    -   Finish.
 ***
 ## Criar o diagrama lógico do circuito:
 -   Menu File:
@@ -189,7 +166,7 @@ Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER
 ## Circuito combinacional:
 -   Crie o circuito combinacional relativo à equação abaixo:
 
-SAIDA = A D + B' D + A B' C' ;
+<center>SAIDA = A D + B' D + A B' C' ;</center>
 
 -   Compile e faça a simulação. Os vetores de teste para a simulação devem ser [parecidos com estes][simulacaoComEquacao].
 -   Gere o [código VHDL][circuitoEquacaoEsquema-VHDL] e verifique quais novos comandos foram usados.
