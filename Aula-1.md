@@ -32,14 +32,14 @@ Caso precise de ajuda, acesse a página:
 
 [Criar Esquema no Quartus](./_criaDiagramaLogico).
 
-
+***
 ## Para simular é preciso compilar o circuito:
--   Clique no ícone 'Start Compilation':
-    -   E aguarde a finalização do processo;
-    -   E verifique se ocorreu algum erro.
 
-![](imagens/aula1/TelaAnalysisElaboration.png)
+Texto ??? ??? ??? ??? ??? ??? ??? ????
 
+[Compilar Projeto no Quartus](./_compilarProjetoQuartus).
+
+***
 ## Para simular o circuito, crie uma nova simulação:
 -   Menu File:
     -   New:

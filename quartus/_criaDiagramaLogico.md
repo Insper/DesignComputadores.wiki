@@ -35,7 +35,7 @@
 
 ![renomearPinos](./imagensQuartus/TelaRenomearPinos.png)
 
-
+Não esqueça de salvar o seu projeto.
 ***
 **Referências:**
 
