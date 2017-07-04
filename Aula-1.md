@@ -51,33 +51,10 @@ Porém, para simular é preciso compilar o circuito. Existem três formas difere
 ## Faça o mesmo para as outras portas lógicas.
 ***
 ## Geração de código VHDL:
--   Menu File:
-    -   Create / Update:
-        -   Create HDL Design File from Curret File...
-            -   Selecione VHDL;
-            -   OK.
--   Vá no diretório do projeto e abra o arquivo “.VHD” no editor de texto.
 
-Para a porta AND o programa será similar ao seguinte:
+Como foi utilizado o diagrama lógico do circuito como entrada da descrição, é interessante verificar o código VHDL que foi gerado. Para tanto, veja o link abaixo:
 
-```vhd
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-LIBRARY work;
-
-ENTITY portaAND IS
-PORT (
-    entrada1 : IN STD_LOGIC;
-    entrada2 : IN STD_LOGIC;
-    saida : OUT STD_LOGIC
-);
-END portaAND;
-
-ARCHITECTURE bdf_type OF portaAND IS
-BEGIN
-	saida  <=  entrada1  AND  entrada2;
-END bdf_type;
-```
+[Criar Código VHDL](./_geraCodigoVHDL).
 
 ***
 ## Discussão sobre a sintaxe/semântica.
