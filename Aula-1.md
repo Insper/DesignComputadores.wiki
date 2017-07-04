@@ -43,6 +43,10 @@ Porém, para simular é preciso compilar o circuito. Existem três formas difere
 
 ***
 ## Para simular o circuito, crie uma nova simulação:
+
+
+[Simular Circuito no Quartus](./_simulacao).
+
 -   Menu File:
     -   New:
         -   Verification/Debug Files:
