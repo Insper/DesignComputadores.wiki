@@ -58,7 +58,7 @@ No Quartus, a compilação pode ser feita de três formas:
 
 **Para verificar o circuito resultante da compilação, use:**
 
--   Tools > Net List Viewers > RTL Viewer
+-   `Tools` > `Net List Viewers` > `RTL Viewer`
 
 ![Imagem do Menu](imagensQuartus/rtlViewerMenu.png)
 
