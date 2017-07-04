@@ -24,18 +24,19 @@ Crie um projeto no Quartus com o nome Aula1. Caso precise de auxílio, acesse a 
 ## Criar o diagrama lógico do circuito:
 
 
-Para desenhar o diagrama lógico do circuito (portas AND, OR, NOT), existe a opção (dentro do menu `File` > `New`):
+Para desenhar o diagrama lógico do circuito (portas AND, OR, NOT), existe a opção:
 
-`Block Diagram/Schematic File`
+`File` > `New` > `Block Diagram/Schematic File`
 
 Caso precise de ajuda, acesse a página:
 
 [Criar Esquema no Quartus](./_criaDiagramaLogico).
 
 ***
-## Para simular é preciso compilar o circuito:
+## Compilar o circuito:
 
-Texto ??? ??? ??? ??? ??? ??? ??? ????
+Uma vez criado o circuito, deve-se testar o seu funcionamento através de simulação.
+Porém, para simular é preciso compilar o circuito. Existem três formas diferentes de fazer a compilação, veja no link abaixo:
 
 [Compilar Projeto no Quartus](./_compilarProjetoQuartus).
 

@@ -85,8 +85,10 @@ O VHDL possui dois pacotes embutidos (não precisam ser declarados):
 -   Standard;
 -   TEXTIO.
 
-![Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2B.png)
+<!--[Estrutura Básica](imagensVHDL/entidadeArquiteturaPCFS_2D.png)-->
+<img src="./imagensVHDL/entidadeArquiteturaPCFS_2D.png" align="center" width="400">
 
+***
 #### Bibliotecas: ####
 As definições básicas da linguagem (como os tipos, as funções de conversão entre os tipos, constantes matemáticas, funções aritméticas, entre outros recursos), estão contidas nas bibliotecas.
 
@@ -167,7 +169,7 @@ entity <entity_name> is
   <name>	: <type>  :=	<default_value>;
   <name>	: <type>  :=	<default_value>
   );
-  port    -- O port é obrigatório.
+  port    -- O port é obrigatório e possui o objeto “signal” implícito.
   (
   -- Input ports
     -- "in" indica que é uma porta no modo de entrada.
