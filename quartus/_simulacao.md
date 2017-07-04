@@ -35,7 +35,7 @@
         -   Em 'Transitions occour', digite 10 e escolha a unidade de “ns” (nanosegundos).
         -   OK.
 <br>
-![](imagensQuartus/TelaEstimulosSimulacao-2.png)
+![TelaEstimulosSimulacao-2a](imagensQuartus/TelaEstimulosSimulacao-2a.png)
 
 -   Faça o mesmo para a segunda entrada e escolha 20 ns.
 -   Note que foi criada a sequência binária da tabela da verdade.
