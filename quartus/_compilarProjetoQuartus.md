@@ -39,6 +39,7 @@ O processo de compilação é dividido em algumas etapas:
 ***
 <br>
 No Quartus, a compilação pode ser feita de três formas:
+<br>
 
 *`Start Compilation`*: Faz a compilação completa. Isso inclui: análise sintática, criação da netlist, roteamento para a tecnologia escolhida (*fitter*), verificação das restrições de temporização do projeto, alocação dos pinos da FPGA, geração do arquivo *assembly* para gravar a FPGA, etc ...
 

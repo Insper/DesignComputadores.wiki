@@ -1,4 +1,4 @@
-<a name="inicioDocumento"></a>
+<a name="inicio"></a>
 # VHDL Básico #
 
 >**Baseado no livro Free Range VHDL, de 2013, escrito por Bryan Mealy e Fabrizio Tappero.**
@@ -910,4 +910,4 @@ São identificadores reservados da linguagem VHDL. Possuem propósito especial e
 | xor | Operador. "XOR" entre operandos da esquerda e direita |
 
 <a name="fimDocumento"></a>
-[Ir para o início do documento](#inicioDocumento).
+[Ir para o início do documento](#inicio).
