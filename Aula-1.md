@@ -47,34 +47,6 @@ Porém, para simular é preciso compilar o circuito. Existem três formas difere
 
 [Simular Circuito no Quartus](./_simulacao).
 
--   Menu File:
-    -   New:
-        -   Verification/Debug Files:
-            -   University Program VWF;
-            -   OK.
-![](imagens/aula1/TelaNovaSimulacao-1.png)
-
--   Abrirá uma nova tela com o simulador:
-    -   Simulation Waveform Editor.
-
-## A tela 'Simulation Waveform Editor':
-
-![](imagens/aula1/TelaSimuladorVazia-1.png)
-
-## Selecione os sinais do circuito que deseja ver na simulação:
--   Menu Edit:
-    -   Insert:
-        -   'Insert Node or Bus'.
--   Na tela de 'Insert Node or Bus':
-    -   Clique em 'Node Finder'.
--   Na tela de 'Node Finder':
-    -   Clique em List:
-        -   Escolha os sinais para simular;
-        -   OK.
-    -   OK.
-
-![](imagens/aula1/TelaNodeFinder-1.png)
-
 ## Crie os estímulos (sinais) de entrada para a simulação:
 -   Selecione a primeira entrada no seu ícone 'In':
     -   Selecione o ícone de 'Count Value':
@@ -87,26 +59,7 @@ Porém, para simular é preciso compilar o circuito. Existem três formas difere
 -   Note que foi criada a sequência binária da tabela da verdade.
 -   Salve a sua simulação.
 
-## Ajuste a janela de tempo para simulação:
--   Caso queira diminuir a janela de tempo mostrada:
-    -   Edit:
-        -   Set End Time...
-            -   Digite 40 (ns).
-
-![Tela de Simulação](imagens/aula1/TelaSimulacaoSetEndTime.png)
-
-## Execute a simulação:
--   Clique no ícone:
-    -   Run Functional Simulation.
-
-![](imagens/aula1/TelaRunFunctionalSimulation.png)
-
--   Caso não haja erros, deverá aparecer uma **nova tela** com a simulação.
-
-![](imagens/aula1/TelaResultadoSimulacao-1.png)
-
--   Verifique se o resultado é coerente com a tabela da verdade dessa porta.
-
+***
 ## Faça o mesmo para as outras portas lógicas.
 ***
 ## Geração de código VHDL:
