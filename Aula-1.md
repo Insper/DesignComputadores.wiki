@@ -128,11 +128,6 @@ BEGIN
 	saida <= SYNTHESIZED_WIRE_0 OR SYNTHESIZED_WIRE_1 OR SYNTHESIZED_WIRE_2;
 END bdf_type;
 ``` -->
-## Discussão sobre a sintaxe/semântica.
-
-Veja o quiz em [socrative](https://www.socrative.com/) com "Room name": DCINSPER.
-
-<br><br>
 
 **Referências:**
 
