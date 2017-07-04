@@ -18,10 +18,10 @@
 Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
 
 
->*   Três dicas para facilitar a organização e reutilização de código:
->     -   Use um arquivo para cada Entidade/Arquitetura(s);
->     -   Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
->     -   Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
+*   Três dicas para facilitar a organização e reutilização de código:
+    >    Use um arquivo para cada Entidade/Arquitetura(s);
+    >    Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
+    >    Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
 
 
 ## 1) Flip-Flop em VHDL.
@@ -50,7 +50,9 @@ Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
 -   Insira o código do flip-flop:
     -   Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
 
->Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
+<br>
+
+>    Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
 
 **Personalização do código:**
 
@@ -165,7 +167,7 @@ O projeto hierárquico é a modularização das funções lógicas em VHDL e a u
 Para criar a hierarquia, utiliza-se um arquivo, o  *`top-level`*, para instanciar as funções lógicas (com a [instância][instanciacao] de um *`Component`* dentro da *`architecture`*) e interligar essas funções da forma desejada.
 Na instância (e na declaração) do *`Component`* é feita a definição das portas da função sendo utilizada.
 
->Existe uma diferença entre [instanciar][instanciacao] um *`Component`* e [declarar][declaracao] um *`Component`*. Veja a diferença nos referidos templates.
+>    Existe uma diferença entre [instanciar][instanciacao] um *`Component`* e [declarar][declaracao] um *`Component`*. Veja a diferença nos referidos templates.
 
 Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *`top-lovel`*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o diretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
 
