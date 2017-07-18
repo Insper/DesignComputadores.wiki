@@ -56,6 +56,12 @@ Página das opções de literatura da [Intel][intelLiteratura].
 [Simulação no Quartus (Modelsim)][simulacao]
 
 [Analisador Lógico (SignalTap)][simulacao]
+***
+
+<a name="refQuartus"></a>
+**Referências sobre Lógica Digital:**
+
+Tutorial da [Free-Range][freeRangeTutoriais].
 
 ***
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
@@ -87,6 +93,8 @@ Página das opções de literatura da [Intel][intelLiteratura].
 [VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
 
 [freeRangeVHDL]: http://github.com/fabriziotappero/Free-Range-VHDL-book
+
+[freeRangeTutoriais]: http://freerangefactory.org/books_tuts.html
 
 [manualV1]: https://www.altera.com/documentation/mwh1409960181641.html
 

@@ -187,6 +187,10 @@ entity <entity_name> is
     -- O valor de inicialização é opcional.
   <name>	: out <type>;
   <name>	: out <type> := <default_value>
+
+  -- Buffer ports
+  -- Similar a Out, mas permite realimentação interna.
+  <name>  : buffer  <type>;
   );
 end <entity_name>;   -- Também pode ser utilizado: "end entity";
 ```
@@ -376,14 +380,51 @@ Ao criar os objetos dessas classes, deve-se associar cada objeto a um tipo de da
 
 <img src="./imagensVHDL/classeObjetoTipo-1.png" align="center" width="400">
 
-# PAREI AQUI #
+<br>
 
+Existe uma excessão a essa sintaxe. Ela ocorre dentro da entidade, onde a definição do `port` não define o seu objeto. Nesse caso, o objeto `signal` está implícito.
 
-ports, signals and variables
+É obrigatório declarar um objeto do tipo `signal` ou `variable` antes de usá-los:
+
+-   Os sinais são declarados no topo do corpo da arquitetura, logo antes do `begin`;
+-   As variáveis devem ser declaradas dentro do `process`.
+
+Sinais declarados na arquitetura são chamados de sinais intermediários e não possuem declaração de modo (`in`, `out` ou `inout`).
+
+A atribuição de um novo valor a um objeto `signal` deve ser feita com o operador de atribuição, que possui um `process` implicito:
+*   <=
+
+Para um objeto do tipo `variable`, deve-se utilizar outro operador de atribuição:
+*   :=  
+
+A diferença entre `variables` e `signals` está no momento da mudança de seu valor. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada (existe uma temporização implícita).
+
+A variável é geralmente utilizada para descrever o comportamento e os sinais para representar as ligações (fios).
+
+Caso as atribuições sejam feitas dentro de uma construção `process`, elas serão agendadas para o término desse mesmo `process`. A atribuição real não é feita antes do término do processo.
+
+~~Isso tem conseqüências importantes para os valores atualizados de variáveis ​​e sinais. Isso significa que você nunca deve assumir que uma atribuição de sinal pode acontecer instantaneamente e também significa que você pode aproveitar variáveis ​​sempre que você precisa implementar um contador ou armazenar valores durante a execução de um processo.~~
+
+Além disso, o uso de uma variável deve ser sempre dentro da construção `process`.
+
+#### Escopo ds Objetos ####
+
+A visibilidade desses objetos está relacionada ao lugar onde eles foram declarados:
+
+*   Declarações feitas dentro de um pacote:
+    *   São acessíveis a todas as entidades que usam aquele pacote.
+*   Declarações feitas dentro de uma entidade:
+    *   São acessíveis a todas as arquiteturas que usam aquela entidade.
+*   Declarações feitas dentro de uma arquitetura:
+    *   São acessíveis a todas as sentenças dentro daquela arquitetura.
+*   Declarações feitas dentro de um processo:
+    *   São acessíveis somente dentro daquele processo.
+
+<!--
 ```
 <Classe do objeto> <nome/identificador do objeto>: <tipo de dado> [:=valor inicial];
 ```
-
+-->
 
 ### Tipos de Dados: ###
 <a name="tiposDados"></a>
@@ -398,11 +439,12 @@ O VHDL é uma linguagem fortemente tipada e nela existem três categorias de tip
 
 3.  Tipos de acesso: permitem o  acesso a objetos de um dado tipo através de ponteiros (`pointers`).
 
-além dos tipos de dados predefinidos, o programador pode criar novos tipos e subtipos de dados. Em geral, esses novos tipos estão disponíveis em pacotes ou bibliotecas VHDL.
-
 Cada tipo de dados define:
 *   Um conjunto de valores que esses objetos podem assumir;
 *   E um conjunto de operações que podem ser executadas com os objetos desse tipo.
+
+Ou seja, um objeto de certo tipo não pode receber valores de outro tipo de objeto:
+*   Deve ser feita a [conversão de tipos](#conversao-de-tipos).
 
 ![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDLptbr.png)
 
@@ -410,47 +452,32 @@ Cada tipo de dados define:
 
 ![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDL.png)
 
-Ou seja, um objeto de certo tipo não pode receber valores de outro tipo de objeto sem antes ser feira a conversão de tipos.
+Além dos tipos de dados predefinidos, o programador pode criar novos tipos e subtipos de dados. Em geral, esses novos tipos estão disponíveis em pacotes ou bibliotecas VHDL.
 
-O pacote `standard` da biblioteca `std`, que é incluído por padrão, r
+# PAREI AQUI #
 
-Os tipos predefinidos são: real, time
+O pacote `standard` da biblioteca `std`, que é incluído por padrão, possui os seguintes tipos predefinidos:
 
--   `bit`: é um tipo com dois valores ('0' ou '1'). No seu lugar, é mais usado o `std_logic`.
+-   `bit`: é um tipo com dois valores ('0' ou '1').
 -   `bit_vector`: um `array` de `bit`. No seu lugar, é mais usado o `std_logic_vector`.
 -   `boolean`: um tipo enumerado com dois valores (`true` ou `false`).
--   `boolean_vector`: é um vetor composto somente com tipos `boolean`.
--   `integer`: .
+-   ~~`boolean_vector`: é um vetor composto somente com tipos `boolean`.~~
+-   `integer`: valores decimais inteiros, tanto positivos quanto negativos.
 -   `natural`: é um subtipo de `integer` onde não existem os números negativos.
 -   `positive`: é um subtipo de `integer` onde não existe o zero e os números negativos.
 -   `integer_vector`: é um vetor composto somente com tipos `integer`.
 -   `character`: é um tipo enumerado com 256 símbolos.
 -   `string`: é um vetor composto somente com tipos `character`.
+-   `real`: valores decimais fracionários.
+-   `time`:
 
-É obrigatório declarar um objeto do tipo `signal` ou `variable` antes de usá-los:
+A biblioteca do IEEE possui o pacote O tipo `std_logic_1164`, que define os tipos:
+-   `std_logic`: tipo resolvido que possui 9 valores. Suporta múltiplos sinais acionando um único sinal;
+-   `std_logic_vector`: é um vetor composto somente com tipos `std_logic`.
+-   `std_ulogic`: possui os mesmos 9 valores, porém não é resolvido. Não suporta múltiplos sinais acionando um único sinal, ocorrerá um erro.
+-   `std_ulogic_vector`: é um vetor composto somente com tipos `std_ulogic`.
 
--   Os sinais são declarados no topo do corpo da arquitetura, logo antes do `begin`;
--   As variáveis devem ser declaradas dentro do `process`.
-
-Sinais declarados na arquitetura são chamados de sinais intermediários e não possui declaração de modo (`in`, `out` ou `inout`).
-
-A atribuição de um novo valor a um objeto `signal` deve ser feita com o operador de atribuição, que possui um `process` implicito:
-*   <=
-
-Para um objeto do tipo `variable`, deve-se utilizar outro operador de atribuição:
-*   :=  
-
-A diferença entre `variables` e `signals` está no momento da mudança de seu valor. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada (existe uma temporização implícita).
-A variável é geralmente utilizada para descrever o comportamento e os sinais para representar as ligações (fios).
-
-Caso as atribuições sejam feitas dentro de uma construção `process`, elas serão agendadas para o término desse mesmo `process`. A atribuição real não é feita antes do término do processo.
-
-~~Isso tem conseqüências importantes para os valores atualizados de variáveis ​​e sinais. Isso significa que você nunca deve assumir que uma atribuição de sinal pode acontecer instantaneamente e também significa que você pode aproveitar variáveis ​​sempre que você precisa implementar um contador ou armazenar valores durante a execução de um processo.~~
-
-Além disso, o uso de uma variável deve ser sempre dentro da construção `process`.
-
-O tipo `std_logic` só existirá se for declarado o uso da biblioteca:
-*   `ieee.std_logic_1164.all`
+O uso do tipo `std_logic` suplantou o tipo `bit`.
 
 ```vhdl
     type my_count is range 0 to 100;     -- user-defined type
@@ -458,6 +485,70 @@ O tipo `std_logic` só existirá se for declarado o uso da biblioteca:
     signal tmp_sclk : std_logic;         -- intermediate signal
 ```
 
+#### Tipo de Dados: Enumerado ####
+É formado por uma faixa de valores definida pelo usuário.
+TYPE <nome_tipo_dados>  IS
+        (itens ou valores permitidos para o seu tipo de dados, separados por virgula)
+
+```vhdl
+type estado is (ST0,ST1,ST2,ST3);
+```
+O tipo `std_logic` é um tipo enumerado, como mostra a sua definição:
+
+```vhdl
+type std_logic is ( 'U',  -- uninitialised
+                    'X',  -- forcing unknown
+                    '0',  -- forcing 0
+                    '1',  -- forcing 1
+                    'Z',  -- high impedance
+                    'W',  -- weak unknown
+                    'L',  -- weak 0
+                    'H',  -- weak 1
+                    '-'   -- unspecified (do not care)
+);
+```
+Isso permite que ele cubra situações, durante as simulações, onde dois sinais, um com nível lógico alto e outro com nível baixo, excitem uma entrada. O resultado é obtido através de uma tabela de resolução:
+
+  |   |   |   |   |   |   |   |   |   |  
+--|---|---|---|---|---|---|---|---|---|--
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+  |   |   |   |   |   |   |   |   |   |  
+***
+
+|U|   X | 0 | 1 | Z | W | L | H |'--'|   |       |
+|---|---|---|---|---|---|---|---|---|----|-------|
+|'U'|'U'|'U'|'U'|'U'|'U'|'U'|'U'|'U'| -- | **U** |
+|'U'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|'X'| -- | **X** |
+|'U'|'X'|'0'|'X'|'0'|'0'|'0'|'0'|'X'| -- | **0** |
+|'U'|'X'|'X'|'1'|'1'|'1'|'1'|'1'|'X'| -- | **1** |
+|'U'|'X'|'0'|'1'|'Z'|'W'|'L'|'H'|'X'| -- | **Z** |
+|'U'|'X'|'0'|'1'|'W'|'W'|'W'|'W'|'X'| -- | **W** |
+|'U'|'X'|'0'|'1'|'L'|'W'|'L'|'W'|'X'| -- | **L** |
+|'U'|'X'|'0'|'1'|'H'|'W'|'W'|'H'|'X'| -- | **H** |
+|'U'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|'X'| -- |**'--'**|
+
+
+
+#### Subtipos ####
+Subtipos são tipos predefinidos:
+-   Aos quais é aplicada uma restrição de faixa de valores;
+-   Qualquer atribuição de valor, fora dessa faixa, gera um erro.
+```vhdl
+SUBTYPE <name> IS <base type> RANGE <user range>;
+
+SUBTYPE first_ten IS integer RANGE 1 to 10;
+SUBTYPE byte IS bit_vector(7 downto 0);  -- little endian
+SUBTYPE byte IS bit_vector(0 to 7);  -- big endian
+```
 ***
 #### Conversão de Tipos ####
 
@@ -485,7 +576,7 @@ Um bom exemplo é a descrição de um contador, onde não se pode incrementar um
 
 Para fazer cálculos com tipos `signed` ou `unsigned` é necessário utilizar o pacote padronizado pelo IEEE: `numeric_std`. Por questões de compatibilidade, é preferível usar as bibliotecas e pacotes padronizados pelo IEEE.
 
-A Synopsys possui bibliotecas que não são padronizadas, apesar da sua popularidade, e deve ser evitado o seu uso. Elas são:
+A Synopsys possui bibliotecas que não são padronizadas, apesar da sua popularidade. O seu uso deve ser evitado. Elas são:
 -   `std_logic_signed`;
 -   `std_logic_unsigned`;
 -   `std_logic_arith`.
@@ -493,17 +584,17 @@ A Synopsys possui bibliotecas que não são padronizadas, apesar da sua populari
 #### Atributos ####
 
 Atributos de sinais
-sinal‘delayed(<Tempo>) – Valor do sinal atrasado em <Tempo> unidades de tempo
-sinal‘stable(<Tempo>) – True se nenhum evento ocorrer sobre o sinal nas últimas
+-   sinal‘delayed(<Tempo>) – Valor do sinal atrasado em <Tempo> unidades de tempo
+-   sinal‘stable(<Tempo>) – True se nenhum evento ocorrer sobre o sinal nas últimas
 <Tempo> unidades de tempo.
-sinal‘quiet(<Tempo>) – True se o sinal sinal se mantiver constante por <Tempo>
+-   sinal‘quiet(<Tempo>) – True se o sinal sinal se mantiver constante por <Tempo>
 unidades de tempo
-sinal‘last_value – Valor do sinal sinal antes da última variação/mudança
-sinal‘last_event – Instante no qual o sinal sinal sofreu alteração pela última vez
-sinal‘last_active – Instante no qual o sinal sinalesteve ativo na última vez
-sinal‘event – True se um evento ocorreu no sinal sinal no ciclo corrente
-sinal‘active – True se o sinal sinal está ativo no ciclo corrente
-sinal‘transaction – Valor de bit alterado a cada vez que o sinal sinal sofre alterações
+-   sinal‘last_value – Valor do sinal sinal antes da última variação/mudança
+-   sinal‘last_event – Instante no qual o sinal sinal sofreu alteração pela última vez
+-   sinal‘last_active – Instante no qual o sinal esteve ativo na última vez
+-   sinal‘event – True se um evento ocorreu no sinal sinal no ciclo corrente
+-   sinal‘active – True se o sinal sinal está ativo no ciclo corrente
+-   sinal‘transaction – Valor de bit alterado a cada vez que o sinal sinal sofre alterações
 
 Atributos de escalares
 -   sinal’left – primeiro (mais a esquerda) valor em sinal
@@ -596,29 +687,12 @@ A declaração do processo é uma declaração simultânea. As declarações que
 
 A instrução if tem uma analogia direta com a instrução de atribuição de sinal condicional usada no modelagem de fluxo de dados.
 
-A afirmação do caso tem uma analogia direta com a instrução de atribuição de sinal selecionada usada no modelagem de fluxo de dados.
+A declaração CASE tem uma analogia direta com a instrução de atribuição de sinal selecionada usada no modelagem de fluxo de dados.
 
-Tanto a declaração do caso como a instrução if podem ser aninhadas. Declarações de atribuição de sinal condicionais, condicionais e selecionadas não podem ser aninhadas.
+Tanto a declaração do caso como a instrução if podem ser aninhadas. Declarações de atribuição de sinal concorrentes, condicionais e selecionadas não podem ser aninhadas.
 
-A declaração simultânea mais simples é a declaração de atribuição de sinal simultânea (por exemplo, "F <= A;"). Seu equivalente seqüencial é a declaração de atribuição de sinal seqüencial e parece idêntico.
-
-The three main flavors of VHDL modeling styles include data-flow,
-behavioral and structural models.
- VHDL behavioral models, by definition, use process statements.
- VHDL data-flow models by definition use concurrent signal assign-
-ment, conditional signal assignment and/or selected signal assignment.
- The process statement is a concurrent statement. Statements appear-
-ing within the process statement are sequential statements.
- The if statement has a direct analogy to the conditional signal as-
-signment statement used in data-flow modeling.
- The case statement has a direct analogy to the selected signal assign-
-ment statement used in data-flow modeling.
- Both the case statement and the if statement can be nested. Con-
-current, conditional and selected signal assignment statements
-cannot be nested.
- The simplest concurrent statement is the concurrent signal assignment
-statement (e.g. “ F <= A; ”). Its sequential equivalent is the sequential
-signal assignment statement and it looks identical. --->
+A declaração concorrente mais simples é a declaração de atribuição de sinal concorrente (por exemplo, "F <= A;"). Seu equivalente sequencial é a declaração de atribuição de sinal seqüencial e possui a mesma sintaxe.
+--->
 
 ***
 ## Estilos usados nas Arquiteturas: ##
@@ -627,7 +701,7 @@ signal assignment statement and it looks identical. --->
 
 O estilo comportamental não fornece detalhes sobre como o projeto é implementado no hardware. Ele define como as saídas do circuito reagem às entradas e suas variações. Assim, os detalhes da implementação do circuito são deixados aos cuidados da ferramenta de síntese.
 
-A modelagem comportamental está em um nível de abastração acima da modelagem de fluxo de dados. Pode-se dizer que a modelagem comportamental, no projeto de circuitos, é a própria abordagem "caixa-preta".
+A modelagem comportamental está em um nível de abstração acima da modelagem de fluxo de dados. Pode-se dizer que a modelagem comportamental, no projeto de circuitos, é a própria abordagem "caixa-preta".
 
 A modelagem comportamental se baseia na declaração do processo (`process`), que é um tipo de declaração simultânea que executa o seu conteúdo de forma sequencial.
 
