@@ -110,16 +110,16 @@ Criar um segundo componente, utilizando um arquivo próprio, e implementar uma U
 
 Para padronizar, utilizaremos o seguinte código de escolha da função executada:
 
-função |código|  
--------|------|----
-'+'|0|  
-'-'|1|  
-'&'|2|  
-'\|'|3|  
-'!'|4|  
-reserv.|5|  
-reserv.|6|  
-reserv.|7|
+ função  | código  
+---------|------
+ '+'     | 0
+ '-'     | 1
+ '&'     | 2
+ '\|'    | 3
+ '!'     | 4
+ reserva | 5
+ reserva | 6
+ reserva | 7
 
 Opcional:
 -   Rodar 1 bit para a esquerda (dica: pesquise sobre *barrel-shifter*).
