@@ -446,11 +446,9 @@ Cada tipo de dados define:
 Ou seja, um objeto de certo tipo não pode receber valores de outro tipo de objeto:
 *   Deve ser feita a [conversão de tipos](#conversao-de-tipos).
 
-![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDLptbr.png)
+![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDLptbr-svg.png)
 
-![Tipos de dados Em VHDL](imagensVHDL/tipos_vhdl.png)
-
-![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDL.png)
+<!--![Tipos de dados Em VHDL](imagensVHDL/tiposDadosVHDL.png) -->
 
 Além dos tipos de dados predefinidos, o programador pode criar novos tipos e subtipos de dados. Em geral, esses novos tipos estão disponíveis em pacotes ou bibliotecas VHDL.
 
@@ -508,21 +506,6 @@ type std_logic is ( 'U',  -- uninitialised
 );
 ```
 Isso permite que ele cubra situações, durante as simulações, onde dois sinais, um com nível lógico alto e outro com nível baixo, excitem uma entrada. O resultado é obtido através de uma tabela de resolução:
-
-  |   |   |   |   |   |   |   |   |   |  
---|---|---|---|---|---|---|---|---|---|--
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-  |   |   |   |   |   |   |   |   |   |  
-***
 
 |U|   X | 0 | 1 | Z | W | L | H |'--'|   |       |
 |---|---|---|---|---|---|---|---|---|----|-------|

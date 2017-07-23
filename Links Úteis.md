@@ -61,7 +61,7 @@ Página das opções de literatura da [Intel][intelLiteratura].
 <a name="refQuartus"></a>
 **Referências sobre Lógica Digital:**
 
-Tutorial da [Free-Range][freeRangeTutoriais].
+Livro (free) [Digital McLogic Design][freeRangeTutoriais] da Free-Range.
 
 ***
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
