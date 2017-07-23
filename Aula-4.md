@@ -7,6 +7,9 @@
 3.  Visualização RTL.
 4.  Usar projeto hierárquico (Instanciar) em VHDL.
 
+
+# Aula_4 (studio) Usar o registrador de deslocamento controlando um FD simples (+, -, OR, NOT, etc...).
+
 ## Conteúdo:
 *   [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
 *   [Implementação de registrador](#2-registrador-em-vhdl);
