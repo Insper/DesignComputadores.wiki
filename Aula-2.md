@@ -112,11 +112,11 @@ Para padronizar, utilizaremos o seguinte código de escolha da função executad
 
  função  | código  
 ---------|------
- '+'     | 0
- '-'     | 1
- '&'     | 2
- '\|'    | 3
- '!'     | 4
+ Soma    | 0
+ Subtrai | 1
+ AND     | 2
+ OR      | 3
+ NOT     | 4
  reserva | 5
  reserva | 6
  reserva | 7
