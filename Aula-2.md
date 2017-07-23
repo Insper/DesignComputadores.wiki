@@ -44,8 +44,8 @@
         -   Fique atento para os casos nos extremos da sua faixa de valores de entrada.
 
 ***
-## 1) Multiplex 2x1 em VHDL (usando *generics*).
 <a name="mux"></a>
+## 1) Multiplex 2x1 em VHDL (usando *generics*).
 ### Contextualização:
 O multiplex, também chamado de MUX, é um componente combinacional muito utilizado em circuitos digitais. Ele permite a seleção de uma entrada, dentre as suas "n" entradas, que será direcionada para a saída. Abaixo, temos o símbolo, circuito e tabela da verdade de um Mux 2x1 (2 entradas e 1 saída).
 
@@ -76,10 +76,8 @@ Escolha a declaração (concorrente) VHDL que mais se adequa (use o [*template*]
 Para testar o funcionamento utilize a [simulação][simulacaoVWF]. Um ponto importante na simulação é saber quais os vetores de entrada que são significativos e qual a saída relativa a cada um deles.
 
 ***
-## 2) Circuitos aritméticos em VHDL.
-
 <a name="ula"></a>
-
+## 2) Circuitos aritméticos em VHDL.
 ### Contextualização:
 Outro circuito combinacional muito utilizado é a Unidade Lógica e Aritmética (ULA).
 
@@ -92,7 +90,7 @@ O símbolo da ULA está mostrado abaixo, onde:
 -   N: é a largura do vetor de bits para as entradas (A e B) e saída (Y).
 -   m: é o seletor de função e depende da quantidade funções implementadas (#func):
     -   Sendo que a quantidade #func deve ser menor ou igual a 2^m.
--   Z: é o flag indicador de resultado igual a ZERO.
+-   Z: é o *flag* indicador de resultado igual a ZERO.
 
 <br>
 
@@ -108,6 +106,8 @@ Criar um segundo componente, utilizando um arquivo próprio, e implementar uma U
 -   NOT (not A)
 -   Indicador (*flag*) de que o resultado é igual a ZERO.
 
+Não trataremos o caso de *overflow* na soma e subtração.
+
 Para padronizar, utilizaremos o seguinte código de escolha da função executada:
 
  função  | código  
@@ -121,9 +121,10 @@ Para padronizar, utilizaremos o seguinte código de escolha da função executad
  reserva | 6
  reserva | 7
 
-Opcional:
+Para quem achou fácil, adicione estas funções:
 -   Rodar 1 bit para a esquerda (dica: pesquise sobre *barrel-shifter*).
--   Comparação entre as duas entradas, indicando somente quando forem iguais.
+-   Comparação entre as duas entradas, indicando somente quando forem iguais:
+    -   Adicione um *flag* para indicar valores iguais.
 
 <br>
 
@@ -131,7 +132,7 @@ Para um chute inicial no seu projeto:
 
 > No Quartus, existe um exemplo de somador/subtrator dentro de: *templates, VHDL, full designs*.
 
-Usando esse template como base, ainda falta adicionar as outras funções e implementar o seletor.
+Usando esse *template* como base, ainda falta adicionar as outras funções e implementar o seletor.
 
 [Compile o seu projeto][compilacao] e verifique a implementação através do [RTL Viewer][rtlViewer]. Para testar, use a [simulação][simulacaoVWF]. Não esqueça de definir vetores de teste significativos e as saídas correspondentes.
 
