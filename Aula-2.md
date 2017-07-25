@@ -42,6 +42,18 @@
     -   Ela já indica os vetores de entrada e os resultados na saída.
     -   Caso não exista ou a quantidade de possibilidades é muito grande:
         -   Fique atento para os casos nos extremos da sua faixa de valores de entrada.
+***
+### Principais circuitos combinacionais.
+A lógica combinacional permite criar uma variedade de circuitos. Porém, em termos de blocos funcionais, os principais são:
+-   Multiplex;
+-   Decodificador;
+-   Somador;
+-   Comparador;
+-   A Unidade Lógica e Aritmética (ULA ou ALU).
+
+A conexão adequada desses circuitos, e a adição de registradores, permite a criação de um caminho de dados (ou fluxo de dados). O projeto de um processador, ou qualquer circuito mais complicado, pode ser dividido em:
+-   Fluxo de dados;
+-   Unidade de controle.
 
 ***
 <a name="mux"></a>
@@ -57,6 +69,7 @@ Sel|Y
 1 |B
 
 Pode-se pensar no Mux como sendo um componente com:
+
 -   2^N portas de entrada;
 -   Uma porta de saída;
 -   Onde, a cada instante, a seletividade entre uma dada entrada "X" e a saída:
@@ -65,13 +78,43 @@ Pode-se pensar no Mux como sendo um componente com:
 -   Permitindo que o sinal da entrada X alcance a saída.
 
 ### Objetivo:
-A ideia é implementar um Mux 2x1 que possua dois vetores (de bits) de entrada e um vetor de saída. O que perimitirá a reutilização do componente é a possibilidade de configurar a largura (total de bits) desses vetores para o valor desejado, de forma simples.
+A ideia é implementar um Mux 2x1 que possua dois vetores (de bits) de entrada e um vetor de saída. O que permitirá a reutilização do componente é a possibilidade de configurar a largura (total de bits) desses vetores para o valor desejado, de forma simples.
 
-Uma forma prática de reutilizar os circuitos criados é através da declaração *generics* - pesquise a sua sintaxe e funcionamento.
+Uma forma prática de reutilizar os circuitos criados é através do uso:
 
-Escolha a declaração (concorrente) VHDL que mais se adequa (use o [*template*][bibliotecaTemplates]) a essa finalidade e codifique o seu Mux. Lembre-se das dicas acima.
+-   Da declaração *`generic`*:
+    -   Uma forma de parametrizar o código, sendo possível alterar o parâmetro:
+        -   A cada instanciação do componente;
+        -   Ela é avaliada em tempo de compilação, pesquise a sua sintaxe e funcionamento;
+-   E do tipo de dados ***std_logic_vector***:
+    -   Veja a sua declaração e a forma de usar o parâmetro definido na *`generic`*;
+    -   Em algum dos links fornecidos.
+
+Serão feitas duas implementações:
+
+-   Uma com a construção WHEN ELSE;
+-   Outra com a WITH SELECT.
+
+<a name="criaprojeto"></a>
+Antes de começar a descrever o circuito:
+
+-   Crie um [novo projeto][novoProjeto];
+-   Crie o [arquivo inicial][recursosQuartus] com o mesmo nome que irá utilizar na entidade;
+-   Adicione esse [arquivo ao projeto][adicionarArqProjeto];
+-   Abra o arquivo e, utilizando o [*template*][bibliotecaTemplates], adicione as bibliotecas que serão utilizadas:
+    -   [*Library Clause*][clausulaBiblioteca]: *`IEEE`*;
+    -   [*Use Clause*][clausulaUse]:  *`ieee.std_logic_1164.all`*
+-   Ainda com o [*template*][bibliotecaTemplates], crie a estrutura de trabalho:
+    -   [*Entity*][entidade]. Se preferir, no fim da entidade, omitir o nome dela:
+        -   Modifique a cláusula *`end`* para *`end entity`*.
+    -   [*Architecture*][arquitetura]. Se preferir, no fim da arquitetura, omitir o nome dela:
+        -   Modifique a cláusula *`end`* para *`end architecture`*
+
+Para descrever o Mux, use o [*template*][bibliotecaTemplates] do Quartus de cada construção (como ponto de partida). Lembre-se das dicas acima.
 
 [Compile o projeto][compilacao] e verifique a implementação através do [RTL Viewer][rtlViewer]. No início, é um pouco complicado entender o diagrama RTL, não se assuste  :-) .
+
+Caso tenha algum problema na compilação, verifique que a entidade do arquivo atual é a [Top-Level Entity][topLevelEntity].
 
 Para testar o funcionamento utilize a [simulação][simulacaoVWF]. Um ponto importante na simulação é saber quais os vetores de entrada que são significativos e qual a saída relativa a cada um deles.
 
@@ -82,11 +125,13 @@ Para testar o funcionamento utilize a [simulação][simulacaoVWF]. Um ponto impo
 Outro circuito combinacional muito utilizado é a Unidade Lógica e Aritmética (ULA).
 
 Ela é composta de:
+
 -   Duas entradas para os operandos em uso;
 -   Uma unidade funcional para cada operação executada;
 -   Um seletor entre os resultados das operações executadas.
 
 O símbolo da ULA está mostrado abaixo, onde:
+
 -   N: é a largura do vetor de bits para as entradas (A e B) e saída (Y).
 -   m: é o seletor de função e depende da quantidade funções implementadas (#func):
     -   Sendo que a quantidade #func deve ser menor ou igual a 2^m.
@@ -96,9 +141,9 @@ O símbolo da ULA está mostrado abaixo, onde:
 
 ![Somador](imagensComponentes/aluAula2.png)
 
-
 ### Objetivo:
 Criar um segundo componente, utilizando um arquivo próprio, e implementar uma ULA com as seguintes funções:
+
 -   Soma (A + B)   (tipo *unsigned*);
 -   Subtração (A - B) (tipo *unsigned*);
 -   AND (A and B);
@@ -121,14 +166,17 @@ Para padronizar, utilizaremos o seguinte código de escolha da função executad
  reserva | 6
  reserva | 7
 
-Para quem achou fácil, adicione estas funções:
+Se sobrar tempo, adicione estas funções:
+
 -   Rodar 1 bit para a esquerda (dica: pesquise sobre *barrel-shifter*).
 -   Comparação entre as duas entradas, indicando somente quando forem iguais:
     -   Adicione um *flag* para indicar valores iguais.
 
 <br>
 
-Para um chute inicial no seu projeto:
+Crie um novo projeto, como [descrito acima](#criaprojeto), e inicie a sua codificação.
+
+Para um chute inicial:
 
 > No Quartus, existe um exemplo de somador/subtrator dentro de: *templates, VHDL, full designs*.
 
@@ -137,6 +185,11 @@ Usando esse *template* como base, ainda falta adicionar as outras funções e im
 [Compile o seu projeto][compilacao] e verifique a implementação através do [RTL Viewer][rtlViewer]. Para testar, use a [simulação][simulacaoVWF]. Não esqueça de definir vetores de teste significativos e as saídas correspondentes.
 
 <br>
+
+***
+
+Se, mesmo assim, sobrou tempo:
+-   Implemente o Mux usando um processo e uma construção *if* interna a esse processo.
 
 <!--
 ### Exemplo de um somador completo para um bit:
@@ -174,7 +227,6 @@ Usando esse *template* como base, ainda falta adicionar as outras funções e im
 
 [rtlViewer]: ./_rtlViewerQuartus
 
-<!--
 [novoProjeto]: ./_criarProjetoQuartus
 
 [recursosQuartus]: _recursosQuartus
@@ -185,6 +237,13 @@ Usando esse *template* como base, ainda falta adicionar as outras funções e im
 
 [clausulaUse]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
+[entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
+
+[arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
+
+[topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
+
+<!--
 [concurrentStatements]: ./_recursosQuartus#concurrentStatements
 <!--
 [inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
@@ -196,8 +255,6 @@ Usando esse *template* como base, ainda falta adicionar as outras funções e im
 [entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
 [arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
-
-[topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
 [entidadeRegistrador]: ./_entidadeRegistrador
 

@@ -3,99 +3,74 @@
 ## Objetivos:
 
 1.  Rever lógica sequencial a partir do uso de Templates do Quartus.
-2.  Usar Template do Quartus.
-3.  Visualização RTL.
-4.  Usar projeto hierárquico (Instanciar) em VHDL.
+2.  Visualização RTL.
+3.  Usar projeto hierárquico (Instanciar) em VHDL.
 
 ## Conteúdo:
-*   [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
-*   [Implementação de registrador](#2-registrador-em-vhdl);
+*   [Implementação de Flip Flop tipo D](#flip-flop);
+*   [Implementação de registrador](#registrador);
 *   [Projeto hierárquico](#projHierarquico).
 
-[Ir para o fim do documento](#fimDocumento) e referências.
+Ir para o [fim do documento](#fimDocumento) e referências.
 
+<a name="flip-flop"></a>
 ## Implementações:
-Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
-
-
-*   Três dicas para facilitar a organização e reutilização de código:
-    >    Use um arquivo para cada Entidade/Arquitetura(s);
-    >
-    >    Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
-    >
-    >    Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
-    > 
-
-
-## 1) Flip-Flop em VHDL.
-Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
+### 1) Flip-Flop em VHDL.
+Iremos implementar um flip-flop tipo D como mostrado na figura abaixo:
 
 ![Imagem do Flip-Flop](imagensComponentes/FF_D.png)
 
-**Adicionar arquivo ao projeto:**
--   [Crie o arquivo inicial][recursosQuartus] com o nome: flipFlopCircuit.
--   [Adicione esse arquivo ao projeto][adicionarArqProjeto].
+**Antes de iniciar a descrição do flip-flop:**
 
-**Estrutura do código:**
-
-**Utilizaremos os modelos VHDL, disponíveis na opção [Insert Template][bibliotecaTemplates], para criar a estrutura do código:**
-
--   Adicione uma cláusula de biblioteca ([*Library Clause*][clausulaBiblioteca]) com o nome da biblioteca definido para *`IEEE`*.
--   Defina o que irá usar dessa biblioteca ([*Use Clause*][clausulaUse]): *`ieee.std_logic_1164.all`*.
--   Crie uma entidade ([*Entity*][entidade]) com o nome: *`flip_flop`*.
--   Modifique a cláusula *`end`* para *`end entity`*.
--   Crie uma arquitetura ([*Architecture*][arquitetura]), para essa entidade, com o nome: *`comportamento`*.
--   Modifique a cláusula *`end`* para *`end architecture`*.
-
-**Ainda com os modelos do VHDL, criaremos o funcionamento da arquitetura:**
-
--   Com o cursor na primeira linha após o *begin* do *architecture*;
--   Insira o código do flip-flop:
+-   Crie um novo projeto no Quartus e monte o esqueleto do código:
+    -   Bibliotecas;
+    -   Entidade;
+    -   Arquitetura.
+-   Remova a declaração **generic**.
+-   Adicione o template de registrador na arquitetura:
     -   Insert Template > VHDL > Logic > Registers > Basic Positive Edge Register.
-
-<br>
 
 >    Neste ponto, temos a [estrutura][flipflopD] do programa montada. Inspecione o código, e leia os comentários, para reconhecer os blocos construtivos.
 
 **Personalização do código:**
 
-A personalização possui os seguintes passos:
+Entidade:
 
-*   Definir a interface do circuito (suas portas de entrada e saída):
-    *   Precisamos de duas entradas do tipo **STD_LOGIC**: clock e dado;
-    *   E duas saídas do tipo **STD_LOGIC** : Q e Qbarra (Qbarra é opcional);
-    *   Não temos nenhuma porta bidirecional.
+-   Crie nomes para os sinais de entrada e saída;
+-   Para ambos, utilizaremos o tipo **STD_LOGIC**.
 
-*   Definir o funcionamento da arquitetura usando a interface definida:
-    *   O comando **process()** possui uma lista de sensibilidade que deve conter os sinais que ativam o processo no evento da sua transição de estado:
-        *   Neste caso, essa lista usa somente o sinal **clock**.
-    *   Quando o **process()** é ativado, tanto na subida como descida do clock, ele executará o código dentro do bloco **begin / end process**.
-        *   O comando **if**, dentro desse bloco, define qual a borda do clock que queremos utilizar:
+Arquitetura:
 
+*   Acertar os nomes das entradas e saídas de acordo com o definido na entidade.
+*   Como é um circuito sequencial, a lista de sensibilidade do **process()** não deve possuir todos os sinais de entrada:
+    *   Neste caso, essa lista usa somente o sinal **clock**:
+        *   Ou seja, quando houver uma transição do **clock**, o processo será ativado.
+*   O **process()** será ativado tanto na transição subida como na de descida do clock:
+    -   Ele executará, sequencialmente, o código dentro do bloco **begin / end process**:
+        -   Que contém o comando **if**.
+    -   Esse comando **if**, seleciona qual a borda do **clock** que queremos utilizar:
 ```vhd
-		if (rising_edge(<clock_signal>))
+		if (rising_edge(<clock_signal>))   -- borda de subida.
 
-		if (falling_edge(<clock_signal>))
+		if (falling_edge(<clock_signal>))  -- borda de descida.
 ```
 
-Assim, na ocorrência da borda de subida, devemos atualizar as saídas:
+Neste caso, na ocorrência da borda de subida, serão executados os comandos dentro do **if**:
 
-*   Q <= dado;
-*   Qbarra <= NOT(dado);
+-   Que devem atribuir às saídas o valor da entrada naquele momento (ou seu inverso).
 
+<!---
 O código final deverá ser parecido com [este][codigoFFD].
+-->
 
 **Compilação:**
 
-Antes de compilar, devemos definir que somente o arquivo atual será compilado. Isso é feito definindo a [Top-Level Entity][topLevelEntity]  para a entidade que testaremos. Neste caso: *`flip_flop`*.
-
-[Compile][compilacao] o circuito.
-
-Para verificar o circuito resultante da compilação utilize o [RTL Viewer][rtlViewer]. O resultado deve ser parecido com [este][rtlFFD].
+[Compile][compilacao] o circuito e verifique o circuito resultante com o  [RTL Viewer][rtlViewer]. Ele deve ser parecido com [este][rtlFFD].
 
 **Simulação:**
 
 Para testar o flip-flop, precisaremos de:
+
 -   Sinal de *`clock`*;
 -   Sinal de entrada de dados.
 
@@ -103,45 +78,51 @@ Inicie uma [simulação][simulacaoVWF] e crie esses vetores de teste. Faça com 
 
 Verifique o resultado da sua simulação. Como referência, veja os resultados desta [simulação][simulFFD].
 ***
-## 2) Registrador em VHDL.
+<a name="registrador"></a>
+
+### 2) Registrador em VHDL.
 Queremos implementar o registrador de 8 bits mostrado abaixo:
 
 ![Imagem do Registrador](imagensComponentes/registrador8bitsPCFS.png)
 
 Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
--   [Crie um novo arquivo][recursosQuartus]  com o nome *`registrador`*;
--   [Adicione][adicionarArqProjeto] esse arquivo ao projeto.
--   Adicione ao arquivo a [biblioteca IEEE][clausulaBiblioteca] e a [cláusula de uso][clausulaUse] para: *`ieee.std_logic_1164.all`*;
--   Crie uma [*Entity*][entidade] chamada *`registrador`* ;
--   Crie uma [*Architecture*][arquitetura] chamada *`comportamento`*;
+-   Crie um novo arquivo com o nome *`registrador`*;
+-   Adicione esse arquivo ao projeto.
+-   Adicione ao arquivo a biblioteca IEEE e a cláusula de uso para: *`ieee.std_logic_1164.all`*;
+-   Crie uma entidade chamada *`registrador`* ;
+-   Crie uma arquitetura chamada *`comportamento`*;
 -   Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
+
+>    É importante usar o nome *`registrador`* para o arquivo e entidade, pois reutilizaremos esse arquivo no projeto hierárquico.
 
 **Personalização do código:**
 
-**Entity:**
+**Entidade:**
 
-Para descrever a interface do *`registrador`*, a sua *`Entity`*, usaremos o tipo de dados da biblioteca **IEEE**: ***std_logic_vector***. Assim, tanto a entrada quanto a saída do registrador serão um vetor.
+A largura de dados do registrador será definida com:
 
-Além disso, para obter um código reconfigurável, usaremos o *`generic`* dentro da *`Entity`*. Ele é uma forma de parametrizar o código, sendo possível alterar o parâmetro, em tempo de compilação, a cada instanciação do componente. No nosso caso, utilizaremos o *`generic`* para definir a largura de dados do registrador (utilizaremos 8 bits):
+-   O tipo de dados da biblioteca **IEEE**: ***std_logic_vector***;
+-   A declaração *`generic`*:
+    -   Para obter um código reutilizável e reconfigurável através da definição da largura de dados.
 
-```vhd
-    generic (
-        MAX_BIT : natural := 8
-    );
-```
+No nosso caso, definiremos a largura de dados do registrador em 8 bits.
 
-Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset), ambos ativos em nível alto.
+Também adicionaremos um sinal de habilitação (Enable) e outro de reinicialização (Reset).
 
+<!--
 O código da *`Entity`* será similar a [este código][entidadeRegistrador].
+-->
+**Arquitetura:**
 
-**Architecture:**
+O funcionamento do registrador, definido dentro da *Architecture*, será feito com:
 
-O funcionamento do registrador, definido dentro da *Architecture*, será feito com o [Template][bibliotecaTemplates] *`Basic Positive Edge Register with Asynchronous Reset and Clock Enable`*. Portanto, [insira esse Template][inserirTemplateEscolhido] dentro da *`Architecture`*:
+-   O template *`Basic Positive Edge Register with Asynchronous Reset and Clock Enable`*.
+-   Portanto, insira esse *template* dentro da *`architecture`*:
 
 O funcionamento é similar ao flip flop tipo D, porém, a atualização da saída é executada para o vetor todo.
 
-Lembre que o reset deve ser feito em todo o vetor. Para tanto, utilize o comando:
+Lembre que o *reset* deve ser feito em todo o vetor. Para tanto, utilize o comando:
 
 -   DOUT <= (OTHERS => '0');
 
@@ -152,27 +133,41 @@ Ele faz com que todos os bits do registrador, na quantidade definida no parâmet
 **Simulação:**
 
 Para testar o registrador, precisaremos de:
--   Sinal de clock;
+
+-   Sinal de *clock*;
 -   Sinal de entrada de dados com a largura definida no *`generic`*.
 
-Inicie uma [simulação][simulacaoVWF].
-
-Como foi definida a largura, de 8 bits, para o registrador, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal.
-
-Veja uma opção para fazer o [vetor de estímulos][vetorREG].
+Na simulação, como foi definida a largura de 8 bits para o registrador, o vetor de teste pode ser agrupado em 8 bits e exibido em hexadecimal. Veja uma opção para fazer o [vetor de estímulos][vetorREG].
 
 Verifique o [resultado][simulREG] da simulação.
 
 <a name="projHierarquico"></a>
-## 3) Criação de um projeto hierárquico:
+### 3) Criação de um projeto hierárquico:
 
-O projeto hierárquico é a modularização das funções lógicas em VHDL e a utilização de dessas funções dentro do projeto.
-Para criar a hierarquia, utiliza-se um arquivo, o  *`top-level`*, para instanciar as funções lógicas (com a [instância][instanciacao] de um *`Component`* dentro da *`architecture`*) e interligar essas funções da forma desejada.
-Na instância (e na declaração) do *`Component`* é feita a definição das portas da função sendo utilizada.
+É a modularização dos blocos funcionais (em VHDL), onde:
 
->    Existe uma diferença entre [instanciar][instanciacao] um *`Component`* e [declarar][declaracao] um *`Component`*. Veja a diferença nos referidos templates.
+-   Cada bloco funcional possui um arquivo com a sua descrição.
+-   A utilização dessas funções, dentro do projeto, é feita através da instanciação dentro de um arquivo hierarquicamente superior.
+-   Um bloco funcional pode instanciar outros blocos na sua construção.
 
-Cada função terá o seu arquivo particular e, se colocado no mesmo diretório que o *`top-lovel`*, a ligação entre os arquivos será automática. Caso não estejam no mesmo diretório, deve ser especificado o diretório com as funções na biblioteca do usuário (no menu: Assignments > Settings > Libraries).
+Isso cria uma pirâmide de arquivos que definem os níveis de abstração do projeto. O arquivo de mais alta hierárquia é chamado de  *`top-level`*.
+
+É possível a utilização de blocos funcionais em outras linguagens HDL:
+
+-   Nesse caso, precisará ser feita a declaração e instanciação através de um *`Component`*:
+    -   Verifique a sintaxe, e a diferença entre declarar e instanciar um *`Component`*, nos *templates* dos Quartus.
+
+Por outro lado, se esses blocos forem descritos em VHDL:
+
+-   Poderá ser feita a instaciação direta da entidade (veja nos *templates* dos Quartus).
+
+Dessa forma, cada função terá o seu arquivo particular e:
+
+-   Se colocado no mesmo diretório que o *`top-lovel`*:
+    -   A ligação entre os arquivos será automática.
+-   Caso não estejam no mesmo diretório:
+    -   Deve ser especificado o diretório com as funções na biblioteca do usuário:
+        -   No menu: Assignments > Settings > Libraries.
 
 Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
@@ -242,6 +237,7 @@ A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a c
 **Simulação:**
 
 A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
+
 -   Adicione os sinais que deseja observar. Neste caso, todos.
 -   Crie o sinal de clock.
 -   Faça um vetor de entrada, de 8 bits, com incremento automático e início em 0xF8.
@@ -266,7 +262,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
 
-<!---
+<!--
 ######### (inicio dos links) ##########
 #######################################
 ########### Links Internos ############
@@ -274,23 +270,11 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 
 [flipflopD]:  ./_esqueletoFlipFlopTipoD
 
-[novoProjeto]: ./_criarProjetoQuartus
-
-[codigoFFD]:  ./_flipFlopTipoD
-
 [recursosQuartus]: _recursosQuartus
 
 [adicionarArqProjeto]:./_recursosQuartus#adicionar-um-arquivo-ao-projeto
 
 [bibliotecaTemplates]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
-
-[clausulaBiblioteca]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
-
-[clausulaUse]: ./_recursosQuartus#escolher-os-templates-de-interesse
-
-<!--- [concurrentStatements]: ./_recursosQuartus#concurrentStatements --->
-
-[inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
 
 [simulacaoVWF]: ./_simulacao
 
@@ -298,17 +282,11 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 
 [declaracao]: ./_recursosQuartus#declaracao
 
-[entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
-
-[arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
-
 [topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
 [compilacao]: ./_compilarProjetoQuartus
 
 [rtlViewer]: ./_rtlViewerQuartus
-
-[entidadeRegistrador]: ./_entidadeRegistrador
 
 [codigoPipeline]: ./_pipeline
 
@@ -323,15 +301,25 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 [vetorREG]: ./_simulacaoConfigRegistrador
 
 [vetoresPipeline]: ./_simulacaoConfigPipeline
-<!---
-#######################################
-###########Links Externos##############
-####################################### --->
 
 [linksUteis]: ./Links-Úteis
 
 [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
 
 <!---
+#######################################
+###########Links Externos##############
+####################################### --->
+
+<!---
+[novoProjeto]: ./_criarProjetoQuartus
+[clausulaBiblioteca]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+[clausulaUse]: ./_recursosQuartus#escolher-os-templates-de-interesse
+[entidadeRegistrador]: ./_entidadeRegistrador
+[inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
+[entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
+[arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
+[concurrentStatements]: ./_recursosQuartus#concurrentStatements
+
 fim
 --->

@@ -41,19 +41,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 
 **Referências:**
 
-[Suporte da Intel (Altera) para VHDL][intelVHDLSupport].
-
-[VHDL Language Reference Guide][renertaVHDLRefGuide]
-
-[VHDL Tutorial: Learn by Example][VHDL-LearnByExample]
-
-[Intel Design Examples][designExamplesIntel]
-
-[VHDL Tutorial (site da Elsevier)][VHDLTutorialElsevier]
-
-[Livro (open source) sobre VHDL][freeRangeVHDL]
-
-[Referência Rápida VHDL](./_vhdlBasico)
+[Página com links][linksUteis] de referências sobre VHDL, Quartus, etc ...
 
 ***
 
@@ -64,6 +52,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 #######################################
 ########### Links Internos ############
 --->
+[linksUteis]: ./Links-Úteis
 
 [flipflopD]:  ./_esqueletoFlipFlopTipoD
 

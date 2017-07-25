@@ -1,20 +1,13 @@
 ## Esqueleto VHDL de um Flip Flop tipo D:
 
 ```vhd
--- A library clause declares a name as a library.  It 
--- does not create the library; it simply forward declares 
--- it. 
+-- A library clause declares a name as a library.  It
+-- does not create the library; it simply forward declares
+-- it.
 library <library_name>;
 use <library_name>.<package_name>.all;
 
 entity <entity_name> is
-	generic
-	(
-		<name>	: <type>  :=	<default_value>;
-		...
-		<name>	: <type>  :=	<default_value>
-	);
-
 	port
 	(
 		-- Input ports
@@ -30,9 +23,6 @@ entity <entity_name> is
 	);
 end <entity_name>;
 
-
--- Library Clause(s) (optional)
--- Use Clause(s) (optional)
 
 architecture <arch_name> of <entity_name> is
 
@@ -53,7 +43,7 @@ begin
 	-- Component Instantiation Statement (optional)
 
 	-- Generate Statement (optional)
-	
+
 -- Update the register output on the clock's rising edge
 	process (<clock_signal>)
 	begin
@@ -61,6 +51,6 @@ begin
 			<register_variable> <= <data>;
 		end if;
 	end process;
-	
+
 end <arch_name>;
 ```
