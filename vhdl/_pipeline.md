@@ -16,19 +16,23 @@ end entity;
 
 
 architecture comportamento of pipelineCircuit is
-	-- Declarations (optional)
-	signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
-	signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
+
+  -- Declare os sinais (fios) que irá utilizar, por exemplo:
+  signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
+  signal DIN_REG2 : std_logic_vector(MAX_BIT-1 downto 0);
+
 begin
 
-	-- Component Instantiation Statement (optional)
-	-- O mapa de portas precisa ser na mesma posicao (ordem) da definicao da entidade no arquivo dela.
-	registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
-	registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
-	DIN_REG2 <= DOUT_REG1(3 downto 0) & DOUT_REG1(7 downto 4);
+  -- Instanciação por posição:
+	    -- O mapa de portas precisa ser na mesma ordem da definição da entidade no arquivo dela.
+	R1 : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
 
-	-- Ou utilizar o mapeamento completo.
-	-- registradorEntrada : entity work.registrador port map (DIN => DIN, DOUT_REG1 (3 downto 0) & DOUT_REG1 (7 downto 4) => DIN_REG2, ENABLE => ENABLE, CLK => CLK, RESET => RST);		
+		-- Ou utilizar o mapeamento completo. Por exemplo:
+	R2 : entity work.registrador port map (DIN => DIN, DOUT_REG1 (3 downto 0) & DOUT_REG1 (7 downto 4) => DIN_REG2, ENABLE => ENABLE, CLK => CLK, RESET => RST);		
+
+  -- Adicione aqui a lógica necessária:
+
+
 
 end architecture;
 ```

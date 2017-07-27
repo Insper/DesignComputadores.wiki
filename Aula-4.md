@@ -2,42 +2,121 @@
 
 ## Objetivos:
 
-1.  Rever lógica sequencial a partir do uso de Templates do Quartus.
-2.  Usar Template do Quartus.
-3.  Visualização RTL.
-4.  Usar projeto hierárquico (Instanciar) em VHDL.
+1.  Aplicar o tipo de dados *`array`* do VHDL.
+2.  Implementar memória RAM em VHDL.
+3.  Implementar memória ROM em VHDL..
 
-
-# Aula_4 (studio) Usar o registrador de deslocamento controlando um FD simples (+, -, OR, NOT, etc...).
 
 ## Conteúdo:
-*   [Implementação de Flip Flop tipo D](#1-flip-flop-em-vhdl);
-*   [Implementação de registrador](#2-registrador-em-vhdl);
-*   [Projeto hierárquico](#projHierarquico).
+*   [Memória RAM](#memRAM);
+*   [Memória RAM](#memRAM);
+*   [Arquivo de Registradores](#arqREG).
 
-[Ir para o fim do documento](#fimDocumento).
+
+<!--
+4.  Usar projeto hierárquico (Instanciar) em VHDL.
+*   [Projeto hierárquico](#projHierarquico).
+*   [Codificadores](#???)
+*   [Decodificadores](#???);  -->
+
+[Ir para o fim do documento](#fimDocumento) e referências.
 
 ## Implementações:
-Crie um [novo projeto][novoProjeto], que será utilizado em todas as implementações a seguir, com o nome de revisaoLogicaSequencial.
+#### ** Para auxiliar, utilize:
+-   Os [templates do Quartus][bibliotecaTemplates];
+-   A [ajuda interna][vhdlBasico];
+-   O site da Renerta, ou qualquer outro, que está listado nos [links úteis][linksUteis];
+-   O livro sobre lógica digital (free pdf) Digital McLogic Design de Mealy & Mealy no fim da página dos [links úteis][linksUteis];
+
+#### Dicas:
+-   Pense qual resultado que deseja obter;
+    -   Esboce no papel um diagrama representando esse objetivo;
+    -   Ou uma tabela da verdade. Ou o que for mais adequado.
+-   Monte a estrutura básica do VHDL no seu arquivo de trabalho:
+    -   Utilize um componente por arquivo;
+    -   O nome do arquivo deve ser o nome da entidade desse componente;
+    -   Assim é mais fácil de reutilizá-lo no futuro.
+-   Para alguns casos, o uso da configuração com *generics* permite:
+    -   Criar componentes mais versáteis, com largura de entrada/saída configuráveis.
+    -   Aumentando a possibilidade de reutilização desse código.
+-   Verifique se o esquema RTL é funcionalmente similar ao seu objetivo de implementação.
+-   Simule o funcionamento do seu circuito. Se houver uma tabela da verdade:
+    -   Ela já indica os vetores de entrada e os resultados na saída.
+    -   Caso não exista ou a quantidade de possibilidades é muito grande:
+        -   Fique atento para os casos nos extremos da sua faixa de valores de entrada.
+***
+### Lógica sequencial e memórias.
+A lógica combinacional permite criar uma variedade de circuitos. Porém, em termos de
 
 
->*   Três dicas para facilitar a organização e reutilização de código:
->     -   Use um arquivo para cada Entidade/Arquitetura(s);
->     -   Organize os blocos funcionais e tente manter as funções relacionadas em uma entidade;
->     -   Para os blocos que podem ser reutilizados em outros projetos, tente mantê-los em sua própria entidade.
+***
+<a name="memRAM"></a>
+## 1) Multiplex 2x1 em VHDL (usando *generics*).
+### Contextualização:
+O multiplex, também chamado de MUX, é um componente combinacional muito utilizado em circuitos digitais. Ele permite a seleção de uma entrada, dentre as suas "n" entradas, que será direcionada para a saída. Abaixo, temos o símbolo, circuito e tabela da verdade de um Mux 2x1 (2 entradas e 1 saída).
 
 
-## 1) Flip-Flop em VHDL.
-Iremos implementar o flip-flop tipo D mostrado na figura abaixo:
+### Objetivo:
+A ideia é implementar um Mux 2x1 que possua dois vetores (de bits) de entrada e um vetor de saída. O que permitirá a reutilização do componente é a possibilidade de configurar a largura (total de bits) desses vetores para o valor desejado, de forma simples.
 
-Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
 
-Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
+<a name="criaprojeto"></a>
+Antes de começar a descrever o circuito:
+
+
+***
+<a name="ula"></a>
+## 2) Circuitos aritméticos em VHDL.
+### Contextualização:
+Outro circuito combinacional muito utilizado é a Unidade Lógica e Aritmética (ULA).
+
+Ela é composta de:
+
+-   Duas entradas para os operandos em uso;
+-   Uma unidade funcional para cada operação executada;
+-   Um seletor entre os resultados das operações executadas.
+
+
+### Objetivo:
+Criar um segundo componente, utilizando um arquivo próprio, e implementar uma ULA com as seguintes funções:
+
+
+Se sobrar tempo, adicione estas funções:
+
+-   Rodar 1 bit para a esquerda (dica: pesquise sobre *barrel-shifter*).
+-   Comparação entre as duas entradas, indicando somente quando forem iguais:
+    -   Adicione um *flag* para indicar valores iguais.
+
+<br>
+
+Crie um novo projeto, como [descrito acima](#criaprojeto), e inicie a sua codificação.
+
+Para um chute inicial:
+
+> No Quartus, existe um exemplo de somador/subtrator dentro de: *templates, VHDL, full designs*.
+
+Usando esse *template* como base, ainda falta adicionar as outras funções e implementar o seletor.
+
+[Compile o seu projeto][compilacao] e verifique a implementação através do [RTL Viewer][rtlViewer]. Para testar, use a [simulação][simulacaoVWF]. Não esqueça de definir vetores de teste significativos e as saídas correspondentes.
+
+<br>
+
+***
+
+Se, mesmo assim, sobrou tempo:
+-   Implemente o Mux usando um processo e uma construção *if* interna a esse processo.
+
+<!--
+### Exemplo de um somador completo para um bit:
+
+![Somador](imagensComponentes/somadorCompleto.png)
+
+--->
 
 <!--- TODO colocar avaliações do aprendizado, talvez pelo blackboard  -->
 
 ***
-<br><br><br>
+<br><br>
 
 **Referências:**
 
@@ -52,29 +131,37 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 #######################################
 ########### Links Internos ############
 --->
-[linksUteis]: ./Links-Úteis
 
-[flipflopD]:  ./_esqueletoFlipFlopTipoD
+[vhdlBasico]:  ./__vhdlBasico
+
+[bibliotecaTemplates]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+
+[simulacaoVWF]: ./_simulacao
+
+[compilacao]: ./_compilarProjetoQuartus
+
+[rtlViewer]: ./_rtlViewerQuartus
 
 [novoProjeto]: ./_criarProjetoQuartus
-
-[codigoFFD]:  ./_flipFlopTipoD
 
 [recursosQuartus]: _recursosQuartus
 
 [adicionarArqProjeto]:./_recursosQuartus#adicionar-um-arquivo-ao-projeto
 
-[bibliotecaTemplates]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
-
 [clausulaBiblioteca]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
 [clausulaUse]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
-<!--- [concurrentStatements]: ./_recursosQuartus#concurrentStatements --->
+[entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
+[arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
+
+[topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
+
+<!--
+[concurrentStatements]: ./_recursosQuartus#concurrentStatements
+<!--
 [inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
-
-[simulacaoVWF]: ./_simulacao
 
 [instanciacao]: ./_recursosQuartus#instanciacao
 
@@ -83,12 +170,6 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 [entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
 
 [arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
-
-[topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
-
-[compilacao]: ./_compilarProjetoQuartus
-
-[rtlViewer]: ./_rtlViewerQuartus
 
 [entidadeRegistrador]: ./_entidadeRegistrador
 
@@ -105,26 +186,17 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 [vetorREG]: ./_simulacaoConfigRegistrador
 
 [vetoresPipeline]: ./_simulacaoConfigPipeline
+-->
 <!---
 #######################################
 ###########Links Externos##############
 ####################################### --->
 
- [IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
+[linksUteis]: ./Links-Úteis
 
-[intelVHDLSupport]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl.html#using
-
-[renertaVHDLRefGuide]: http://vhdl.renerta.com
-
-[VHDL-LearnByExample]: http://esd.cs.ucr.edu/labs/tutorial/
-
-[designExamplesIntel]: https://www.altera.com/support/support-resources/design-examples.html
-
-[VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
-
-[freeRangeVHDL]: http://github.com/fabriziotappero/Free-Range-VHDL-book
+<!--
+[IntelHierarchicalDesign]: https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html
+-->
 <!---
-[CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
-
-//]: # (http://www.freerangefactory.org)
+fim
 --->

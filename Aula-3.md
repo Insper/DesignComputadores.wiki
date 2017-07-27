@@ -102,9 +102,10 @@ Para criar um registrador, inicialmente, criaremos o esqueleto do circuito:
 
 A largura de dados do registrador será definida com:
 
--   O tipo de dados da biblioteca **IEEE**: ***std_logic_vector***;
+-   O tipo de dados da biblioteca **IEEE**: ***std_logic_vector***:
+    -   Com o seu limite superior definido por um parâmetro.
 -   A declaração *`generic`*:
-    -   Para obter um código reutilizável e reconfigurável através da definição da largura de dados.
+    -   Onde está definido o valor padrão desse parâmetro.
 
 No nosso caso, definiremos a largura de dados do registrador em 8 bits.
 
@@ -143,16 +144,21 @@ Verifique o [resultado][simulREG] da simulação.
 
 <a name="projHierarquico"></a>
 ### 3) Criação de um projeto hierárquico:
+#### Contextualização:
 
-É a modularização dos blocos funcionais (em VHDL), onde:
+Esse tipo de projeto depende da modularização dos blocos funcionais (em HDL), onde:
 
 -   Cada bloco funcional possui um arquivo com a sua descrição.
 -   A utilização dessas funções, dentro do projeto, é feita através da instanciação dentro de um arquivo hierarquicamente superior.
 -   Um bloco funcional pode instanciar outros blocos na sua construção.
+-   Um mesmo bloco funcional pode ser instanciado várias vezes:
+    -   Se houver parametrização (*`generic`*), o seu valor pode ser diferente em cada instância.
 
 Isso cria uma pirâmide de arquivos que definem os níveis de abstração do projeto. O arquivo de mais alta hierárquia é chamado de  *`top-level`*.
 
-É possível a utilização de blocos funcionais em outras linguagens HDL:
+![projeto hierárquico](imagensVHDL/projetoHierarquico-2.png)
+
+É possível utilizar blocos funcionais em outras linguagens HDL:
 
 -   Nesse caso, precisará ser feita a declaração e instanciação através de um *`Component`*:
     -   Verifique a sintaxe, e a diferença entre declarar e instanciar um *`Component`*, nos *templates* dos Quartus.
@@ -161,91 +167,74 @@ Por outro lado, se esses blocos forem descritos em VHDL:
 
 -   Poderá ser feita a instaciação direta da entidade (veja nos *templates* dos Quartus).
 
-Dessa forma, cada função terá o seu arquivo particular e:
+Dessa forma, cada função terá o seu arquivo particular:
 
--   Se colocado no mesmo diretório que o *`top-lovel`*:
+-   Se colocado no mesmo diretório que o *`top-level`*:
     -   A ligação entre os arquivos será automática.
 -   Caso não estejam no mesmo diretório:
     -   Deve ser especificado o diretório com as funções na biblioteca do usuário:
         -   No menu: Assignments > Settings > Libraries.
 
+Durante a instanciação definimos:
+*   O nome local dado ao circuito sendo instanciado;
+*   Os valores dos parâmetros:
+    *   Caso existam;
+    *   Caso necessite usar valores diferentes do padrão definido.
+*   A conexão entre os sinais do circuito instanciado com os sinais do circuito sendo descrito:
+    *   Essa associação pode ser posicional:
+        *   Como os argumentos em C.
+    *   Associada por nomes:
+        *   Declara o nome original da porta, no componente instanciado, e a conexão ( => ) como um sinal local, porta local, expressão ou constante;
+    *   Ou a porta pode ser deixada desconectada, usando a declaração *`open`*.
+
 Como exemplo, veja a página de suporte da [Intel][IntelHierarchicalDesign].
 
 ***
+
+#### Objetivo:
+Criar um *`pipeline`* de 8 bits e dois estágios. Dentro dos estágios teremos uma lógica combinacional simples.
+
+![pipeline](imagensComponentes/pipeline-2.png)
+
 **Criação do projeto:**
 
-*   [Crie o arquivo inicial][recursosQuartus] chamado de pipelineCircuit;
+*   Crie um novo projeto e adicione o arquivo que conterá a entidade *`top-level`*:
+    *   Nomeie como quiser, desde que seja o mesmo nome da entidade que ele conterá.
+*   Crie, nesse arquivo, o esqueleto do projeto.
+*   Defina essa entidade como a *`top-level`* do projeto.
+*   Copie o arquivo *registrador.vhd*, do item anterior, para o diretório desse novo projeto e o adicione ao projeto.
 
-*   [Adicione ao projeto][adicionarArqProjeto];
-
-*   Adicione a biblioteca *`IEEE`* e a cláusula de uso (*`ieee.std_logic_1164.all`*)  através da [biblioteca de modelos][bibliotecaTemplates];
-
-*   Adicione a entidade através da [biblioteca de modelos][bibliotecaTemplates];
-
-*   Nomeie essa entidade como: pipelineCircuit;
-
-*   Configure o *`generic`* dessa *`entity`*:
+Como todos os componentes usados estão em VHDL, utilize a instanciação direta da entidade. Usar a associação por nomes, como mostrado abaixo, facilita a legibilidade do código.
 
 ```vhd
-MAX_BIT : natural := 8
-```
-
-*   Configure o *`port`* dessa *`entity`*:
-```vhd
-DIN : in std_logic_vector(MAX_BIT-1 downto 0);
-DOUT : out std_logic_vector(MAX_BIT-1 downto 0);
-ENABLE : in std_logic := '1';
-CLK,RST : in std_logic);
-```
-
-*   Salve o arquivo;
-
-*   Insira a arquitetura através da [biblioteca de modelos][bibliotecaTemplates];
-
-*   Defina a [*Top Level Entry*][topLevelEntity] para a entidade desse arquivo;
-
-*   Entre o *`architecture`* e o *`begin`* dessa *`entity`*, crie dois *`signals`*
- do tipo *std\_logic\_vector(MAX_BIT-1 downto 0)*:
-```vhd
-signal DOUT_REG1 : std_logic_vector(MAX_BIT-1 downto 0);
-signal DIN_REG2  : std_logic_vector(MAX_BIT-1 downto 0);
-```
-
-*   Dentro do *`begin`* da *`architecture`* dessa *`entity`*, [instancie][instanciacao] dois *`Components`* do tipo *`registrador`* e configure o *`port map`*:
-
-```vhd
-registradorEntrada : entity work.registrador port map (DIN, DOUT_REG1, ENABLE, CLK, RST);
-registradorSaida   : entity work.registrador port map (DIN_REG2, DOUT, ENABLE, CLK, RST);
-```
-
-*   Faça a conexão entre os dois registradores:
-
-```vhd
-DIN_DOUT2 <= DIN_DOUT(3 downto 0) & DIN_DOUT(7 downto 4);
+R1 : entity work.registrador
+generic map (parâmetro => valor)
+port map (
+  <nome da porta no circuito original> => <sinal no circuito local ou expessão>,
+  ...
+  <nome da porta no circuito original> => <sinal no circuito local ou expessão>
+);
 ```
 
 O resultado deverá ser similar a [este código][codigoPipeline].
 
-**Compilação:**
+**Compilação e Verificação:**
 
-[Compile][compilacao] o circuito.
-
-**Verificação:**
-
-A verificação, com o [RTL Viewer][rtlViewer], deve levar em consideração a conexão feita entre os registradores.
+Compile o circuito e use o *`RTL Viewer`* para confirmar a conexão feita entre os registradores.
 
 **Simulação:**
 
-A [simulação][simulacaoVWF] é parecida com a utilizada para o registrador:
+A simulação é parecida com a utilizada para o registrador:
 
 -   Adicione os sinais que deseja observar. Neste caso, todos.
--   Crie o sinal de clock.
--   Faça um vetor de entrada, de 8 bits, com incremento automático e início em 0xF8.
+-   Crie o sinal de *clock*.
+-   Faça um vetor de entrada, de 8 bits, com incremento automático.
 -   Mude a exibição dos dados para hexadecimal, no vetor de entrada e no de saída.
--   Crie o sinal de reset com atuação no inicio da simulação e em outros pontos.
--   Crie o sinal de habilitação habilitado no início da simulação de durante a simulação mude para desabilitado por um período superior ao da variação do contador de entrada.
-
-Os sinais de estimulo devem ficar parecidos com os mostrados nesta [imagem][vetoresPipeline].
+-   Crie o sinal de *reset* com atuação no inicio da simulação e em outros pontos (e confirme o seu funcionamento).
+-   Crie o sinal de habilitação:
+    -   Ativado no início;
+    -   Durante a simulação mude seu valor por um período superior ao da variação do contador de entrada;
+    -   Confira o seu funcionamentos.
 
 Execute a simulação e verifique a relação entre os sinais de entrada, saída e controle.
 
@@ -270,17 +259,7 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 
 [flipflopD]:  ./_esqueletoFlipFlopTipoD
 
-[recursosQuartus]: _recursosQuartus
-
-[adicionarArqProjeto]:./_recursosQuartus#adicionar-um-arquivo-ao-projeto
-
-[bibliotecaTemplates]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
-
 [simulacaoVWF]: ./_simulacao
-
-[instanciacao]: ./_recursosQuartus#instanciacao
-
-[declaracao]: ./_recursosQuartus#declaracao
 
 [topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
@@ -320,6 +299,13 @@ Execute a simulação e verifique a relação entre os sinais de entrada, saída
 [entidade]: ./_recursosQuartus#escolher-os-templates-de-interesse
 [arquitetura]: ./_recursosQuartus#escolher-os-templates-de-interesse
 [concurrentStatements]: ./_recursosQuartus#concurrentStatements
+[recursosQuartus]: _recursosQuartus
+[adicionarArqProjeto]:./_recursosQuartus#adicionar-um-arquivo-ao-projeto
+[bibliotecaTemplates]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
+[declaracao]: ./_recursosQuartus#declaracao
+[instanciacao]: ./_recursosQuartus#instanciacao
+
+
 
 fim
 --->
