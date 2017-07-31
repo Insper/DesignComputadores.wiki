@@ -397,6 +397,10 @@ A atribuição de um novo valor a um objeto `signal` deve ser feita com o operad
 Para um objeto do tipo `variable`, deve-se utilizar outro operador de atribuição:
 *   :=  
 
+As atribuições podem ser por agregados:
+
+# Preencher<======================
+
 A diferença entre `variables` e `signals` está no momento da mudança de seu valor. Uma variável muda seu valor logo após a atribuição ser executada. Ao contrário, um sinal só muda o seu valor "algum tempo" depois que a expressão de atribuição de sinal é avaliada (existe uma temporização implícita).
 
 A variável é geralmente utilizada para descrever o comportamento e os sinais para representar as ligações (fios).
@@ -509,15 +513,15 @@ Isso permite que ele cubra situações, durante as simulações, onde dois sinai
 
 |U|   X | 0 | 1 | Z | W | L | H |'--'|   |       |
 |---|---|---|---|---|---|---|---|---|----|-------|
-|'U'|'U'|'U'|'U'|'U'|'U'|'U'|'U'|'U'| -- | **U** |
-|'U'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|'X'| -- | **X** |
-|'U'|'X'|'0'|'X'|'0'|'0'|'0'|'0'|'X'| -- | **0** |
-|'U'|'X'|'X'|'1'|'1'|'1'|'1'|'1'|'X'| -- | **1** |
-|'U'|'X'|'0'|'1'|'Z'|'W'|'L'|'H'|'X'| -- | **Z** |
-|'U'|'X'|'0'|'1'|'W'|'W'|'W'|'W'|'X'| -- | **W** |
-|'U'|'X'|'0'|'1'|'L'|'W'|'L'|'W'|'X'| -- | **L** |
-|'U'|'X'|'0'|'1'|'H'|'W'|'W'|'H'|'X'| -- | **H** |
-|'U'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|'X'| -- |**'--'**|
+|'U'|'U'|'U'|'U'|'U'|'U'|'U'|'U'|'U'|--| **U** |
+|'U'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|--| **X** |
+|'U'|'X'|'0'|'X'|'0'|'0'|'0'|'0'|'X'|--| **0** |
+|'U'|'X'|'X'|'1'|'1'|'1'|'1'|'1'|'X'|--| **1** |
+|'U'|'X'|'0'|'1'|'Z'|'W'|'L'|'H'|'X'|--| **Z** |
+|'U'|'X'|'0'|'1'|'W'|'W'|'W'|'W'|'X'|--| **W** |
+|'U'|'X'|'0'|'1'|'L'|'W'|'L'|'W'|'X'|--| **L** |
+|'U'|'X'|'0'|'1'|'H'|'W'|'W'|'H'|'X'|--| **H** |
+|'U'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|'X'|--|**'--'**|
 
 
 
@@ -706,12 +710,25 @@ As três formas de declarações simultâneas que falamos até agora:
 *   Atribuição condicional de sinal;
 *   Atribuição seletiva de sinal.
 
+<!--
+blocking assignments inside process
+are evaluated in the order in which they appear in the code, just as one would expect in a standard programming language.
+
+nonblocking assignments inside process
+are evaluated concurrently; all of the statements are evaluated before any of
+the signals on the left hand sides are updated.
+-->
+
 Essas três são todas as declarações que são encontradas em arquiteturas de estilo de fluxo de dados. Em outras palavras, se você usou exclusivamente instruções de atribuição de sinal concorrentes, condicionais e selecionadas em seus modelos VHDL, você usou um modelo de fluxo de dados.
 
-Se você possui um conhecimento prático da lógica digital, é bastante fácil imaginar os circuitos subjacentes em termos de portões de lógica padrão. Essas instruções de atribuição de sinal descrevem efetivamente como os dados fluem dos sinais à direita
+Se você possui um conhecimento prático da lógica digital, é bastante fácil imaginar os circuitos subjacentes em termos de portas lógicas padrão. Essas instruções de atribuição de sinal descrevem efetivamente como os dados fluem dos sinais à direita
  do operador de atribuição (o "<=") para o sinal no lado esquerdo desse operador.
 
-O estilo de arquitetura de fluxo de dados tem pontos fortes e pontos fracos. É bom que você possa ver o fluxo de dados no circuito examinando o código VHDL. Os modelos de fluxo de dados também permitem que você faça uma estimativa inteligente sobre como a lógica real aparecerá quando você decidir sintetizar o circuito. A modelagem de fluxo de dados funciona bem para circuitos pequenos e relativamente simples. Mas, à medida que os circuitos se tornam mais complicados, muitas vezes é vantajoso mudar para modelos de estilo comportamental.
+O estilo de arquitetura descrita através de fluxo de dados tem pontos fortes e pontos fracos:
+-   É possível ver o fluxo de dados no circuito examinando o código VHDL.
+-   Estimar como a lógica real será após a síntese do circuito.
+-   Funciona bem para circuitos pequenos e relativamente simples.
+-   Para circuitos mais complicados é vantajoso usar o estilo comportamental.
 
 ```vhdl
 entity AND2 is

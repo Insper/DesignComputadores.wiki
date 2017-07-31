@@ -45,7 +45,7 @@ Arquitetura:
 *   Como é um circuito sequencial, a lista de sensibilidade do **process()** não deve possuir todos os sinais de entrada:
     *   Neste caso, essa lista usa somente o sinal **clock**:
         *   Ou seja, quando houver uma transição do **clock**, o processo será ativado.
-*   O **process()** será ativado tanto na transição subida como na de descida do clock:
+*   O **process()** será ativado tanto na transição de subida como na de descida do clock:
     -   Ele executará, sequencialmente, o código dentro do bloco **begin / end process**:
         -   Que contém o comando **if**.
     -   Esse comando **if**, seleciona qual a borda do **clock** que queremos utilizar:

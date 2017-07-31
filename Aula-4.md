@@ -9,27 +9,23 @@
 
 ## Conteúdo:
 *   [Memória RAM](#memRAM);
-*   [Memória RAM](#memRAM);
+*   [Memória ROM](#memROM);
 *   [Arquivo de Registradores](#arqREG).
 
+Ir para o [fim do documento](#fimDocumento) e referências.
 
-<!--
-4.  Usar projeto hierárquico (Instanciar) em VHDL.
-*   [Projeto hierárquico](#projHierarquico).
-*   [Codificadores](#???)
-*   [Decodificadores](#???);  -->
+## Lembretes:
+#### ** Visite sempre os seus amigos:
 
-[Ir para o fim do documento](#fimDocumento) e referências.
-
-## Implementações:
-#### ** Para auxiliar, utilize:
 -   Os [templates do Quartus][bibliotecaTemplates];
--   A [ajuda interna][vhdlBasico];
--   O site da Renerta, ou qualquer outro, que está listado nos [links úteis][linksUteis];
--   O livro sobre lógica digital (free pdf) Digital McLogic Design de Mealy & Mealy no fim da página dos [links úteis][linksUteis];
+-   O guia de referência de VHDL, no site da [Renerta][renertaVHDLRefGuide];
+-   O livro: [Digital McLogic Design][freeRangeTutoriais] de Mealy & Mealy;
+-   O livro [VHDL Tutorial][VHDLTutorialElsevier] do Ashenden;
+-   A [ajuda interna][vhdlBasico] (ainda em construção).
 
 #### Dicas:
--   Pense qual resultado que deseja obter;
+
+-   Pense qual resultado que deseja obter:
     -   Esboce no papel um diagrama representando esse objetivo;
     -   Ou uma tabela da verdade. Ou o que for mais adequado.
 -   Monte a estrutura básica do VHDL no seu arquivo de trabalho:
@@ -37,7 +33,7 @@
     -   O nome do arquivo deve ser o nome da entidade desse componente;
     -   Assim é mais fácil de reutilizá-lo no futuro.
 -   Para alguns casos, o uso da configuração com *generics* permite:
-    -   Criar componentes mais versáteis, com largura de entrada/saída configuráveis.
+    -   Criar componentes mais versáteis, com largura de entrada/saída parametrizáveis.
     -   Aumentando a possibilidade de reutilização desse código.
 -   Verifique se o esquema RTL é funcionalmente similar ao seu objetivo de implementação.
 -   Simule o funcionamento do seu circuito. Se houver uma tabela da verdade:
@@ -45,66 +41,179 @@
     -   Caso não exista ou a quantidade de possibilidades é muito grande:
         -   Fique atento para os casos nos extremos da sua faixa de valores de entrada.
 ***
-### Lógica sequencial e memórias.
-A lógica combinacional permite criar uma variedade de circuitos. Porém, em termos de
 
-
-***
+## Implementações:
 <a name="memRAM"></a>
-## 1) Multiplex 2x1 em VHDL (usando *generics*).
+## 1) Memória RAM.
 ### Contextualização:
-O multiplex, também chamado de MUX, é um componente combinacional muito utilizado em circuitos digitais. Ele permite a seleção de uma entrada, dentre as suas "n" entradas, que será direcionada para a saída. Abaixo, temos o símbolo, circuito e tabela da verdade de um Mux 2x1 (2 entradas e 1 saída).
-
-
-### Objetivo:
-A ideia é implementar um Mux 2x1 que possua dois vetores (de bits) de entrada e um vetor de saída. O que permitirá a reutilização do componente é a possibilidade de configurar a largura (total de bits) desses vetores para o valor desejado, de forma simples.
-
-
-<a name="criaprojeto"></a>
-Antes de começar a descrever o circuito:
-
-
 ***
-<a name="ula"></a>
-## 2) Circuitos aritméticos em VHDL.
-### Contextualização:
-Outro circuito combinacional muito utilizado é a Unidade Lógica e Aritmética (ULA).
+#### Lógica sequencial e memórias.
 
-Ela é composta de:
+De uma forma muito geral, podemos dividir as memórias em dois grupos:
 
--   Duas entradas para os operandos em uso;
--   Uma unidade funcional para cada operação executada;
--   Um seletor entre os resultados das operações executadas.
+-   As que podem ser lidas e escritas dinamicamente:
+    -   RAM (*Random Access Memory*);
+-   As que podem ser escritas somente durante a sua fabricação/implementação no produto e lidas dinamicamente:
+    -   ROM (*Read Only Memory*).
 
+As memórias podem ser vistas como um *array* bidimensional:
 
-### Objetivo:
-Criar um segundo componente, utilizando um arquivo próprio, e implementar uma ULA com as seguintes funções:
+-   Onde cada elemento é um registrador (o elemento básico da lógica sequencial);
+-   Esses elementos são agrupados para formar a largura da palavra da memória.
+-   E esses grupos de registradores podem ser endereçados de forma unívoca:
+    -   Através de um circuito decodificador de endereços:
+        -   Que decodifica o endereço de entrada para uma única linha de palavra.
+-   Como é um *array* bidimensional, cada elemento individual (bit):
+    -   Pode ser identificado através do endereço da palavra a que pertence, e da sua posição de bit dentro dessa palavra.
 
+<br>
+O esquema de uma memória RAM de 4 bits e 4 posições:
 
-Se sobrar tempo, adicione estas funções:
-
--   Rodar 1 bit para a esquerda (dica: pesquise sobre *barrel-shifter*).
--   Comparação entre as duas entradas, indicando somente quando forem iguais:
-    -   Adicione um *flag* para indicar valores iguais.
+![RAM](imagensComponentes/memoriaRAM.png)
 
 <br>
 
-Crie um novo projeto, como [descrito acima](#criaprojeto), e inicie a sua codificação.
-
-Para um chute inicial:
-
-> No Quartus, existe um exemplo de somador/subtrator dentro de: *templates, VHDL, full designs*.
-
-Usando esse *template* como base, ainda falta adicionar as outras funções e implementar o seletor.
-
-[Compile o seu projeto][compilacao] e verifique a implementação através do [RTL Viewer][rtlViewer]. Para testar, use a [simulação][simulacaoVWF]. Não esqueça de definir vetores de teste significativos e as saídas correspondentes.
+Na memória estática, para cada célula (bit), temos um circuito similar ao abaixo:
 
 <br>
 
+![SRAM](imagensComponentes/SRAM_Cell_Inverter_Loop.png)
+
 ***
 
-Se, mesmo assim, sobrou tempo:
--   Implemente o Mux usando um processo e uma construção *if* interna a esse processo.
+#### Arrays em VHDL.
+
+Como visto acima, a abstração de uma memória é o *array*. Portanto, faz todo sentido utilizar um *array em VHDL* para descrever uma memória.
+
+Em VHDL, o *`array`* é um tipo de dados composto:
+-   Contendo uma coleção de dados de um mesmo tipo:
+    -   Diferindo do *`record`*, que é uma coleção de dados de tipos diferentes.
+-   Com a localização desses dados indexada através de um tipo escalar.
+
+Um exemplo de *`array`* é o *std_logic_vector*, que é um *array* de dados contendo somente dados do tipo std_logic.
+
+Sua definição, mostrada abaixo, está no pacote *std_logic_1164* da biblioteca *ieee*.
+
+```vhd
+    type std_logic_vector is array (natural range <>) of std_logic;
+```
+
+A declaração de um *`array`* pode ser feita de duas formas:
+
+-   Com uma faixa irrestrita de valores para o índice:
+    -   Como a definição, acima, do *std_logic_vector*;
+    -   Nesse caso, na declaração de uso do *`array`* também deve ser declarada a restrição de faixa.
+-   Com uma faixa determinada de valores para o índice.
+
+Para uma faixa numérica determinada a declaração é esta:
+
+```vhd
+    type word is array (31 downto 0) of bit;
+```
+
+Porém, a faixa pode não ser numérica. Nesse caso, pode ser um tipo enumerado:
+
+```vhd
+    type etapas is (inicial, primeira, segunda, terceira, final); -- enumeração
+
+    type etapasConsideradas is array (primeira to terceira) of natural;
+```
+
+Além disso, o *`array`* em VHDL possui alguns atributos:
+
+-   ARRAY'left: limite esquerdo da faixa de índices de ARRAY;
+-   ARRAY'right: limite direito da faixa de índices de ARRAY;
+-   ARRAY'range: a faixa de índices de ARRAY;
+-   ARRAY'reverse_range: a faixa invertida de índices de ARRAY;
+-   ARRAY'length: o comprimento da faixa de índices de ARRAY.
+
+#### Memória e FPGA.
+
+A FPGA possui, além dos blocos lógicos, os blocos de DSP e os blocos dedicados de memória.
+
+Para pequenas quantidades de memória, pode-se implementar utilizando os registradores dos blocos lógicos. Porém, para tamanhos maiores de memória, pode-se economizar os blocos lógicos usando os blocos de memória.
+
+Para fazer com que a ferramenta de síntese mapeie o código VHDL para os blocos de memória, são necessários alguns cuidados:
+
+-   Usar memória síncrona;
+-   Evitar uso de *reset* no código da memória;
+-   Verificar se a leitura durante a escrita, se existir, é coerente com o modelo da FPGA;
+-   Entre outros.
+
+A Intel (Altera) indica, no manual de boas práticas de codificação, que sejam utilizados os modelos por ela fornecidos. Veja os modelos disponíveis nos *templates* do Quartus, ou no site da Altera:
+
+<https://www.altera.com/support/support-resources/design-examples/design-software/vhdl.html>
+
+***
+
+### Objetivo:
+
+Como primeira implementação, iremos codificar um bloco de memória RAM com:
+
+-   Largura de 8 bits;
+-   1024 posições;
+-   Sinal de habilitado: *enable* ou *chip-enable* (CS);
+-   Síncrona.
+
+Crie o seu projeto e codifique a memória.
+
+Para a simulação, além da leitura e escrita, não se esqueça de testar todos os sinais de controle.
+
+***
+
+<a name="memROM"></a>
+## 2) Memória ROM.
+### Contextualização:
+A memória ROM possui uma topologia parecida com a memória RAM. A diferença é que a ROM não permite a escrita durante o seu uso. Por isso, ela dispensa o sinal de leitura ou escrita.
+
+Existem vários tipos de ROM:
+
+-   As que são gravadas durante a fabricação e não podem mais ser alteradas (ROM);
+-   As que pode ser gravadas, através de um gravador específico, pelo fabricante do circuito que a está utilizando e não podem mais ser alteradas (PROM);
+-   As que pode ser gravadas e regravadas, através de um gravador específico, pelo fabricante do circuito que a está utilizando(EPROM, EEPROM, etc...).
+
+
+
+
+### Objetivo:
+
+Implementar uma ROM de 8 bits e 256 posições, contendo:
+-   O nome dos participantes no projeto.
+
+***
+<a name="arqREG"></a>
+## 3) Arquivo de Registradores.
+### Contextualização:
+
+O arquivo de registradores é o armazenamento temporário existente dentro da CPU. Nele estão os registradores de propósito geral do processador, que são acessíveis ao programador. A velocidade desse conjunto é um fator importante na velocidade final da CPU.
+
+Eles são utilizados para armazenar os dados que estão sendo manipulados. Por exemplo, durante a soma de dois valores:
+
+A = B + C;
+
+Os valores de B e C são lidos de registradores e o valor resultante (A) é armazenado em outro registrador. Para aumentar a velocidade, seria interessante ler os dois registradores ao mesmo tempo. Para tanto, o arquivo de registradores deve possuir duas portas de leitura. Se quiser escrever o resultado durante o mesmo ciclo, será necessária uma porta de escrita adicional.
+
+### Objetivo:
+
+Como o processador MIPS DLX possui duas portas de leitura e uma de escrita, iremos implementar algo semelhante:
+
+-   8 Registradores de 8 bits;
+-   2 portas de leitura;
+-   1 porta de escrita;
+-
+
+
+
+##### Para um chute inicial:
+
+> Veja o apêndice C do livro texto: "Organização e Projeto de Computadores - a interface Hardware/Software".
+
+<br>
+
+<!---
+***
+#### Se sobrar tempo:
+
 
 <!--
 ### Exemplo de um somador completo para um bit:
@@ -136,6 +245,14 @@ Se, mesmo assim, sobrou tempo:
 
 [bibliotecaTemplates]: ./_recursosQuartus#acessar-a-biblioteca-de-modelos-templates
 
+[renertaVHDLRefGuide]: http://vhdl.renerta.com
+
+[freeRangeTutoriais]: http://freerangefactory.org/books_tuts.html
+
+[VHDLTutorialElsevier]: http://booksite.elsevier.com/9780124077263/downloads/VHDL_Tutorials/vhdl-tutorial.pdf
+
+<!--
+
 [simulacaoVWF]: ./_simulacao
 
 [compilacao]: ./_compilarProjetoQuartus
@@ -158,7 +275,6 @@ Se, mesmo assim, sobrou tempo:
 
 [topLevelEntity]: ./_recursosQuartus#configurar-a-top-level-entity
 
-<!--
 [concurrentStatements]: ./_recursosQuartus#concurrentStatements
 <!--
 [inserirTemplateEscolhido]: ./_recursosQuartus#inserir-o-template-escolhido
