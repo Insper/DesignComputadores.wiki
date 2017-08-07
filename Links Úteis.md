@@ -63,6 +63,8 @@ Página das opções de literatura da [Intel][intelLiteratura].
 
 Livro (free) [Digital McLogic Design][freeRangeTutoriais] da Free-Range.
 
+Simplilficação de circuitos lógicos [Mapa de Karnaugh][mapK].
+
 ***
 <a name="fimDocumento"></a> [Ir para o início do documento](#inicio).
 
@@ -107,6 +109,8 @@ Livro (free) [Digital McLogic Design][freeRangeTutoriais] da Free-Range.
 [refQuartus]: ./_referenciaQuartus
 
 [ehwangVHDL]: http://faculty.lasierra.edu/~ehwang/digitaldesign/contents/vhdl.pdf
+
+[mapK]: http://www.32x8.com/
 
 <!---
 [CODptbr]: http://www.loja.elsevier.com.br/site/produtos/Detalhe-produto.aspx?tid=3919&seg=3&cat=274&tit=Organizacao%20e%20Projeto%20de%20Computadores%20-%204%20EDI%c3%87%c3%83O
