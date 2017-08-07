@@ -200,7 +200,7 @@ Como o processador MIPS DLX possui duas portas de leitura e uma de escrita, irem
 -   8 Registradores de 8 bits;
 -   2 portas de leitura;
 -   1 porta de escrita;
--
+-   1 sinal de ativar escrita.
 
 
 

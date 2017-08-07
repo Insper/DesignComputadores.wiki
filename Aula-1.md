@@ -9,8 +9,7 @@
     -   NOT;
     -   E de circuitos combinacionais envolvendo as portas acima.
 -   Simular o funcionamento desses circuitos.
--   Analisar o código VHDL criado a partir desses circuitos esquemáticos:
-    -   E inferir a sua sintaxe.
+-   Analisar o código VHDL criado a partir desses circuitos esquemáticos.
 
     [Ir para o fim do documento](#fimDocumento).
 
