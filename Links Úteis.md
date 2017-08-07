@@ -14,7 +14,7 @@
 
 [Exemplos da Intel (Altera) em VHDL][intelVHDLSupport].
 
-[Intel Design Examples][designExamplesIntel]
+[Intel Design Examples][designExamplesIntel].
 
 <br>
 
@@ -22,17 +22,17 @@
 <a name="refVHDL"></a>
 **Referências para sintaxe do VHDL:**
 
-[VHDL Language Reference Guide (Renerta)][renertaVHDLRefGuide]
+[VHDL Language Reference Guide (Renerta)][renertaVHDLRefGuide].
 
-[VHDL Tutorial: Learn by Example][VHDL-LearnByExample]
+[VHDL Tutorial: Learn by Example][VHDL-LearnByExample].
 
-[VHDL on Line][vhdlOnLine]
+[VHDL on Line][vhdlOnLine].
 
-[VHDL Tutorial (apostila no site da Elsevier)][VHDLTutorialElsevier]
+[VHDL Tutorial (apostila no site da Elsevier)][VHDLTutorialElsevier].
 
-[Livro, Free-Range-VHDL-book (open source), sobre VHDL][freeRangeVHDL]
+[Livro, Free-Range-VHDL-book (open source), sobre VHDL][freeRangeVHDL].
 
-[Referência Rápida VHDL](./_vhdlBasico)
+[Referência Rápida VHDL](./_vhdlBasico) - ainda em construção.
 
 [Resumo de VHDL em PDF.][ehwangVHDL]
 
@@ -41,21 +41,21 @@
 <a name="refQuartus"></a>
 **Referências para uso do Quartus:**
 
-Quartus Prime Standard Edition [Handbook Volume 1][manualV1]: Design and Synthesis
+Quartus Prime Standard Edition [Handbook Volume 1][manualV1]: Design and Synthesis.
 
-Quartus Prime Standard Edition [Handbook Volume 2][manualV2]: Design Implementation and Optimization
+Quartus Prime Standard Edition [Handbook Volume 2][manualV2]: Design Implementation and Optimization.
 
-Quartus Prime Standard Edition [Handbook Volume 3][manualV3]: Verification
+Quartus Prime Standard Edition [Handbook Volume 3][manualV3]: Verification.
 
 Página das opções de literatura da [Intel][intelLiteratura].
 
-[Referência rápida (pagina interna)][refQuartus]
+[Referência rápida (pagina interna)][refQuartus].
 
-[Simulação no Quartus (University Program VWF)][simulacao]
+[Simulação no Quartus (University Program VWF)][simulacao].
 
-[Simulação no Quartus (Modelsim)][simulacao]
+[Simulação no Quartus (Modelsim)][simulacao].
 
-[Analisador Lógico (SignalTap)][simulacao]
+[Analisador Lógico (SignalTap)][simulacao].
 ***
 
 <a name="refQuartus"></a>
