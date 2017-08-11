@@ -11,7 +11,7 @@
 
 ## Conteúdo:
 *   [Implementação de detector de sequência](#1-detector-de-sequencia);
-*   [Implementação de contador sequêncial](#2-contador-com-máquina-de-estados);
+*   [Implementação de contador sequencial](#2-contador-com-máquina-de-estados);
 *   [Controlar uma ULA simplificada](#3-controlar-uma-ula-simples).
 
 [Ir para o fim do documento](#fimDocumento).
